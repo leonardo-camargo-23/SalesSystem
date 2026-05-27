@@ -102,7 +102,7 @@ public class AboutView extends JFrame {
         infoDe = new CustomLabel(
                 "<html><center>© Todos los derechos reservados.<br>Este sistema esta protegido por leyes<br>"
                         + "de derechos de autor.</center></html>",
-                10, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+                10, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
         infoDe.setAlignmentX(Component.CENTER_ALIGNMENT);
         infoDe.setHorizontalAlignment(SwingConstants.CENTER);
 
@@ -129,15 +129,15 @@ public class AboutView extends JFrame {
         // ----- DEVELOPER INFO ----- //
 
         developerInfoTitle = new CustomLabel("Informacion del Desarrollador", 20, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
-        developerLabel = new CustomLabel("Desarrollador:", 15, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        developerLabel = new CustomLabel("👤     Desarrollador:", 15, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
         developerValue = new CustomLabel("", 15, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
-        emailLabel = new CustomLabel("Email:", 15, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        emailLabel = new CustomLabel("✉     Email:", 15, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
         emailValue = new CustomLabel("", 15, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
-        phoneLabel = new CustomLabel("Teléfono:", 15, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        phoneLabel = new CustomLabel("☎     Telefono:", 15, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
         phoneValue = new CustomLabel("", 15, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
-        locationLabel = new CustomLabel("Ubición:", 15, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        locationLabel = new CustomLabel("📍     Ubicion:", 15, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
         locationValue = new CustomLabel("", 15, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
-        yearLabel = new CustomLabel("Año:", 15, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        yearLabel = new CustomLabel("📆     Fecha:", 15, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
         yearValue = new CustomLabel("", 15, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
 
         // ----- ADD COMPONENTS ----- //
@@ -164,16 +164,16 @@ public class AboutView extends JFrame {
 
         // ----- SISTEM INFO ----- //
 
-        systemInfoTitle = new CustomLabel("Información del Sistema", 20, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
-        systemNameLabel = new CustomLabel("Nombre del sistema:", 15, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        systemInfoTitle = new CustomLabel("Informacion del Sistema", 20, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        systemNameLabel = new CustomLabel("🌐     Nombre del sistema:", 15, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
         systemNameValue = new CustomLabel("", 15, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
-        versionLabel = new CustomLabel("Versión:", 15, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        versionLabel = new CustomLabel("🛠     Version:", 15, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
         versionValue = new CustomLabel("", 15, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
-        platformLabel = new CustomLabel("Plataforma:", 15, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        platformLabel = new CustomLabel("💻     Plataforma:", 15, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
         platformValue = new CustomLabel("", 15, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
-        applicationTypeLabel = new CustomLabel("Tipo de Aplicación:", 15, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        applicationTypeLabel = new CustomLabel("📦     Tipo de Aplicacion:", 15, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
         applicationTypeValue = new CustomLabel("", 15, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
-        databaseLabel = new CustomLabel("Base de Datos:", 15, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        databaseLabel = new CustomLabel("📁     Base de Datos:", 15, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
         databaseValue = new CustomLabel("", 15, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
 
         // ----- ADD COMPONENTS ----- //

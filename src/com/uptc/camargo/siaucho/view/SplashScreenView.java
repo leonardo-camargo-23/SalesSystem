@@ -61,7 +61,7 @@ public class SplashScreenView extends JFrame {
         logoLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
         // Texto de carga del sistema
-        text = new CustomLabel("Loading system...", 25, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        text = new CustomLabel("Loading system...", 25, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
 
         // -----PROGRESSBAR ----- //
 
