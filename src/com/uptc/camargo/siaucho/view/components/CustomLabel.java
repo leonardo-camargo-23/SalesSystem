@@ -3,11 +3,8 @@ package com.uptc.camargo.siaucho.view.components;
 import java.awt.Color;
 
 import javax.swing.JLabel;
-import javax.swing.text.Style;
 
-import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
-import com.uptc.camargo.siaucho.view.theme.RobotoFont;
 
 public class CustomLabel extends JLabel {
 

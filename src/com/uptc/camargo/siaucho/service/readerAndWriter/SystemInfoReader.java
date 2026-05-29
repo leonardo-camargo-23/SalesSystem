@@ -1,4 +1,4 @@
-package com.uptc.camargo.siaucho.service.reader;
+package com.uptc.camargo.siaucho.service.readerAndWriter;
 
 import java.io.IOException;
 import java.io.InputStream;

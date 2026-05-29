@@ -1,7 +1,7 @@
 package com.uptc.camargo.siaucho.presenter;
 
 import com.uptc.camargo.siaucho.model.AboutModel;
-import com.uptc.camargo.siaucho.service.reader.SystemInfoReader;
+import com.uptc.camargo.siaucho.service.readerAndWriter.SystemInfoReader;
 import com.uptc.camargo.siaucho.view.AboutView;
 
 public class AboutPresenter {

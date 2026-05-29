@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<categories>
+    <category>
+        <id>1</id>
+        <name>Camisetas</name>
+        <description>sdfasdfasasdf sd fasf  asfasf  safasdf</description>
+        <color>#330099</color>
+        <status>Activa</status>
+    </category>
+    <category>
+        <id>2</id>
+        <name>Hogar</name>
+        <description>Artículos para el hogar</description>
+        <color>#2196F3</color>
+        <status>Activa</status>
+    </category>
+    <category>
+        <id>3</id>
+        <name>Deportes</name>
+        <description>Equipos y accesorios deportivos</description>
+        <color>#FF9800</color>
+        <status>Inactiva</status>
+    </category>
+    <category>
+        <id>4</id>
+        <name>Ropa</name>
+        <description>Prendas y accesorios</description>
+        <color>#9C27B0</color>
+        <status>Activa</status>
+    </category>
+    <category>
+        <id>5</id>
+        <name>Videojuegos</name>
+        <description>Consolas y videojuegos</description>
+        <color>#F44336</color>
+        <status>Activa</status>
+    </category>
+</categories>
