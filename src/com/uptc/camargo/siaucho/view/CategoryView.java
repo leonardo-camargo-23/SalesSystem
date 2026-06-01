@@ -8,7 +8,6 @@ import java.awt.GridLayout;
 import java.awt.Insets;
 
 import javax.swing.BorderFactory;
-import javax.swing.JButton;
 import javax.swing.JColorChooser;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -17,43 +16,75 @@ import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import javax.swing.border.EmptyBorder;
 
-import com.uptc.camargo.siaucho.model.CategoryFormModel;
-import com.uptc.camargo.siaucho.presenter.CategoryFormPresenter;
+import com.uptc.camargo.siaucho.model.CategoryModel;
+import com.uptc.camargo.siaucho.presenter.CategoryPresenter;
 import com.uptc.camargo.siaucho.view.components.CustomButton;
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
 import com.uptc.camargo.siaucho.view.components.CustomTextField;
 import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 
-public class CategoryFormView extends JFrame {
+public class CategoryView extends JFrame {
     
-    private CategoryFormPresenter presenter;
+    private CategoryPresenter presenter;
+
+    // Indica si la ventana está en modo edición o creación
     private boolean editMode;
 
+    // PANEL PRINCIPAL //
+
+    // Panel contenedor de todos los componentes de la ventana
     private JPanel principalPanel;
 
+    // ETIQUETAS DEL FORMULARIO //
+
+    // Etiqueta para el identificador de la categoría
     private CustomLabel categoryIdLabel;
+    // Etiqueta para el nombre de la categoría
     private CustomLabel categoryNameLabel;
+    // Etiqueta para la descripción de la categoría
     private CustomLabel categoryDescriptionLabel;
+    // Etiqueta para el color asociado a la categoría
     private CustomLabel categoryColorLabel;
+    // Etiqueta para el estado de la categoría
     private CustomLabel categoryStatusLabel;
-    
+
+    // CAMPOS DE TEXTO //
+
+    // Campo para ingresar el identificador de la categoría
     private CustomTextField categoryIdTextField;
-    private CustomTextField categoryNameTextField; 
-    
+    // Campo para ingresar el nombre de la categoría
+    private CustomTextField categoryNameTextField;
+
+    // ÁREA DE DESCRIPCIÓN //
+
+    // Área de texto para ingresar una descripción detallada
     private JTextArea categoryDescriptionArea;
-    
+
+    // COMPONENTES DE SELECCIÓN //
+
+    // Lista desplegable para seleccionar el estado de la categoría
     private JComboBox<String> categoryStatusCombo;
-    
+
+    // SELECCIÓN DE COLOR //
+
+    // Botón utilizado para abrir el selector de colores
     private CustomButton colorButton;
+    // Color actualmente seleccionado para la categoría
     private Color selectedColor = Color.WHITE;
-    
+
+    // ACCIONES DEL FORMULARIO //
+
+    // Panel que contiene los botones de acción
     private JPanel actionsPanel;
+    // Botón para guardar los datos de la categoría
     private CustomButton saveButton;
+    // Botón para cancelar la operación y cerrar el formulario
     private CustomButton cancelButton;
 
-    public CategoryFormView() {
+    public CategoryView() {
         
+        // Configuración básica de la ventana
         initVentana();
         // Panel principal con GridBagLayout
         principalPanel = new JPanel(new GridBagLayout());
@@ -64,7 +95,7 @@ public class CategoryFormView extends JFrame {
 
         // ----ID---- //
         rules = new GridBagConstraints();
-        categoryIdLabel = new CustomLabel("Id:", 18, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        categoryIdLabel = new CustomLabel("Id:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
         rules.gridx = 0;
         rules.gridy = 0;
         rules.gridwidth = 1;
@@ -77,7 +108,7 @@ public class CategoryFormView extends JFrame {
         principalPanel.add(categoryIdLabel, rules);
         
         rules = new GridBagConstraints();
-        categoryIdTextField = new CustomTextField(18,Colors.COLOR_BLACK,Colors.COLOR_WHITE,Font.PLAIN);
+        categoryIdTextField = new CustomTextField(ManagerFonts.BODY,Colors.COLOR_BLACK,Colors.COLOR_WHITE,Font.PLAIN);
         rules.gridx = 1;
         rules.gridy = 0;
         rules.gridwidth = 3;
@@ -88,10 +119,9 @@ public class CategoryFormView extends JFrame {
         rules.insets = new Insets(10, 0, 10, 5);
         principalPanel.add(categoryIdTextField, rules);
         
-        
         // ----NOMBRE---- //
         rules = new GridBagConstraints();
-        categoryNameLabel = new CustomLabel("Nombre:", 18, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        categoryNameLabel = new CustomLabel("Nombre:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
         rules.gridx = 0;
         rules.gridy = 1;
         rules.gridwidth = 1;
@@ -104,7 +134,7 @@ public class CategoryFormView extends JFrame {
         principalPanel.add(categoryNameLabel, rules);
         
         rules = new GridBagConstraints();
-        categoryNameTextField = new CustomTextField(18,Colors.COLOR_BLACK,Colors.COLOR_WHITE,Font.PLAIN);
+        categoryNameTextField = new CustomTextField(ManagerFonts.BODY,Colors.COLOR_BLACK,Colors.COLOR_WHITE,Font.PLAIN);
         rules.gridx = 1;
         rules.gridy = 1;
         rules.gridwidth = 3;
@@ -117,7 +147,7 @@ public class CategoryFormView extends JFrame {
 
         // ----DESCRIPCION---- //
         rules = new GridBagConstraints();
-        categoryDescriptionLabel = new CustomLabel("Descripcion:", 18, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        categoryDescriptionLabel = new CustomLabel("Descripcion:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
         rules.gridx = 0;
         rules.gridy = 2;
         rules.gridwidth = 1;
@@ -128,18 +158,37 @@ public class CategoryFormView extends JFrame {
         rules.insets = new Insets(5, 5, 0, 5);
         principalPanel.add(categoryDescriptionLabel, rules);
         
-        categoryDescriptionArea = new JTextArea(4, 15);
-        categoryDescriptionArea.setFont(
-            ManagerFonts.getCurrentFont().deriveFont(Font.PLAIN, 18f)
-        );
-        categoryDescriptionArea.setForeground(Colors.COLOR_BLACK);
-        categoryDescriptionArea.setBackground(Colors.COLOR_WHITE);
-        categoryDescriptionArea.setBorder(
-                BorderFactory.createLineBorder(Colors.COLOR_CHARCOAL_GRAY)
-            );
-        categoryDescriptionArea.setLineWrap(true);
-        categoryDescriptionArea.setWrapStyleWord(true);
+        // ÁREA DE DESCRIPCIÓN //
 
+        // Área de texto donde el usuario puede ingresar una descripción detallada de la categoría
+        categoryDescriptionArea = new JTextArea(4, 15);
+        // Fuente utilizada en el área de descripción
+        categoryDescriptionArea.setFont(
+                ManagerFonts.build(
+                        Font.BOLD,
+                        ManagerFonts.BODY
+                        )
+        );
+        // Color del texto
+        categoryDescriptionArea.setForeground(
+                Colors.COLOR_BLACK
+        );
+        // Color de fondo del componente
+        categoryDescriptionArea.setBackground(
+                Colors.COLOR_WHITE
+        );
+        // Borde simple alrededor del área de texto
+        categoryDescriptionArea.setBorder(
+                BorderFactory.createLineBorder(
+                        Colors.COLOR_CHARCOAL_GRAY
+                )
+        );
+        // Permite que el texto pase automáticamente a la siguiente línea
+        // cuando alcanza el límite horizontal del componente
+        categoryDescriptionArea.setLineWrap(true);
+        // Evita cortar palabras a la mitad al realizar el salto de línea
+        categoryDescriptionArea.setWrapStyleWord(true);
+        
         // GridBagConstraints
         rules.gridx = 0;
         rules.gridy = 3;
@@ -153,7 +202,7 @@ public class CategoryFormView extends JFrame {
    
         // ----COLOR---- //
         rules = new GridBagConstraints();
-        categoryColorLabel = new CustomLabel("Color:", 18, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        categoryColorLabel = new CustomLabel("Color:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
         rules.gridx = 0;
         rules.gridy = 6;
         rules.gridwidth = 1;
@@ -165,34 +214,19 @@ public class CategoryFormView extends JFrame {
         principalPanel.add(categoryColorLabel, rules);
         
         rules = new GridBagConstraints();
-        colorButton = new CustomButton(
-                "#FFFFFF",
-                15,
-                Colors.COLOR_BLACK,
-                Colors.COLOR_WHITE,
-                Font.BOLD
-            );
-            colorButton.addActionListener(e -> {
-                Color color = JColorChooser.showDialog(
-                    null,
-                    "Selecciona el color de la categoría",
-                    selectedColor
-                );
-                if (color != null) {
-                    selectedColor = color;
-                    // Cambia fondo
-                    colorButton.setBackground(color);
-                    // Convertir a HEX
-                    String hex = String.format(
-                        "#%02X%02X%02X",
-                        color.getRed(),
-                        color.getGreen(),
-                        color.getBlue()
-                    );
-                    // Mostrar HEX en el botón
-                    colorButton.setText(hex);
-                }
-            });
+        colorButton = new CustomButton("#FFFFFF", 15, Colors.COLOR_BLACK, Colors.COLOR_WHITE, Font.BOLD);
+        colorButton.addActionListener(e -> {
+            Color color = JColorChooser.showDialog(null, "Selecciona el color de la categoría", selectedColor);
+            if (color != null) {
+                selectedColor = color;
+                // Cambia fondo
+                colorButton.setBackground(color);
+                // Convertir a HEX
+                String hex = String.format("#%02X%02X%02X", color.getRed(), color.getGreen(), color.getBlue());
+                // Mostrar HEX en el botón
+                colorButton.setText(hex);
+            }
+        });
             
         rules.anchor = GridBagConstraints.WEST;
         rules.gridx = 1;
@@ -205,7 +239,7 @@ public class CategoryFormView extends JFrame {
               
         // ----ESTADO---- //
         rules = new GridBagConstraints();
-        categoryStatusLabel = new CustomLabel("Estado:", 18, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        categoryStatusLabel = new CustomLabel("Estado:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
         rules.gridx = 0;
         rules.gridy = 7;
         rules.gridwidth = 1;
@@ -220,7 +254,7 @@ public class CategoryFormView extends JFrame {
         String[] statusOptions = {"Activa", "Inactiva"};
         categoryStatusCombo = new JComboBox<>(statusOptions);
         categoryStatusCombo.setFont(
-            ManagerFonts.getCurrentFont().deriveFont(Font.BOLD, 15f)
+            ManagerFonts.build(Font.BOLD,ManagerFonts.BODY)
         );
         categoryStatusCombo.setForeground(Colors.COLOR_BLACK);
         categoryStatusCombo.setBackground(Colors.COLOR_WHITE);
@@ -249,15 +283,15 @@ public class CategoryFormView extends JFrame {
          rules.insets = new Insets(20, 5, 10, 5);
          
          saveButton = new CustomButton(
-                 "💾 Guardar",
-                 18f,
+                 "💾  Guardar",
+                 ManagerFonts.BODY,
                  Colors.COLOR_WHITE,
                  Colors.COLOR_OLIVE_GREEN,
                  Font.BOLD
              );
          cancelButton = new CustomButton( 
-               "✖ Cancelar",
-               18f,
+               "✖  Cancelar",
+               ManagerFonts.BODY,
                Colors.COLOR_CHARCOAL_GRAY,
                Colors.COLOR_WHITE,
                Font.BOLD
@@ -293,45 +327,101 @@ public class CategoryFormView extends JFrame {
 
     }
 
+    /**
+     * Configura las propiedades básicas de la ventana.
+     *
+     * Se encarga de establecer:
+     * - Título de la ventana
+     * - Tamaño inicial
+     * - Comportamiento al cerrarse
+     * - Posición en pantalla
+     * - Restricción de redimensionamiento
+     */
     public void initVentana() {
+        // Título mostrado en la barra de la ventana
         setTitle("Agregar Categoria");
+        // Tamaño de la ventana (ancho x alto)
         setSize(500, 550);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        // Al cerrar la ventana solo se destruye esta instancia
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        // Impide que el usuario cambie el tamaño de la ventana
         this.setResizable(false);
+        // Centra la ventana en la pantalla
         setLocationRelativeTo(null);
     }
-     
-    public CategoryFormView(CategoryFormModel category) {
-        this(); // llama al constructor principal
+
+    /**
+     * Constructor utilizado para editar una categoría existente.
+     * Inicializa la ventana con la configuración básica,
+     * carga los datos de la categoría seleccionada y adapta
+     * la interfaz al modo edición.
+     *
+     * @param category categoría que será editada
+     */
+    public CategoryView(CategoryModel category) {
+        // Ejecuta la configuración y construcción inicial
+        // definida en el constructor principal
+        this();
+        // Cambiar título de la ventana
         setTitle("Editar Categoria");
+        // Cargar los datos de la categoría en el formulario
         loadCategoryData(category);
-        saveButton.setText("✎ Actualizar");
+        // Cambiar texto del botón guardar
+        saveButton.setText("✎  Actualizar");
+        // Activar modo edición
         this.editMode = true;
+        // Al cerrar la ventana se libera únicamente esta instancia
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
     }
 
-    private void loadCategoryData(CategoryFormModel category) {
+    /**
+     * Carga la información de una categoría en el formulario.
+     *
+     * Este método se utiliza cuando la ventana está en modo edición.
+     * Los datos de la categoría seleccionada se muestran en los
+     * diferentes componentes del formulario para que el usuario
+     * pueda modificarlos.
+     *
+     * @param category categoría cuyos datos serán cargados
+     */
+    private void loadCategoryData(CategoryModel category) {
+
+        // CARGAR DATOS BÁSICOS //
+
+        // Mostrar el ID de la categoría
         categoryIdTextField.setText(String.valueOf(category.getId()));
+        // Mostrar el nombre de la categoría
         categoryNameTextField.setText(category.getName());
+        // Mostrar la descripción de la categoría
         categoryDescriptionArea.setText(category.getDescription());
+        // Seleccionar el estado actual de la categoría
         categoryStatusCombo.setSelectedItem(category.getStatus());
-        // color
+
+        // CARGAR COLOR DE LA CATEGORÍA //
+
+        // Guardar el color seleccionado actualmente
         selectedColor = category.getColor();
+        // Actualizar el color de fondo del botón
         colorButton.setBackground(selectedColor);
+        // Convertir el color a formato hexadecimal (#RRGGBB)
         String hex = String.format("#%02X%02X%02X", selectedColor.getRed(), selectedColor.getGreen(),
                 selectedColor.getBlue());
+        // Mostrar el valor hexadecimal en el botón
         colorButton.setText(hex);
-        // bloquear ID
+
+        // BLOQUEAR CAMPO ID //
+
+        // El ID no debe modificarse durante la edición
         categoryIdTextField.setEditable(false);
-        categoryIdTextField.setBackground(
-            new Color(230, 230, 230)
-        );
-        categoryIdTextField.setForeground(
-            Color.DARK_GRAY
-        );
+        // Cambiar color de fondo para indicar que está deshabilitado
+        categoryIdTextField.setBackground(new Color(230, 230, 230));
+        // Color del texto del campo bloqueado
+        categoryIdTextField.setForeground(Color.DARK_GRAY);
+        // Evitar que el usuario pueda enfocarlo con teclado o mouse
         categoryIdTextField.setFocusable(false);
     }
     
-    public void setPresenter(CategoryFormPresenter presenter) {
+    public void setPresenter(CategoryPresenter presenter) {
         this.presenter = presenter;
     }
     

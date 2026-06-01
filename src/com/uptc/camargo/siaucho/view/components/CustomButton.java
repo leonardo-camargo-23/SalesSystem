@@ -12,13 +12,13 @@ import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 
 public class CustomButton extends JButton {
 
-    public CustomButton(String text, float size, Color colorText, Color colorButton, int style) {
+    public CustomButton(String text, int size, Color colorText, Color colorButton, int style) {
 
         super(text);
         // Define el color de fondo del botón usando un color personalizado
         this.setBackground(colorButton);
         // Aplica la fuente, tamaño y estilo
-        this.setFont(ManagerFonts.getCurrentFont().deriveFont(style, size));
+        this.setFont(ManagerFonts.build(style, size));
         this.setForeground(colorText);
         this.setFocusPainted(false);
         // Crea un borde simple de una línea con el color definido

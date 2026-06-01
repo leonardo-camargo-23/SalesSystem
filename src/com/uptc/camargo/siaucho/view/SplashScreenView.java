@@ -16,6 +16,7 @@ import javax.swing.SwingConstants;
 
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
 import com.uptc.camargo.siaucho.view.theme.Colors;
+import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 import com.uptc.camargo.siaucho.view.theme.RobotoFont;
 
 /**
@@ -61,7 +62,7 @@ public class SplashScreenView extends JFrame {
         logoLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
         // Texto de carga del sistema
-        text = new CustomLabel("Loading system...", 25, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        text = new CustomLabel("Loading system...", ManagerFonts.TITLE, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
 
         // -----PROGRESSBAR ----- //
 
@@ -74,7 +75,7 @@ public class SplashScreenView extends JFrame {
         // Oculta el borde de la barra
         progressBar.setBorderPainted(false);
         // Fuente del porcentaje
-        progressBar.setFont(RobotoFont.loadRoboto(15, Font.BOLD));
+        progressBar.setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.BODY));
         // Tamaño preferido de la barra
         progressBar.setPreferredSize(new Dimension(380, 28));
         // Tamaño máximo para evitar expansión

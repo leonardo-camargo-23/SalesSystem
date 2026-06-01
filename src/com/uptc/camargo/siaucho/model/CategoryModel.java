@@ -2,7 +2,7 @@ package com.uptc.camargo.siaucho.model;
 
 import java.awt.Color;
 
-public class CategoryFormModel {
+public class CategoryModel {
 
     private int id;
     private String name;
@@ -11,11 +11,11 @@ public class CategoryFormModel {
     private String status;
 
     // Constructor vacío
-    public CategoryFormModel() {
+    public CategoryModel() {
     }
 
     // Constructor completo
-    public CategoryFormModel(int id, String name, String description, Color color, String status) {
+    public CategoryModel(int id, String name, String description, Color color, String status) {
         this.id = id;
         this.name = name;
         this.description = description;

@@ -9,16 +9,11 @@ public class CategoryForm implements BaseFormInterface {
 
     private String idText;
     private int id;
-
     private String name;
     private String description;
-
     private Color color;
-
     private String status;
-
     private boolean valid;
-
     private ArrayList<String> errors;
 
     public CategoryForm(String idText, String name, String description, Color color, String status) {
@@ -36,7 +31,7 @@ public class CategoryForm implements BaseFormInterface {
      */
     @Override
     public boolean validate() {
-        // limpiar errores anteriores
+        // Limpiar errores anteriores
         this.errors.clear();
         // reiniciar estado
         this.valid = true;
@@ -50,7 +45,7 @@ public class CategoryForm implements BaseFormInterface {
                 this.errors.add("El ID debe tener máximo 3 dígitos");
                 this.valid = false;
             }
-            // validar numérico
+            // Validacion numérica
             try {
                 this.id = Integer.parseInt(this.idText);
                 if (this.id < 0) {

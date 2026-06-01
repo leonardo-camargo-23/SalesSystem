@@ -17,13 +17,10 @@ public class CustomTextField extends TextField {
      *                        Font.ITALIC).
      */
     public CustomTextField(int size, Color textColor, Color backgroundColor, int style) {
-        super(size);
-        // Fuente global seleccionada
-        this.setFont(ManagerFonts.getCurrentFont().deriveFont(style, size));
+        setFont(ManagerFonts.build(style, size));
         // Colores
         this.setForeground(textColor);
         this.setBackground(backgroundColor);
-
     }
 
 }

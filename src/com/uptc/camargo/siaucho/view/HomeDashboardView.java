@@ -9,11 +9,15 @@ import javax.swing.JFrame;
 import javax.swing.JMenuBar;
 import javax.swing.JPanel;
 
+import com.uptc.camargo.siaucho.presenter.HomeDashboardPresenter;
 import com.uptc.camargo.siaucho.view.components.CustomJMenu;
 import com.uptc.camargo.siaucho.view.components.CustomJMenuItem;
 import com.uptc.camargo.siaucho.view.theme.Colors;
+import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 
 public class HomeDashboardView extends JFrame {
+    
+    HomeDashboardPresenter presenter;
 
     private JPanel principalPanel;
 
@@ -58,6 +62,7 @@ public class HomeDashboardView extends JFrame {
 
     public HomeDashboardView() {
 
+        // Configuración básica de la ventana
         initVentana();
 
         // ===================== MENU BAR =====================
@@ -69,39 +74,39 @@ public class HomeDashboardView extends JFrame {
 
         // ===================== MENUS ===================== //
 
-        salesMenu = new CustomJMenu("🛒  Ventas",Font.BOLD,15);
-        productsMenu = new CustomJMenu("📦  Productos",Font.BOLD,15);
-        reportsMenu = new CustomJMenu("📊  Reportes",Font.BOLD,15);
-        usersMenu = new CustomJMenu("👤  Usuarios",Font.BOLD,15);
-        sessionMenu = new CustomJMenu("🔐  Sesion",Font.BOLD,15);
-        settingsMenu = new CustomJMenu("⚙  Configuracion",Font.BOLD,15);
-        helpMenu = new CustomJMenu("❓  Ayuda",Font.BOLD,15);
+        salesMenu = new CustomJMenu("🛒  Ventas",Font.BOLD,ManagerFonts.BODY);
+        productsMenu = new CustomJMenu("📦  Productos",Font.BOLD,ManagerFonts.BODY);
+        reportsMenu = new CustomJMenu("📊  Reportes",Font.BOLD,ManagerFonts.BODY);
+        usersMenu = new CustomJMenu("👤  Usuarios",Font.BOLD,ManagerFonts.BODY);
+        sessionMenu = new CustomJMenu("🔐  Sesion",Font.BOLD,ManagerFonts.BODY);
+        settingsMenu = new CustomJMenu("⚙  Configuracion",Font.BOLD,ManagerFonts.BODY);
+        helpMenu = new CustomJMenu("❓  Ayuda",Font.BOLD,ManagerFonts.BODY);
 
         // ===================== MENU ITEMS ===================== //
 
         // Ventas
-        newSaleItem = new CustomJMenuItem("Nueva Venta",Font.BOLD,15);
-        salesHistoryItem = new CustomJMenuItem("Historial de Ventas",Font.BOLD,15);
+        newSaleItem = new CustomJMenuItem("Nueva Venta",Font.BOLD,ManagerFonts.BODY);
+        salesHistoryItem = new CustomJMenuItem("Historial de Ventas",Font.BOLD,ManagerFonts.BODY);
 
         // Reportes
-        graphicalReportsItem = new CustomJMenuItem("Reportes Graficos",Font.BOLD,15);
+        graphicalReportsItem = new CustomJMenuItem("Reportes Graficos",Font.BOLD,ManagerFonts.BODY);
 
         // Productos
-        manageProductsItem = new CustomJMenuItem("Gestionar Productos",Font.BOLD,15);
-        manageCategoriesItem = new CustomJMenuItem("Gestionar Categorias",Font.BOLD,15);
+        manageProductsItem = new CustomJMenuItem("Gestionar Productos",Font.BOLD,ManagerFonts.BODY);
+        manageCategoriesItem = new CustomJMenuItem("Gestionar Categorias",Font.BOLD,ManagerFonts.BODY);
 
         // Usuarios
-        manageUsersItem = new CustomJMenuItem("Gestionar Usuarios",Font.BOLD,15);
+        manageUsersItem = new CustomJMenuItem("Gestionar Usuarios",Font.BOLD,ManagerFonts.BODY);
 
         // Sesión
-        changePasswordItem = new CustomJMenuItem("Cambiar Contraseña",Font.BOLD,15);
-        logoutItem = new CustomJMenuItem("Cerrar Sesion",Font.BOLD,15);
+        changePasswordItem = new CustomJMenuItem("Cambiar Contraseña",Font.BOLD,ManagerFonts.BODY);
+        logoutItem = new CustomJMenuItem("Cerrar Sesion",Font.BOLD,ManagerFonts.BODY);
 
         // Configuración
-        preferencesItem = new CustomJMenuItem("Preferencias",Font.BOLD,15);
+        preferencesItem = new CustomJMenuItem("Preferencias",Font.BOLD,ManagerFonts.BODY);
 
         // Ayuda
-        aboutItem = new CustomJMenuItem("Acerca de",Font.BOLD,15);
+        aboutItem = new CustomJMenuItem("Acerca de",Font.BOLD,ManagerFonts.BODY);
 
         // ===================== ARMAR MENÚ CON SEPARADORES ===================== //
 
@@ -154,8 +159,8 @@ public class HomeDashboardView extends JFrame {
         menuBar.add(helpMenu);
         menuBar.add(Box.createHorizontalStrut(50));
         
+        this.actionListeners();
         
-
         // ===================== ASIGNAR A LA VENTANA ===================== //
         setJMenuBar(menuBar);
     }
@@ -167,8 +172,14 @@ public class HomeDashboardView extends JFrame {
         setLocationRelativeTo(null);
     }
     
-    public void setPresenter() {
-        
+    public void setPresenter(HomeDashboardPresenter presenter) {
+        this.presenter = presenter;
+    }
+    
+    public void actionListeners() {
+        aboutItem.addActionListener(e -> presenter.openAbout());
+        manageCategoriesItem.addActionListener(e -> presenter.openCategoryManagement());
+        preferencesItem.addActionListener(e -> presenter.openPreferences());
     }
 
 }

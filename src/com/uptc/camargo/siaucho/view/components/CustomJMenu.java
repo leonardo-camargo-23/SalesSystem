@@ -10,7 +10,7 @@ public class CustomJMenu extends JMenu {
     public CustomJMenu(String text, int style, int size) {
         super(text);
         this.setForeground(Colors.COLOR_WHITE);
-        setFont(ManagerFonts.getCurrentFont().deriveFont(style, (float) size));
+        setFont(ManagerFonts.build(style, size));
     }
 
 }

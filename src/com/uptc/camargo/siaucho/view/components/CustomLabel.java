@@ -1,29 +1,40 @@
 package com.uptc.camargo.siaucho.view.components;
 
 import java.awt.Color;
-
 import javax.swing.JLabel;
 
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 
+/**
+ * CustomLabel
+ *
+ * Componente personalizado basado en JLabel que integra el sistema global
+ * de tipografía de la aplicación (ManagerFonts).
+ *
+ * Características:
+ * - No usa tamaños manuales
+ * - Usa jerarquía de texto (TextType)
+ * - Respeta la fuente global activa
+ * - Respeta el sistema de escalado (scale)
+ *
+ * Esto permite mantener consistencia visual en toda la interfaz.
+ */
 public class CustomLabel extends JLabel {
 
     /**
-     * Constructor de la etiqueta personalizada.
+     * Constructor de etiqueta personalizada.
      *
-     * @param text  Texto que mostrará la etiqueta.
-     * @param size  Tamaño de la fuente.
-     * @param color Color del texto.
-     * @param style Estilo de la fuente (Font.PLAIN, Font.BOLD, Font.ITALIC).
+     * @param text  Texto que se mostrará en la etiqueta
+     * @param type  Tipo de texto (TITLE, SUBTITLE, BODY, CAPTION)
+     * @param color Color del texto
+     * @param style Estilo de fuente (Font.PLAIN, Font.BOLD, Font.ITALIC)
      */
-    public CustomLabel(String text, float size, Color color, int style) {
-        // Asigna el texto de la etiqueta
+    public CustomLabel(String text, int type, Color color, int style) {
         super(text);
-        // Fuente global seleccionada
-        this.setFont(ManagerFonts.getCurrentFont().deriveFont(style, size));
-        // Establece el color del texto
-        this.setForeground(color);
-
+        // Aplica fuente desde el sistema global de tipografía
+        setFont(ManagerFonts.build(style, type));
+        // Aplica color del texto
+        setForeground(color);
     }
-
+    
 }

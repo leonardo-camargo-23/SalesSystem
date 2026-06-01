@@ -3,21 +3,21 @@
     <category>
         <id>1</id>
         <name>Camisetas</name>
-        <description>sdfasdfasasdf sd fasf  asfasf  safasdf</description>
-        <color>#330099</color>
+        <description>Camisetas para hombre y mujer</description>
+        <color>#006666</color>
         <status>Activa</status>
     </category>
     <category>
         <id>2</id>
         <name>Hogar</name>
-        <description>Artículos para el hogar</description>
-        <color>#2196F3</color>
+        <description>Articulos para el hogar</description>
+        <color>#99FF66</color>
         <status>Activa</status>
     </category>
     <category>
         <id>3</id>
         <name>Deportes</name>
-        <description>Equipos y accesorios deportivos</description>
+        <description>Accesorios deportivos</description>
         <color>#FF9800</color>
         <status>Inactiva</status>
     </category>
@@ -26,13 +26,62 @@
         <name>Ropa</name>
         <description>Prendas y accesorios</description>
         <color>#9C27B0</color>
-        <status>Activa</status>
+        <status>Inactiva</status>
     </category>
     <category>
         <id>5</id>
         <name>Videojuegos</name>
-        <description>Consolas y videojuegos</description>
+        <description>Consolas y juegos</description>
         <color>#F44336</color>
+        <status>Activa</status>
+    </category>
+    <category>
+        <id>6</id>
+        <name>Electronica</name>
+        <description>Dispositivos electronicos</description>
+        <color>#009688</color>
+        <status>Activa</status>
+    </category>
+    <category>
+        <id>7</id>
+        <name>Libros</name>
+        <description>Libros fisicos</description>
+        <color>#795548</color>
+        <status>Activa</status>
+    </category>
+    <category>
+        <id>8</id>
+        <name>Juguetes</name>
+        <description>Juguetes infantiles</description>
+        <color>#FFC107</color>
+        <status>Inactiva</status>
+    </category>
+    <category>
+        <id>9</id>
+        <name>Belleza</name>
+        <description>Cuidado personal</description>
+        <color>#E91E63</color>
+        <status>Activa</status>
+    </category>
+    <category>
+        <id>10</id>
+        <name>Mascotas</name>
+        <description>Alimentos para mascotas</description>
+        <color>#4CAF50</color>
+        <status>Activa</status>
+    </category>
+    <category>
+        <id>11</id>
+        <name>Artes</name>
+        <description>Pinturas y demas</description>
+        <color>#00FF99</color>
+        <status>Activa</status>
+    </category>
+    <category>
+        <id>12</id>
+        <name>Gafas</name>
+        <description>Gafas y accesorios</description>
+        <color>#0099CC</color>
         <status>Activa</status>
     </category>
 </categories>

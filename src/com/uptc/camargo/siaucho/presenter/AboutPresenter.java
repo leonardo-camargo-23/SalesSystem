@@ -11,10 +11,9 @@ public class AboutPresenter {
     private SystemInfoReader reader;
 
     public AboutPresenter(AboutModel model, AboutView view) {
+        this.model = model;
         this.view = view;
         this.reader = new SystemInfoReader();
-        this.model = new AboutModel();
-
         loadModel();
         updateView();
     }

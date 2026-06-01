@@ -16,7 +16,7 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
-import com.uptc.camargo.siaucho.model.CategoryFormModel;
+import com.uptc.camargo.siaucho.model.CategoryModel;
 
 public class CategoryXmlManager {
 
@@ -61,7 +61,7 @@ public class CategoryXmlManager {
     /**
      * Guarda lista de categorías
      */
-    public void saveFile(ArrayList<CategoryFormModel> categories) throws Exception {
+    public void saveFile(ArrayList<CategoryModel> categories) throws Exception {
         // Crear o abrir XML
         Document doc = createFile();
         // Obtener raíz
@@ -71,7 +71,7 @@ public class CategoryXmlManager {
             root.removeChild(root.getFirstChild());
         }
         // Recorrer categorías
-        for (CategoryFormModel category : categories) {
+        for (CategoryModel category : categories) {
             // <category>
             Element categoryXML = doc.createElement("category");
             // ---- ID ---- //
@@ -106,14 +106,14 @@ public class CategoryXmlManager {
     /**
      * Lee categorías del XML
      */
-    public ArrayList<CategoryFormModel> readFile() throws Exception {
+    public ArrayList<CategoryModel> readFile() throws Exception {
         // Abrir XML
         Document doc = createFile();
         // Normalizar
         doc.getDocumentElement().normalize();
         // Obtener categorías
         NodeList categoryList = doc.getElementsByTagName("category");
-        ArrayList<CategoryFormModel> categories = new ArrayList<>();
+        ArrayList<CategoryModel> categories = new ArrayList<>();
         // Recorrer categorías
         for (int i = 0; i < categoryList.getLength(); i++) {
             Element categoryXML = (Element) categoryList.item(i);
@@ -125,8 +125,7 @@ public class CategoryXmlManager {
             // Convertir HEX -> Color
             Color color = Color.decode(colorHex);
             // Crear objeto
-            CategoryFormModel category = new CategoryFormModel();
-
+            CategoryModel category = new CategoryModel();
             category.setId(id);
             category.setName(name);
             category.setDescription(description);
