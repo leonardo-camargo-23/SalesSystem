@@ -7,14 +7,19 @@ import com.uptc.camargo.siaucho.interfaces.BaseFormInterface;
 
 public class CategoryForm implements BaseFormInterface {
 
+    // Datos Recibidos //
     private String idText;
-    private int id;
     private String name;
     private String description;
     private Color color;
     private String status;
-    private boolean valid;
+
+    // Datos Procesados //
+    private int id;
+
+    // VALIDACIÓN //
     private ArrayList<String> errors;
+    private boolean valid;
 
     public CategoryForm(String idText, String name, String description, Color color, String status) {
         this.idText = cleanId(idText);
@@ -33,14 +38,15 @@ public class CategoryForm implements BaseFormInterface {
     public boolean validate() {
         // Limpiar errores anteriores
         this.errors.clear();
-        // reiniciar estado
+        // Reiniciar estado
         this.valid = true;
-        // ---- ID ----
+
+        // ---- ID ---- //
         if (this.idText.isBlank()) {
             this.errors.add("El ID es obligatorio");
             this.valid = false;
         } else {
-            // validar longitud
+            // Validar longitud
             if (this.idText.length() > 3) {
                 this.errors.add("El ID debe tener máximo 3 dígitos");
                 this.valid = false;
@@ -58,18 +64,18 @@ public class CategoryForm implements BaseFormInterface {
             }
         }
 
-        // ---- NAME ----
+        // ---- NAME ---- //
         if (this.name.isBlank()) {
             this.errors.add("El nombre es obligatorio");
             this.valid = false;
         }
 
-        // ---- STATUS ----
+        // ---- STATUS ---- //
         if (this.status.isBlank()) {
             this.errors.add("El estado es obligatorio");
             this.valid = false;
         }
-        // description y color pueden ir vacíos
+        // Description y color pueden ir vacíos
         return this.valid;
     }
 

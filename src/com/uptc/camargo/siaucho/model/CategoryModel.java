@@ -10,11 +10,11 @@ public class CategoryModel {
     private Color color;
     private String status;
 
-    // Constructor vacío
+    // Constructor vacío //
     public CategoryModel() {
     }
 
-    // Constructor completo
+    // Constructor completo //
     public CategoryModel(int id, String name, String description, Color color, String status) {
         this.id = id;
         this.name = name;
@@ -23,7 +23,7 @@ public class CategoryModel {
         this.status = status;
     }
 
-    // GETTERS Y SETTERS
+    // GETTERS Y SETTERS //
 
     public int getId() {
         return id;
@@ -63,6 +63,11 @@ public class CategoryModel {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    @Override
+    public String toString() {
+        return name;
     }
 
 }

@@ -38,7 +38,7 @@ public class AboutModel {
     }
 
     public AboutModel() {
-        
+
     }
 
     public String getDeveloper() {

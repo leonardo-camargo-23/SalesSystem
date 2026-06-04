@@ -1,51 +1,58 @@
 package com.uptc.camargo.siaucho.service.readerAndWriter;
 
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Properties;
 
 /**
  * PreferencesReader
  *
- * Maneja preferencias de usuario: 
- * - fuente 
+ * Maneja preferencias del usuario:
+ * - fuente
  * - escala
- * Lee desde resources como valores por defecto y guarda en archivo externo del
- * sistema.
+ *
+ * Flujo:
+ * 1. Carga valores por defecto desde resources
+ * 2. Sobrescribe con archivo externo si existe
+ * 3. Guarda en carpeta externa (compatible con .exe)
  */
 public class PreferencesReader {
 
-    private static final String FILE_NAME = "preferences.properties";
+    // ARCHIVO EXTERNO (PERSISTENTE DEL USUARIO) //
+
+    private static final Path FILE_PATH = ImageDirectories
+            .getBaseFolder()
+            .resolve("preferences.properties");
+
+    // ARCHIVO DEFAULT DENTRO DEL JAR (RESOURCES) //
 
     private static final String RESOURCE_PATH = "/config/preferences.properties";
-
-    private Properties properties;
+    private final Properties properties;
 
     public PreferencesReader() {
         properties = new Properties();
         loadDefaults();
-        loadExternal(); // sobreescribe si existe archivo guardado
+        loadExternal();
     }
 
-    /**
-     * Carga valores por defecto desde resources (classpath).
-     */
+    //CARGA CONFIGURACIÓN POR DEFECTO DESDE RESOURCES //
+
     private void loadDefaults() {
         try (InputStream is = getClass().getResourceAsStream(RESOURCE_PATH)) {
             if (is == null) {
-                throw new RuntimeException("No se encontró el archivo de configuración en resources: " + RESOURCE_PATH);
+                throw new RuntimeException("No se encontró: " + RESOURCE_PATH);
             }
-            // Carga las propiedades del archivo en memoria
             properties.load(is);
         } catch (IOException e) {
-            throw new RuntimeException("Error al leer configuración base", e);
+            throw new RuntimeException("Error cargando defaults", e);
         }
     }
 
-    /**
-     * Carga configuración del usuario desde archivo externo (si existe).
-     */
+    // CARGA CONFIGURACIÓN DEL USUARIO (SI EXISTE) //
+
     private void loadExternal() {
-        File file = new File(FILE_NAME);
+        File file = FILE_PATH.toFile();
         if (!file.exists())
             return;
         try (InputStream is = new FileInputStream(file)) {
@@ -55,29 +62,28 @@ public class PreferencesReader {
         }
     }
 
-    /**
-     * Guarda preferencias del usuario en archivo externo.
-     */
+    // GUARDA CONFIGURACIÓN DEL USUARIO //
+
     public void save(String fontFamily, float scale) {
-        properties.setProperty("fontFamily", fontFamily);
-        properties.setProperty("scale", String.valueOf(scale));
-        try (OutputStream output = new FileOutputStream(FILE_NAME)) {
-            properties.store(output, "User Preferences");
+        try {
+            // Asegurar que la carpeta exista
+            Files.createDirectories(FILE_PATH.getParent());
+            properties.setProperty("fontFamily", fontFamily);
+            properties.setProperty("scale", String.valueOf(scale));
+            try (OutputStream output = new FileOutputStream(FILE_PATH.toFile())) {
+                properties.store(output, "User Preferences");
+            }
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
-    /**
-     * Fuente actual.
-     */
+    // ---- GETTERS ---- //
+
     public String getFontFamily() {
         return properties.getProperty("fontFamily", "Segoe UI Symbol");
     }
 
-    /**
-     * Escala actual.
-     */
     public float getScale() {
         return Float.parseFloat(properties.getProperty("scale", "1.0"));
     }

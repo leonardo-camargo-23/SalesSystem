@@ -64,7 +64,6 @@ public class PreferencesPresenter {
         view.updateSizePreview(sizeFont);
     }
 
-
     /**
      * Restaura las preferencias a los valores actuales del sistema (ManagerFonts).
      * Luego sincroniza la UI y actualiza previews.

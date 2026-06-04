@@ -20,7 +20,8 @@ import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 import com.uptc.camargo.siaucho.view.theme.RobotoFont;
 
 /**
- * Ventana de carga inicial del sistema. Muestra el logo, un texto de carga y
+ * Ventana de carga inicial del sistema. 
+ * Muestra el logo, un texto de carga y
  * una barra de progreso.
  */
 public class SplashScreenView extends JFrame {
@@ -51,7 +52,7 @@ public class SplashScreenView extends JFrame {
 
         // ----- LOGO -----//
         // Carga el logo desde resources
-        logoIcon = new ImageIcon(getClass().getResource("/sistemImages/logoProyecto.png"));
+        logoIcon = new ImageIcon(getClass().getResource("/sistemImages/LogoProyecto.png"));
         // Escala la imagen del logo
         image = logoIcon.getImage().getScaledInstance(280, 280, Image.SCALE_SMOOTH);
         // Convierte la imagen escalada nuevamente en icono

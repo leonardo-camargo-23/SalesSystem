@@ -95,7 +95,7 @@ public class AboutView extends JFrame {
         // ----- LOGO -----//
 
         // Carga el logo desde resources
-        logoIcon = new ImageIcon(getClass().getResource("/sistemImages/logoProyecto.png"));
+        logoIcon = new ImageIcon(getClass().getResource("/sistemImages/LogoProyecto.png"));
         // Escala la imagen del logo
         image = logoIcon.getImage().getScaledInstance(200, 200, Image.SCALE_SMOOTH);
         // Convierte la imagen escalada nuevamente en icono

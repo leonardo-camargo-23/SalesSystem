@@ -8,8 +8,9 @@ import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
  * Almacena temporalmente las preferencias seleccionadas por el usuario en la
  * ventana de configuración.
  *
- * Este model no modifica directamente la configuración global del sistema. 
- * Solo mantiene los cambios mientras el usuario decide si desea guardarlos o cancelarlos.
+ * Este model no modifica directamente la configuración global del sistema. Solo
+ * mantiene los cambios mientras el usuario decide si desea guardarlos o
+ * cancelarlos.
  */
 public class PreferencesModel {
 
@@ -54,5 +55,5 @@ public class PreferencesModel {
     public void setSelectedScale(float selectedScale) {
         this.selectedScale = selectedScale;
     }
-    
+
 }

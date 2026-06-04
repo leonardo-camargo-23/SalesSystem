@@ -1,0 +1,82 @@
+package com.uptc.camargo.siaucho.model;
+
+import java.util.ArrayList;
+
+public class ProductManagementModel {
+
+    // lista de productos en memoria //
+    private ArrayList<ProductModel> products;
+
+    public ProductManagementModel() {
+        this.products = new ArrayList<>();
+    }
+
+    /**
+     * obtiene la lista de productos
+     *
+     * @return lista actual de productos
+     */
+    public ArrayList<ProductModel> getProducts() {
+        return products;
+    }
+
+    /**
+     * reemplaza la lista de productos
+     *
+     * @param products nueva lista de productos
+     */
+    public void setProducts(ArrayList<ProductModel> products) {
+        this.products = products;
+    }
+
+    /**
+     * agrega un producto a la lista
+     *
+     * @param product producto a agregar
+     */
+    public void addProduct(ProductModel product) {
+        products.add(product);
+    }
+
+    /**
+     * elimina un producto de la lista
+     *
+     * @param product producto a eliminar
+     * @return true si se eliminó correctamente, false si no existía
+     */
+    public boolean removeProduct(ProductModel product) {
+        return products.remove(product);
+    }
+
+    /**
+     * busca un producto por su código
+     *
+     * @param code código del producto
+     * @return producto encontrado o null si no existe
+     */
+    public ProductModel getProductByCode(int code) {
+        for (ProductModel product : products) {
+            if (product.getCode() == code) {
+                return product;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * obtiene la cantidad de productos almacenados
+     *
+     * @return número de productos
+     */
+    public int size() {
+        return products.size();
+    }
+
+    /**
+     * elimina todos los productos de la lista
+     */
+    public void clear() {
+        products.clear();
+    }
+    
+}

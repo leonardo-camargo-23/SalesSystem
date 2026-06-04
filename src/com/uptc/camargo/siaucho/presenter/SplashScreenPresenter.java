@@ -16,6 +16,7 @@ public class SplashScreenPresenter {
     public void startLoading() {
         // Calcula el tiempo de espera entre cada avance
         // de la barra de progreso
+        // para este caso 7000/100
         int delay = model.getLoadingTime() / model.getMaxProgress();
         try {
             // Recorre el progreso desde 0 hasta el máximo

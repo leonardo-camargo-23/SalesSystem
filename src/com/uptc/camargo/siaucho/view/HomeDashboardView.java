@@ -65,7 +65,7 @@ public class HomeDashboardView extends JFrame {
         // Configuración básica de la ventana
         initVentana();
 
-        // ===================== MENU BAR =====================
+        // ===================== MENU BAR ===================== //
         menuBar = new JMenuBar();
         menuBar.setOpaque(true);
         menuBar.setBackground(Colors.COLOR_OLIVE_GREEN);
@@ -180,6 +180,7 @@ public class HomeDashboardView extends JFrame {
         aboutItem.addActionListener(e -> presenter.openAbout());
         manageCategoriesItem.addActionListener(e -> presenter.openCategoryManagement());
         preferencesItem.addActionListener(e -> presenter.openPreferences());
+        manageProductsItem.addActionListener(e -> presenter.openProductManagement());
     }
 
 }

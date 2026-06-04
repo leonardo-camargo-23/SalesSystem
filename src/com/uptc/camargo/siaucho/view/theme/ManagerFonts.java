@@ -20,9 +20,7 @@ import java.awt.GraphicsEnvironment;
  */
 public class ManagerFonts {
 
-    // =========================================================
-    // FONTS BASE DEL SISTEMA
-    // =========================================================
+    // FONTS BASE DEL SISTEMA //
 
     // Fuente principal del sistema (UI estándar)
     private static Font uiFont;
@@ -36,9 +34,7 @@ public class ManagerFonts {
     // Factor de escala global (1.0 = tamaño normal)
     private static float scale = 1.0f;
 
-    // =========================================================
-    // JERARQUÍA DE TAMAÑOS BASE
-    // =========================================================
+    // JERARQUÍA DE TAMAÑOS BASE //
 
     // Tamaños base según importancia visual
     public static final int TITLE = 27;
@@ -46,9 +42,7 @@ public class ManagerFonts {
     public static final int BODY = 18;
     public static final int CAPTION = 12;
 
-    // =========================================================
-    // INICIALIZACIÓN DE FUENTES
-    // =========================================================
+    // INICIALIZACIÓN DE FUENTES //
 
     /**
      * Carga las fuentes del sistema y registra fuentes externas. Debe ejecutarse al
@@ -71,10 +65,8 @@ public class ManagerFonts {
         currentFont = uiFont;
     }
 
-    // =========================================================
-    // CONTROL DE FUENTE GLOBAL
-    // =========================================================
-
+    // CONTROL DE FUENTE GLOBAL //
+    
     /**
      * Cambia la fuente global activa.
      *
@@ -91,9 +83,7 @@ public class ManagerFonts {
         return currentFont;
     }
 
-    // =========================================================
-    // CONTROL DE ESCALA GLOBAL
-    // =========================================================
+    // CONTROL DE ESCALA GLOBAL //
 
     /**
      * Ajusta el zoom global de la interfaz.
@@ -111,9 +101,7 @@ public class ManagerFonts {
         return scale;
     }
 
-    // =========================================================
-    // CONSTRUCCIÓN INTERNA DE FUENTES
-    // =========================================================
+    // CONSTRUCCIÓN INTERNA DE FUENTES //
 
     /**
      * Construye una fuente final aplicando: 

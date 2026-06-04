@@ -52,7 +52,6 @@ public class CategoryManagementView extends JFrame {
 
     // Tabla que muestra las categorías registradas en el sistema
     private JTable categoryTable;
-    
     private JScrollPane scrollPane;
 
     public CategoryManagementView() {
@@ -259,7 +258,7 @@ public class CategoryManagementView extends JFrame {
         // Solicita al presenter abrir el formulario de creación
         addButton.addActionListener(e -> {
             if (presenter != null) {
-                presenter.addCategory();
+                presenter.addCategoryView();
             }
         });
 
