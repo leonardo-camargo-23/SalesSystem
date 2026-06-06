@@ -4,10 +4,15 @@ import java.awt.Color;
 
 public class CategoryModel {
 
+    // Identificador único de la categoría.
     private int id;
+    // Nombre de la categoría.
     private String name;
+    // Descripción de la categoría.
     private String description;
+    // Color asociado a la categoría para su representación visual.
     private Color color;
+    // Estado actual de la categoría (por ejemplo: Activa o Inactiva).
     private String status;
 
     // Constructor vacío //

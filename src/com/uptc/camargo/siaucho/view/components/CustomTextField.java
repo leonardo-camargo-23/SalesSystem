@@ -1,11 +1,12 @@
 package com.uptc.camargo.siaucho.view.components;
 
 import java.awt.Color;
-import java.awt.TextField;
+
+import javax.swing.JTextField;
 
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 
-public class CustomTextField extends TextField {
+public class CustomTextField extends JTextField {
 
     /**
      * Constructor del campo de texto personalizado.

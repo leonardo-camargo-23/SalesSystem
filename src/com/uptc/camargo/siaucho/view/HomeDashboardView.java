@@ -99,7 +99,7 @@ public class HomeDashboardView extends JFrame {
         manageUsersItem = new CustomJMenuItem("Gestionar Usuarios",Font.BOLD,ManagerFonts.BODY);
 
         // Sesión
-        changePasswordItem = new CustomJMenuItem("Cambiar Contraseña",Font.BOLD,ManagerFonts.BODY);
+        //changePasswordItem = new CustomJMenuItem("Cambiar Contraseña",Font.BOLD,ManagerFonts.BODY);
         logoutItem = new CustomJMenuItem("Cerrar Sesion",Font.BOLD,ManagerFonts.BODY);
 
         // Configuración
@@ -127,8 +127,8 @@ public class HomeDashboardView extends JFrame {
         usersMenu.add(manageUsersItem);
 
         // Sesión
-        sessionMenu.add(changePasswordItem);
-        sessionMenu.addSeparator();
+        //sessionMenu.add(changePasswordItem);
+        //sessionMenu.addSeparator();
         sessionMenu.add(logoutItem);
 
         // Configuración
@@ -181,6 +181,14 @@ public class HomeDashboardView extends JFrame {
         manageCategoriesItem.addActionListener(e -> presenter.openCategoryManagement());
         preferencesItem.addActionListener(e -> presenter.openPreferences());
         manageProductsItem.addActionListener(e -> presenter.openProductManagement());
+        manageUsersItem.addActionListener(e -> presenter.openUsersManagement());
+        logoutItem.addActionListener(e -> presenter.logout());
+    }
+
+    public void hideUsersMenu() {
+        menuBar.remove(usersMenu);
+        menuBar.revalidate();
+        menuBar.repaint();
     }
 
 }

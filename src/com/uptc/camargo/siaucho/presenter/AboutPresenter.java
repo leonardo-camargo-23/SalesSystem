@@ -12,7 +12,7 @@ public class AboutPresenter {
     // vista del "Acerca de"
     private AboutView view;
 
-    // lector de información del sistema (properties o archivo)
+    // lector de información del sistema (properties)
     private SystemInfoReader reader;
 
     public AboutPresenter(AboutModel model, AboutView view) {

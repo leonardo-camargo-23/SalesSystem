@@ -5,6 +5,8 @@ import com.uptc.camargo.siaucho.model.CategoryManagementModel;
 import com.uptc.camargo.siaucho.model.HomeDashboardModel;
 import com.uptc.camargo.siaucho.model.PreferencesModel;
 import com.uptc.camargo.siaucho.model.ProductManagementModel;
+import com.uptc.camargo.siaucho.runner.Main;
+import com.uptc.camargo.siaucho.session.Session;
 import com.uptc.camargo.siaucho.view.AboutView;
 import com.uptc.camargo.siaucho.view.CategoryManagementView;
 import com.uptc.camargo.siaucho.view.HomeDashboardView;
@@ -21,18 +23,21 @@ public class HomeDashboardPresenter {
     private CategoryManagementModel categoryModel;
     private CategoryManagementPresenter categoryPresenter;
     
+    private UserManagementPresenter presenter;
+    
     private HomeDashboardModel model;
-    private HomeDashboardView vieww;
+    private HomeDashboardView view;
 
     public HomeDashboardPresenter() {
         
     }
     
-    public HomeDashboardPresenter(HomeDashboardModel model, HomeDashboardView vieww) {
+    public HomeDashboardPresenter(HomeDashboardModel model, HomeDashboardView view) {
         this.model = model;
-        this.vieww = vieww;
+        this.view = view;
         this.initCategoryManagement();
         this.initProductManagement();
+        this.configurePermissions();
     }
 
     public void openAbout() {
@@ -66,12 +71,32 @@ public class HomeDashboardPresenter {
         categoryPresenter.loadCategories();
     }
     
+    private void configurePermissions() {
+        if (!Session.getCurrentUser().getRole().equals("Administrador")) {
+            view.hideUsersMenu();
+        }
+    }
+    
+    public void logout() {
+        Session.clear();
+        view.dispose();
+        Main.initLogin();
+    }
+    
     public void openProductManagement() {
         productView.setVisible(true);
     }
     
     public void openCategoryManagement() {
         categoryView.setVisible(true);
+    }
+    
+    public void openUsersManagement() {
+        presenter.showView();
+    }
+    
+    public void setManagementPresenter(UserManagementPresenter presenter) {
+        this.presenter = presenter;
     }
 
 }

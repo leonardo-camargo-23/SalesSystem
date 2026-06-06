@@ -508,7 +508,7 @@ public class ProductManagementView extends JFrame {
         rules.insets = new Insets(10, 10, 10, 10);
         generalInfoPanel.add(brandValueLabel, rules);
 
-        // ESTADO
+        // ESTADO //
 
         statusLabel = new CustomLabel(
                 "Estado:",
@@ -906,7 +906,7 @@ public class ProductManagementView extends JFrame {
                 BorderFactory.createEmptyBorder(10, 10, 10, 10)
         );
 
-        // SCROLL
+        // SCROLL //
 
         descriptionScrollPane = new JScrollPane(descriptionArea);
         descriptionScrollPane.setBorder(

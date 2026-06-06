@@ -602,7 +602,6 @@ public class ProductView extends JFrame {
                     return;
                 int w = imageLabel.getWidth();
                 int h = imageLabel.getHeight();
-
                 if (w > 0 && h > 0) {
                     // Se escala la imagen al tamaño actual del JLabel
                     Image scaled = originalImage.getScaledInstance(w, h, Image.SCALE_SMOOTH);
@@ -634,7 +633,6 @@ public class ProductView extends JFrame {
         // 2. OBTENER TAMAÑO DEL LABEL CONTENEDOR
         int w = imageLabel.getWidth();
         int h = imageLabel.getHeight();
-
         // 3. VALIDAR QUE EL COMPONENTE YA TIENE TAMAÑO
         if (w > 0 && h > 0) {
             // 4. ESCALAR IMAGEN AL TAMAÑO DEL LABEL
@@ -719,10 +717,6 @@ public class ProductView extends JFrame {
         });
         
     }
-    
-    public void productPresenter(ProductPresenter presenter) {
-        this.presenter = presenter;
-    }
 
     public void showMessage(String message) {
         JOptionPane.showMessageDialog(
@@ -790,7 +784,8 @@ public class ProductView extends JFrame {
      * @param product producto cuyos datos serán cargados
      */
     private void loadProductData(ProductModel product) {
-        // CARGAR DATOS BÁSICOS
+        // CARGAR DATOS BÁSICOS //
+        
         // Mostrar el código del producto
         codeField.setText(String.valueOf(product.getCode()));
         // Mostrar el nombre del producto

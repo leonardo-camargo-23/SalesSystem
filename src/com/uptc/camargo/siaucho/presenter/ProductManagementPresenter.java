@@ -42,10 +42,8 @@ public class ProductManagementPresenter {
         ProductModel model = new ProductModel();
         ProductView view = new ProductView(this);
         ProductPresenter presenter = new ProductPresenter(model, view);
-
         presenter.setPresenter(this);
         view.setPresenter(presenter);
-
         view.setVisible(true);
     }
 
@@ -58,10 +56,8 @@ public class ProductManagementPresenter {
         ProductModel model = new ProductModel();
         ProductView view = new ProductView(product, this);
         ProductPresenter presenter = new ProductPresenter(model, view, product);
-
         presenter.setPresenter(this);
         view.setPresenter(presenter);
-
         view.setVisible(true);
     }
 

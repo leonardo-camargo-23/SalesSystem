@@ -20,13 +20,9 @@ import java.util.Properties;
 public class PreferencesReader {
 
     // ARCHIVO EXTERNO (PERSISTENTE DEL USUARIO) //
-
-    private static final Path FILE_PATH = ImageDirectories
-            .getBaseFolder()
-            .resolve("preferences.properties");
+    private static final Path FILE_PATH = ImageDirectories.getBaseFolder().resolve("preferences.properties");
 
     // ARCHIVO DEFAULT DENTRO DEL JAR (RESOURCES) //
-
     private static final String RESOURCE_PATH = "/config/preferences.properties";
     private final Properties properties;
 
@@ -36,8 +32,7 @@ public class PreferencesReader {
         loadExternal();
     }
 
-    //CARGA CONFIGURACIÓN POR DEFECTO DESDE RESOURCES //
-
+    // CARGA CONFIGURACIÓN POR DEFECTO DESDE RESOURCES //
     private void loadDefaults() {
         try (InputStream is = getClass().getResourceAsStream(RESOURCE_PATH)) {
             if (is == null) {
@@ -50,7 +45,6 @@ public class PreferencesReader {
     }
 
     // CARGA CONFIGURACIÓN DEL USUARIO (SI EXISTE) //
-
     private void loadExternal() {
         File file = FILE_PATH.toFile();
         if (!file.exists())
@@ -63,7 +57,6 @@ public class PreferencesReader {
     }
 
     // GUARDA CONFIGURACIÓN DEL USUARIO //
-
     public void save(String fontFamily, float scale) {
         try {
             // Asegurar que la carpeta exista
@@ -87,5 +80,5 @@ public class PreferencesReader {
     public float getScale() {
         return Float.parseFloat(properties.getProperty("scale", "1.0"));
     }
-    
+
 }

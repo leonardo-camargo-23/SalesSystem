@@ -44,7 +44,7 @@ public class PreferencesPresenter {
         // Construir fuente para preview usando escala actual del sistema
         Font font = new Font(model.getSelectedFontFamily(), Font.PLAIN,
                 Math.round(ManagerFonts.BODY * ManagerFonts.getScale()));
-        // La fuente afecta ambos previews (consistencia visual)
+        // La fuente afecta ambos previews
         view.updateFontPreview(font);
         view.updateSizePreview(font);
     }

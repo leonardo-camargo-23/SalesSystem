@@ -23,8 +23,8 @@ import javax.swing.table.TableCellRenderer;
 public class ColorRenderer extends JPanel implements TableCellRenderer {
 
     /**
-     * Este método es llamado automáticamente por la JTable
-     * cada vez que necesita dibujar una celda.
+     * Este método es llamado automáticamente por la JTable cada vez que necesita
+     * dibujar una celda.
      *
      * @param table      la tabla donde se está renderizando la celda
      * @param value      el valor de la celda (puede ser cualquier objeto)
@@ -46,5 +46,5 @@ public class ColorRenderer extends JPanel implements TableCellRenderer {
         // Retorna este mismo JPanel como componente visual de la celda
         return this;
     }
-    
+
 }

@@ -40,6 +40,8 @@ public class AboutModel {
     public AboutModel() {
 
     }
+    
+    // GETTERS Y SETTERS //
 
     public String getDeveloper() {
         return developer;

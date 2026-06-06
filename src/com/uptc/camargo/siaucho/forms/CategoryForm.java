@@ -79,7 +79,7 @@ public class CategoryForm implements BaseFormInterface {
         return this.valid;
     }
 
-    // ---------- CLEAN METHODS ----------
+    // ---------- CLEAN METHODS ---------- //
 
     public String cleanId(String idText) {
         return idText == null ? "" : idText.trim();
@@ -97,7 +97,7 @@ public class CategoryForm implements BaseFormInterface {
         return status == null ? "" : status.trim();
     }
 
-    // ---------- GETTERS & SETTERS ----------
+    // ---------- GETTERS & SETTERS ---------- //
 
     public int getId() {
         return id;
