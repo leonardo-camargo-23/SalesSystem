@@ -17,7 +17,7 @@ import javax.swing.SwingConstants;
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
 import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
-import com.uptc.camargo.siaucho.view.theme.RobotoFont;
+import com.uptc.camargo.siaucho.view.theme.FiraFont;
 
 /**
  * Ventana de carga inicial del sistema. 

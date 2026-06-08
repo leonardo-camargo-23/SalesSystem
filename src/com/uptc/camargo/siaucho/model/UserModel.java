@@ -12,6 +12,7 @@ public class UserModel {
     private String status;
 
     public UserModel() {
+        
     }
 
     public UserModel(String userName, String password, String role, String status) {

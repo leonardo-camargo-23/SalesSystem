@@ -238,7 +238,7 @@ public class ProductView extends JFrame {
         
         // DESCRIPCIÓN DETALLADA //
         detailedDescriptionLabel = new CustomLabel(
-                "Descripción detallada:",
+                "Descripcion detallada:",
                 ManagerFonts.BODY,
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
@@ -364,7 +364,7 @@ public class ProductView extends JFrame {
 
         // STOCK MÍNIMO //
 
-        minimumStockLabel = new CustomLabel("Stock mínimo:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        minimumStockLabel = new CustomLabel("Stock minimo:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
         rules = new GridBagConstraints();
         rules.gridx = 1;
         rules.gridy = 8;

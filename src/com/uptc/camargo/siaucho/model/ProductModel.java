@@ -50,6 +50,10 @@ public class ProductModel {
         this.imagePath = imagePath;
         this.detailedDescription = detailedDescription;
     }
+    
+    public boolean isLowStock() {
+        return currentStock <= minimumStock;
+    }
 
     // GETTERS Y SETTERS //
 

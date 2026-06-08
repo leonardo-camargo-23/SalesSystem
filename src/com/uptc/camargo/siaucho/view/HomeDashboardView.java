@@ -1,14 +1,27 @@
 package com.uptc.camargo.siaucho.view;
 
+import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+import java.util.ArrayList;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.JFrame;
 import javax.swing.JMenuBar;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.SwingConstants;
+import javax.swing.border.TitledBorder;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.DefaultTableModel;
 
+import com.uptc.camargo.siaucho.model.ProductModel;
 import com.uptc.camargo.siaucho.presenter.HomeDashboardPresenter;
 import com.uptc.camargo.siaucho.view.components.CustomJMenu;
 import com.uptc.camargo.siaucho.view.components.CustomJMenuItem;
@@ -20,6 +33,14 @@ public class HomeDashboardView extends JFrame {
     HomeDashboardPresenter presenter;
 
     private JPanel principalPanel;
+    
+    // Panel izquierdo: productos con bajo stock
+    private JPanel lowStockPanel;
+    private JTable lowStockTable;
+    private JScrollPane lowStockScrollPane;
+
+    // Panel derecho: ventas recientes
+    private JPanel weeklySalesPanel;
 
     // Menu bar principal de la aplicación
     private JMenuBar menuBar;
@@ -64,8 +85,15 @@ public class HomeDashboardView extends JFrame {
 
         // Configuración básica de la ventana
         initVentana();
+        initPrincipalPanel();
+        initLowStockPanel();
+        initWeeklySalesPanel();
+        addPanels();
+
+        add(principalPanel);
 
         // ===================== MENU BAR ===================== //
+        
         menuBar = new JMenuBar();
         menuBar.setOpaque(true);
         menuBar.setBackground(Colors.COLOR_OLIVE_GREEN);
@@ -183,6 +211,8 @@ public class HomeDashboardView extends JFrame {
         manageProductsItem.addActionListener(e -> presenter.openProductManagement());
         manageUsersItem.addActionListener(e -> presenter.openUsersManagement());
         logoutItem.addActionListener(e -> presenter.logout());
+        newSaleItem.addActionListener(e -> presenter.openNewSale());
+        salesHistoryItem.addActionListener(e -> presenter.openHistorySale());
     }
 
     public void hideUsersMenu() {
@@ -190,5 +220,126 @@ public class HomeDashboardView extends JFrame {
         menuBar.revalidate();
         menuBar.repaint();
     }
+    
+    private void initPrincipalPanel() {
+        principalPanel = new JPanel(new GridBagLayout());
+        principalPanel.setBackground(Colors.COLOR_CREAM);
+    }
+    
+    private void initLowStockPanel() {
 
+        lowStockPanel = new JPanel(new BorderLayout());
+        lowStockPanel.setBackground(Colors.COLOR_CREAM);
+        lowStockPanel.setPreferredSize(new Dimension(450, 450));
+
+        TitledBorder border = BorderFactory.createTitledBorder(
+                "⚠ Productos con bajo stock"
+        );
+        border.setTitleFont(
+                ManagerFonts.build(Font.BOLD, ManagerFonts.TITLE)
+        );
+        border.setTitleColor(Colors.COLOR_INTENSE_RED);
+
+        lowStockPanel.setBorder(border);
+
+        lowStockTable = new JTable(
+                new DefaultTableModel(
+                        new Object[] {
+                                "Codigo",
+                                "Producto",
+                                "Stock"
+                        },
+                        0
+                )
+        );
+
+        // Fuente de las filas
+        lowStockTable.setFont(
+                ManagerFonts.build(Font.PLAIN, ManagerFonts.BODY)
+        );
+        lowStockTable.setRowHeight(30);
+
+        // Encabezado de la tabla
+        lowStockTable.getTableHeader().setBackground(Colors.COLOR_OLIVE_GREEN);
+        lowStockTable.getTableHeader().setForeground(Colors.COLOR_WHITE);
+        lowStockTable.getTableHeader().setFont(
+                ManagerFonts.build(Font.BOLD, ManagerFonts.BODY)
+        );
+        lowStockTable.getTableHeader().setOpaque(true);
+
+        // Centrar contenido de las celdas
+        DefaultTableCellRenderer centerRenderer =
+                new DefaultTableCellRenderer();
+        centerRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+
+        for (int i = 0; i < lowStockTable.getColumnCount(); i++) {
+            lowStockTable.getColumnModel()
+                    .getColumn(i)
+                    .setCellRenderer(centerRenderer);
+        }
+        lowStockTable.getColumnModel().getColumn(0).setPreferredWidth(70);  // Código
+        lowStockTable.getColumnModel().getColumn(1).setPreferredWidth(250); // Producto
+        lowStockTable.getColumnModel().getColumn(2).setPreferredWidth(70);  // Stock
+
+        lowStockScrollPane = new JScrollPane(lowStockTable);
+
+        lowStockPanel.add(lowStockScrollPane, BorderLayout.CENTER);
+    }
+    
+    /**
+     * Carga los productos con bajo stock en la tabla.
+     *
+     * @param products productos a mostrar
+     */
+    public void loadLowStockTable(ArrayList<ProductModel> products) {
+        DefaultTableModel model = (DefaultTableModel) lowStockTable.getModel();
+        model.setRowCount(0);
+        for (ProductModel product : products) {
+            model.addRow(new Object[] { product.getCode(), product.getName(), product.getCurrentStock() });
+        }
+    }
+    
+    private void initWeeklySalesPanel() {
+        weeklySalesPanel = new JPanel(new BorderLayout());
+        weeklySalesPanel.setBackground(Colors.COLOR_CREAM);
+        weeklySalesPanel.setPreferredSize(new Dimension(450, 450));
+        TitledBorder border = BorderFactory.createTitledBorder(
+                "📈 Ventas de la ultima semana"
+        );
+        border.setTitleFont(
+                ManagerFonts.build(Font.BOLD, ManagerFonts.TITLE)
+        );
+        border.setTitleColor(Colors.COLOR_OLIVE_GREEN);
+        weeklySalesPanel.setBorder(border);
+    }
+    
+    private void addPanels() {
+
+        GridBagConstraints rules;
+
+        // Panel de productos con bajo stock
+        rules = new GridBagConstraints();
+        rules.gridx = 0;
+        rules.gridy = 0;
+        rules.weightx = 0.5;
+        rules.weighty = 1.0;
+        rules.anchor = GridBagConstraints.CENTER;
+        rules.fill = GridBagConstraints.NONE;
+        rules.insets = new Insets(20, 20, 20, 20);
+
+        principalPanel.add(lowStockPanel, rules);
+
+        // Panel de ventas de la última semana
+        rules = new GridBagConstraints();
+        rules.gridx = 1;
+        rules.gridy = 0;
+        rules.weightx = 0.5;
+        rules.weighty = 1.0;
+        rules.anchor = GridBagConstraints.CENTER;
+        rules.fill = GridBagConstraints.NONE;
+        rules.insets = new Insets(20, 20, 20, 20);
+
+        principalPanel.add(weeklySalesPanel, rules);
+    }
+    
 }

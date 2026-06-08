@@ -64,6 +64,27 @@ public class ProductManagementModel {
     }
 
     /**
+     * Obtiene una lista con todos los productos que se encuentran en estado de
+     * stock bajo según el criterio definido en cada producto.
+     *
+     * @return lista de productos con existencias bajas
+     */
+    public ArrayList<ProductModel> calculateLowStockProducts() {
+        // Lista donde se almacenarán los productos con stock bajo
+        ArrayList<ProductModel> productsLowStock = new ArrayList<>();
+        // Recorre todos los productos registrados
+        for (ProductModel product : products) {
+            // Verifica si el producto tiene existencias bajas
+            if (product.isLowStock()) {
+                // Agrega el producto a la lista de resultados
+                productsLowStock.add(product);
+            }
+        }
+        // Retorna la lista de productos con stock bajo
+        return productsLowStock;
+    }
+
+    /**
      * obtiene la cantidad de productos almacenados
      *
      * @return número de productos
@@ -78,5 +99,5 @@ public class ProductManagementModel {
     public void clear() {
         products.clear();
     }
-    
+
 }

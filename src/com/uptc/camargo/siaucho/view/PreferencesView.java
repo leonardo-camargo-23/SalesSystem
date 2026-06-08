@@ -213,6 +213,7 @@ public class PreferencesView extends JFrame{
         fontComboBox = new JComboBox<>();
         fontComboBox.addItem("Segoe UI Symbol");
         fontComboBox.addItem("Symbola");
+        //fontComboBox.addItem("Fira Code");
         fontComboBox.setSelectedItem(
                 ManagerFonts.getCurrentFont().getFamily()
         );

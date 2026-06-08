@@ -69,15 +69,24 @@ public class Main {
     }
 
     public static void loadConfi() {
-        // Se carga las fuentes disponibles en el sistema
+        // Se cargan las fuentes disponibles en el sistema
         ManagerFonts.loadFonts();
         // Lee las preferencias guardadas del usuario
         PreferencesReader preferencesReader = new PreferencesReader();
         // Restaura la fuente seleccionada previamente
-        if (preferencesReader.getFontFamily().equals("Symbola")) {
-            ManagerFonts.setCurrentFont(2);
-        } else {
-            ManagerFonts.setCurrentFont(1);
+        switch (preferencesReader.getFontFamily()) {
+            case "Segoe UI Symbol":
+                ManagerFonts.setCurrentFont(1);
+                break;
+            case "Symbola":
+                ManagerFonts.setCurrentFont(2);
+                break;
+            case "Fira Code":
+                ManagerFonts.setCurrentFont(3);
+                break;
+            default:
+                ManagerFonts.setCurrentFont(1);
+                break;
         }
         // Restaura la escala de la interfaz
         ManagerFonts.setScale(preferencesReader.getScale());

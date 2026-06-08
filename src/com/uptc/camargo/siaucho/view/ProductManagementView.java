@@ -157,9 +157,9 @@ public class ProductManagementView extends JFrame {
     public void createTable() {
         // Columnas que se mostrarán en la tabla
         String[] columns = {
-                "Código",
+                "Codigo",
                 "Nombre",
-                "Categoría",
+                "Categoria",
                 "Marca",
                 "Stock",
                 "Estado"
@@ -360,7 +360,7 @@ public class ProductManagementView extends JFrame {
 
         // CODIGO //
         codeLabel = new CustomLabel(
-                "Código:",
+                "Codigo:",
                 ManagerFonts.BODY,
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
@@ -435,7 +435,7 @@ public class ProductManagementView extends JFrame {
         // CATEGORÍA //
 
         categoryLabel = new CustomLabel(
-                "Categoría:",
+                "Categoria:",
                 ManagerFonts.BODY,
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
@@ -635,7 +635,7 @@ public class ProductManagementView extends JFrame {
         // AGREGAR PESTAÑA //
 
         tabbedPane.addTab(
-                "Información General",
+                "Informacion General",
                 generalInfoPanel
         );
     }
@@ -773,7 +773,7 @@ public class ProductManagementView extends JFrame {
         // STOCK MÍNIMO //
 
         minimumStockLabel = new CustomLabel(
-                "Stock mínimo:",
+                "Stock minimo:",
                 ManagerFonts.BODY,
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
@@ -867,7 +867,7 @@ public class ProductManagementView extends JFrame {
         // TÍTULO DESCRIPCIÓN
 
         descriptionLabel = new CustomLabel(
-                "Descripción:",
+                "Descripcion:",
                 ManagerFonts.BODY,
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
@@ -929,7 +929,7 @@ public class ProductManagementView extends JFrame {
 
         // AGREGAR PESTAÑA
 
-        tabbedPane.addTab("Descripción", descriptionPanel
+        tabbedPane.addTab("Descripcion", descriptionPanel
         );
     }
     

@@ -27,6 +27,8 @@ public class ManagerFonts {
 
     // Fuente especial para símbolos/iconos (Symbola)
     private static Font symbolaFont;
+    
+    private static Font firaFont;
 
     // Fuente actualmente activa en la aplicación
     private static Font currentFont;
@@ -45,21 +47,28 @@ public class ManagerFonts {
     // INICIALIZACIÓN DE FUENTES //
 
     /**
-     * Carga las fuentes del sistema y registra fuentes externas. Debe ejecutarse al
-     * iniciar la aplicación.
+     * Carga las fuentes del sistema y registra las fuentes externas
+     * utilizadas por la aplicación. Debe ejecutarse al iniciar el sistema.
      */
     public static void loadFonts() {
         try {
-            // Cargar fuente externa Symbola desde recursos
-            symbolaFont = Font.createFont(Font.TRUETYPE_FONT,
-                    ManagerFonts.class.getResourceAsStream("/fonts/SymbolaFont/Symbola.ttf"));
-            // Registrar fuente en el sistema gráfico
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+            // Cargar fuente Symbola
+            symbolaFont = Font.createFont(
+                    Font.TRUETYPE_FONT,
+                    ManagerFonts.class.getResourceAsStream(
+                            "/fonts/SymbolaFont/Symbola.ttf"));
             ge.registerFont(symbolaFont);
+            // Cargar fuente Fira Code Medium
+            firaFont = Font.createFont(
+                    Font.TRUETYPE_FONT,
+                    ManagerFonts.class.getResourceAsStream(
+                            "/fonts/FiraCodeFont/FiraCode-Medium.ttf"));
+            ge.registerFont(firaFont);
         } catch (Exception e) {
             e.printStackTrace();
         }
-        // Fuente por defecto del sistema UI
+        // Fuente por defecto del sistema
         uiFont = new Font("Segoe UI Symbol", Font.PLAIN, 18);
         // Fuente inicial activa
         currentFont = uiFont;
@@ -70,10 +79,23 @@ public class ManagerFonts {
     /**
      * Cambia la fuente global activa.
      *
-     * @param option 1 = UI Font, 2 = Symbola Font
+     * @param option 1 = UI Font, 2 = Symbola Font, 3 = Fira Code Font
      */
     public static void setCurrentFont(int option) {
-        currentFont = (option == 1) ? uiFont : symbolaFont;
+        switch (option) {
+            case 1:
+                currentFont = uiFont;
+                break;
+            case 2:
+                currentFont = symbolaFont;
+                break;
+            case 3:
+                currentFont = firaFont;
+                break;
+            default:
+                currentFont = uiFont;
+                break;
+        }
     }
 
     /**
@@ -129,5 +151,9 @@ public class ManagerFonts {
     public static Font getSymbolaFont() {
         return symbolaFont;
     }
-
+    
+    public static Font getFiraFont() {
+        return firaFont;
+    }
+    
 }

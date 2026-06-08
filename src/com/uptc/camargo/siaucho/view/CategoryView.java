@@ -292,8 +292,8 @@ public class CategoryView extends JFrame {
          cancelButton = new CustomButton( 
                "✖  Cancelar",
                ManagerFonts.BODY,
-               Colors.COLOR_CHARCOAL_GRAY,
                Colors.COLOR_WHITE,
+               Colors.COLOR_CHARCOAL_GRAY,
                Font.BOLD
           );
          
@@ -321,8 +321,9 @@ public class CategoryView extends JFrame {
              this.dispose();
          });
          
-         this.actionsPanel.add(saveButton);
          this.actionsPanel.add(cancelButton);
+         this.actionsPanel.add(saveButton);
+
          principalPanel.add(actionsPanel, rules);
 
     }

@@ -78,5 +78,5 @@ public class CategoryManagementModel {
     public void clear() {
         categories.clear();
     }
-    
+
 }

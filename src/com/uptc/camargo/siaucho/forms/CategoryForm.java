@@ -159,4 +159,5 @@ public class CategoryForm implements BaseFormInterface {
     public ArrayList<String> getErrors() {
         return this.errors;
     }
+    
 }
