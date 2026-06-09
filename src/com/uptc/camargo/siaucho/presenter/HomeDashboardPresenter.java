@@ -93,7 +93,7 @@ public class HomeDashboardPresenter {
 
     private void configurePermissions() {
         // Oculta opciones del menú según el rol del usuario
-        if (!Session.getCurrentUser().getRole().equals("Administrador")) {
+        if (!Session.getCurrentUser().getRole().equals("Administracion")) {
             view.hideUsersMenu();
         }
     }

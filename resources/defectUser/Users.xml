@@ -2,8 +2,8 @@
 <users>
     <user>
         <userName>admin</userName>
-        <password>admin123</password>
-        <role>Administrador</role>
+        <password>123</password>
+        <role>Administracion</role>
         <status>Activo</status>
     </user>
 </users>
