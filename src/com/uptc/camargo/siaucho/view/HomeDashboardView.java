@@ -90,8 +90,6 @@ public class HomeDashboardView extends JFrame {
         initWeeklySalesPanel();
         addPanels();
 
-        add(principalPanel);
-
         // ===================== MENU BAR ===================== //
         
         menuBar = new JMenuBar();
@@ -191,12 +189,15 @@ public class HomeDashboardView extends JFrame {
         
         // ===================== ASIGNAR A LA VENTANA ===================== //
         setJMenuBar(menuBar);
+        
+
+        add(principalPanel);
     }
 
     public void initVentana() {
-        setTitle("Menú Principal");
+    	setTitle("Menú Principal");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setExtendedState(JFrame.MAXIMIZED_BOTH);
+        setExtendedState(JFrame.MAXIMIZED_BOTH);  
         setLocationRelativeTo(null);
     }
     

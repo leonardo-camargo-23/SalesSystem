@@ -24,7 +24,7 @@ public class Main {
     private static UserManagementPresenter userManagementPresenter;
 
     public static void main(String[] args) {
-
+    	
         // Ejecuta este bloque en el hilo de eventos de Swing
         // Este hilo es el encargado de dibujar y actualizar la interfaz gráfica
         SwingUtilities.invokeLater(() -> {

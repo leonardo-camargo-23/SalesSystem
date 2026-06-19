@@ -7,6 +7,7 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 
 import javax.swing.BorderFactory;
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -124,6 +125,7 @@ public class LoginView extends JFrame {
 
         loginButton = new CustomButton("Ingresar", ManagerFonts.TITLE, Colors.COLOR_WHITE,
                 Colors.COLOR_GOLDEN_YELLOW, Font.BOLD);
+
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 5;
