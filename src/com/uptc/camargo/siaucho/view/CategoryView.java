@@ -385,43 +385,50 @@ public class CategoryView extends JFrame {
      *
      * @param category categoría cuyos datos serán cargados
      */
-    private void loadCategoryData(CategoryModel category) {
+	private void loadCategoryData(CategoryModel category) {
 
-        // CARGAR DATOS BÁSICOS //
+		// CARGAR DATOS BÁSICOS //
 
-        // Mostrar el ID de la categoría
-        categoryIdTextField.setText(String.valueOf(category.getId()));
-        // Mostrar el nombre de la categoría
-        categoryNameTextField.setText(category.getName());
-        // Mostrar la descripción de la categoría
-        categoryDescriptionArea.setText(category.getDescription());
-        // Seleccionar el estado actual de la categoría
-        categoryStatusCombo.setSelectedItem(category.getStatus());
+		categoryIdTextField.setText(String.valueOf(category.getId()));
+		categoryNameTextField.setText(category.getName());
+		categoryDescriptionArea.setText(category.getDescription());
+		categoryStatusCombo.setSelectedItem(category.getStatus());
 
-        // CARGAR COLOR DE LA CATEGORÍA //
+		// CARGAR COLOR DE LA CATEGORÍA //
 
-        // Guardar el color seleccionado actualmente
-        selectedColor = category.getColor();
-        // Actualizar el color de fondo del botón
-        colorButton.setBackground(selectedColor);
-        // Convertir el color a formato hexadecimal (#RRGGBB)
-        String hex = String.format("#%02X%02X%02X", selectedColor.getRed(), selectedColor.getGreen(),
-                selectedColor.getBlue());
-        // Mostrar el valor hexadecimal en el botón
-        colorButton.setText(hex);
+		selectedColor = category.getColor();
+		colorButton.setBackground(selectedColor);
+		String hex = String.format("#%02X%02X%02X", selectedColor.getRed(), selectedColor.getGreen(),
+				selectedColor.getBlue());
+		colorButton.setText(hex);
 
-        // BLOQUEAR CAMPO ID //
+		// BLOQUEAR CAMPO ID //
 
-        // El ID no debe modificarse durante la edición
-        categoryIdTextField.setEditable(false);
-        // Cambiar color de fondo para indicar que está deshabilitado
-        categoryIdTextField.setBackground(new Color(230, 230, 230));
-        // Color del texto del campo bloqueado
-        categoryIdTextField.setForeground(Color.DARK_GRAY);
-        // Evitar que el usuario pueda enfocarlo con teclado o mouse
-        categoryIdTextField.setFocusable(false);
-    }
-    
+		categoryIdTextField.setEditable(false);
+		categoryIdTextField.setBackground(new Color(230, 230, 230));
+		categoryIdTextField.setForeground(Color.DARK_GRAY);
+		categoryIdTextField.setFocusable(false);
+
+		// RESTRICCIONES PARA LA CATEGORÍA GENERAL //
+
+		if ((category.isGeneralCategory())) {
+
+			// El nombre no debe modificarse
+			categoryNameTextField.setEditable(false);
+			categoryNameTextField.setBackground(new Color(230, 230, 230));
+			categoryNameTextField.setForeground(Color.DARK_GRAY);
+			categoryNameTextField.setFocusable(false);
+
+			// El estado no debe modificarse
+			categoryStatusCombo.setEnabled(false);
+			categoryStatusCombo.setBackground(new Color(230, 230, 230));
+			categoryStatusCombo.setForeground(Colors.COLOR_BLACK);
+
+			// Mensaje informativo opcional
+			categoryStatusCombo.setToolTipText("La categoría General no puede desactivarse");
+		}
+	}
+
     public void setPresenter(CategoryPresenter presenter) {
         this.presenter = presenter;
     }
@@ -468,5 +475,26 @@ public class CategoryView extends JFrame {
     public CustomButton getSaveButton() {
         return saveButton;
     }
+    
+    /**
+     * actualiza el identificador mostrado en el formulario
+     * y bloquea su edición porque es generado
+     * automáticamente por el sistema
+     *
+     * @param id identificador de la categoría
+     */
+	public void setCategoryId(int id) {
+		categoryIdTextField.setText(String.valueOf(id));
+
+		// El ID no debe modificarse
+		categoryIdTextField.setEditable(false);
+
+		// Cambiar apariencia para indicar bloqueo
+		categoryIdTextField.setBackground(new Color(230, 230, 230));
+		categoryIdTextField.setForeground(Color.DARK_GRAY);
+
+		// Evitar foco
+		categoryIdTextField.setFocusable(false);
+	}
 
 }

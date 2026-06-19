@@ -115,6 +115,7 @@ public class ManagementSalesPresenter {
     public void openSaleView(NewSaleModel sale) {
         // Crea la vista de detalle de la venta
         NewSaleView view = new NewSaleView();
+        view.setLoading(true);
         // Carga información general de la factura
         view.setInvoiceNumber(sale.getInvoiceNumber());
         view.setDate(sale.getDate());
@@ -131,9 +132,20 @@ public class ManagementSalesPresenter {
         // Carga los totales de la venta
         view.setSubtotal(sale.getSubtotal());
         view.setIva(sale.getIva());
+        view.setDiscount(sale.getDiscount());
         view.setTotal(sale.getTotal());
+        
+        // =========================
+        // MÉTODO DE PAGO
+        // =========================
+        String paymentMethod = sale.getPaymentMethod();
+        view.setPaymentMethod(paymentMethod);
+        view.setAmountReceived(sale.getAmountReceived());
+        view.setChange(sale.getChange());
+        
         // Bloquea la edición (modo solo lectura)
         view.setViewOnlyMode();
+
         // Muestra la ventana
         view.setVisible(true);
     }

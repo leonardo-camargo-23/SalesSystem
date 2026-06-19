@@ -96,6 +96,10 @@ public class CategoryPresenter {
     public void onClickAddCategory(String idText, String name, String description, Color color, String status) {
         CategoryForm form = new CategoryForm(idText, name, description, color, status);
         if (form.validate()) {
+        	if(presenter.existsCategoryByName(name)) {
+        		view.showMessage("El nombre ingresado ya existe");
+        		return;
+        	}
             model.setId(form.getId());
             model.setName(form.getName());
             model.setDescription(form.getDescription());

@@ -19,6 +19,7 @@ import javax.swing.ListSelectionModel;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.table.DefaultTableModel;
 
+import com.uptc.camargo.siaucho.utils.MoneyFormatter;
 import com.uptc.camargo.siaucho.view.components.CustomButton;
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
 import com.uptc.camargo.siaucho.view.components.CustomTextField;
@@ -161,6 +162,11 @@ public class AddProductDialog extends JDialog {
                         9999, // máximo
                         1 // incremento
                 ));
+		// Impedir escritura manual
+		JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) quantitySpinner.getEditor();
+
+		editor.getTextField().setEditable(false);
+		editor.getTextField().setFocusable(false);
         quantitySpinner.setPreferredSize(new Dimension(80, 30));
 
         quantityPanel.add(quantityLabel);
@@ -239,7 +245,7 @@ public class AddProductDialog extends JDialog {
      * @param stock stock disponible
      */
     public void addProductRow(int id, String name, double price, int stock) {
-        tableModel.addRow(new Object[] { id, name, price, stock });
+        tableModel.addRow(new Object[] { id, name, MoneyFormatter.formatCurrency(price), stock });
     }
 
     /**

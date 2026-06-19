@@ -44,6 +44,7 @@ public class ProductManagementPresenter {
         ProductPresenter presenter = new ProductPresenter(model, view);
         presenter.setPresenter(this);
         view.setPresenter(presenter);
+        view.setProductCode(this.generateNextProductCode());
         view.setVisible(true);
     }
 
@@ -153,6 +154,15 @@ public class ProductManagementPresenter {
     public ArrayList<CategoryModel> getAllCategories() {
         return categoryModel.getCategories();
     }
+    
+    /**
+     * obtiene las categorías activas
+     *
+     * @return lista de categorías
+     */
+    public ArrayList<CategoryModel> getActiveCategories() {
+        return categoryModel.getActiveCategories();
+    }
 
     /**
      * busca una categoría por su id
@@ -183,5 +193,15 @@ public class ProductManagementPresenter {
         }
         return "Sin categoría";
     }
+    
+    /**
+     * obtiene el siguiente código disponible
+     * para un nuevo producto
+     *
+     * @return siguiente código disponible
+     */
+	public int generateNextProductCode() {
+		return model.generateNextCode();
+	}
 
 }

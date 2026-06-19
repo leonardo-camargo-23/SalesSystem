@@ -38,6 +38,7 @@ public class CategoryManagementPresenter {
         CategoryPresenter presenter = new CategoryPresenter(model, view);
         view.setPresenter(presenter);
         presenter.setPresenter(this);
+        view.setCategoryId(this.generateNextCategoryId());
         view.setVisible(true);
     }
 
@@ -128,5 +129,42 @@ public class CategoryManagementPresenter {
         }
         this.loadCategories();
     }
+    
+    /**
+     * verifica si ya existe una categoría con el nombre indicado
+     *
+     * @param name nombre de la categoría a buscar
+     * @return true si existe una categoría con ese nombre,
+     *         false en caso contrario
+     */
+    public boolean existsCategoryByName(String name) {
+        return model.existsByName(name);
+    }
+
+    /**
+     * obtiene el siguiente identificador disponible
+     * para una nueva categoría
+     *
+     * @return siguiente id disponible
+     */
+    public int generateNextCategoryId() {
+        return model.generateNextId();
+    }
+    
+    /**
+     * verifica si la categoría indicada corresponde
+     * a la categoría general del sistema
+     *
+     * @param id identificador de la categoría
+     * @return true si es la categoría general,
+     *         false en caso contrario
+     */
+	public boolean isGeneralCategory(int id) {
+		CategoryModel category = model.getCategoryById(id);
+		if (category == null) {
+			return false;
+		}
+		return model.isGeneralCategory(category);
+	}
 
 }

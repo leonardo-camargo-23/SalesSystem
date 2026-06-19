@@ -80,7 +80,7 @@ public class ProductForm implements BaseFormInterface {
         } else {
             try {
                 categoryId = Integer.parseInt(category);
-                if (categoryId <= 0) {
+                if (categoryId < 0) {
                     addError("La categoría debe ser válida");
                 }
             } catch (NumberFormatException e) {

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <users>
-    <user>
-        <userName>admin</userName>
-        <password>123</password>
-        <role>Administracion</role>
-        <status>Activo</status>
-    </user>
+	<user>
+		<userName>admin</userName>
+		<password>123</password>
+		<role>Administracion</role>
+		<status>Activo</status>
+	</user>
 </users>

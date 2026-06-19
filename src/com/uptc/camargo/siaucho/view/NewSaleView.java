@@ -6,15 +6,21 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 
+import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.border.EmptyBorder;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.text.AbstractDocument;
 
 import com.uptc.camargo.siaucho.presenter.NewSalePresenter;
+import com.uptc.camargo.siaucho.utils.MoneyFormatter;
+import com.uptc.camargo.siaucho.utils.NumberFilter;
 import com.uptc.camargo.siaucho.view.components.CustomButton;
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
 import com.uptc.camargo.siaucho.view.components.CustomTextField;
@@ -105,7 +111,9 @@ public class NewSaleView extends JFrame {
     private CustomLabel discountTitleLabel;
 
     // Valor del descuento aplicado
-    private CustomLabel discountLabel;
+    private CustomTextField discountField;
+    
+    private CustomTextField discountFieldOnlyView;
 
     // Etiqueta de título para el total
     private CustomLabel totalTitleLabel;
@@ -117,8 +125,26 @@ public class NewSaleView extends JFrame {
 
     // Botón que confirma y registra la venta
     private CustomButton generateSaleButton;
+    
+    // Método de pago
+    private CustomLabel paymentMethodTitleLabel;
+    private JComboBox<String> paymentMethodCombo;
+    private CustomLabel paymentMethodLabel;
+
+    // Valor recibido
+    private CustomLabel amountReceivedTitleLabel;
+    private CustomTextField amountReceivedField;
+    
+    //
+    private CustomTextField amountReceivedFieldOnlyView;
+
+    // Cambio
+    private CustomLabel changeTitleLabel;
+    private CustomTextField changeField;
 
     private NewSalePresenter presenter;
+    
+    private boolean isLoading = false;
 
     public NewSaleView() {
 
@@ -135,7 +161,7 @@ public class NewSaleView extends JFrame {
         initProductsPanel();
         initSummaryPanel();
         initActionsPanel();
-
+        initListeners();
         addPanelsToPrincipalPanel();
 
     }
@@ -266,7 +292,14 @@ public class NewSaleView extends JFrame {
         productsPanel.setBackground(Colors.COLOR_CREAM);
 
         // Modelo de datos de la tabla de productos
-        tableModel = new DefaultTableModel(new Object[] { "Producto", "Cantidad", "Precio Unitario", "Subtotal" }, 0);
+        tableModel = new DefaultTableModel(
+                new Object[] { "Producto", "Cantidad", "Precio Unitario", "Subtotal" }, 0
+        ) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false; // bloquea edición
+            }
+        };
 
         // Tabla donde se muestran los productos de la venta
         productsTable = new JTable(tableModel);
@@ -282,19 +315,6 @@ public class NewSaleView extends JFrame {
         rules.fill = GridBagConstraints.BOTH;
         rules.insets = new Insets(5, 5, 5, 5);
 
-        // Acción del botón para agregar productos a la venta
-        addProductButton.addActionListener(e -> {
-            // Se abre el diálogo de selección de producto
-            AddProductDialog dialog = new AddProductDialog(this);
-            // Se cargan los productos disponibles en el diálogo
-            presenter.loadProducts(dialog);
-            // Se muestra el diálogo al usuario
-            dialog.setVisible(true);
-            // Si el usuario seleccionó un producto válido, se agrega a la venta
-            if (dialog.getSelectedProductId() != null) {
-                presenter.addProductToSale(dialog.getSelectedProductId(), dialog.getSelectedQuantity());
-            }
-        });
         // Se agrega la tabla dentro de un JScrollPane al panel
         productsPanel.add(new JScrollPane(productsTable), rules);
     }
@@ -380,7 +400,27 @@ public class NewSaleView extends JFrame {
 
         summaryPanel.add(discountTitleLabel, rules);
 
-        discountLabel = new CustomLabel("$0", ManagerFonts.BODY, Colors.COLOR_BLACK, Font.PLAIN);
+        discountField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_BLACK, Colors.COLOR_WHITE,
+				Font.PLAIN);
+        ((AbstractDocument) discountField.getDocument()).setDocumentFilter(new NumberFilter());
+        discountField.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                update();
+            }
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                update();
+            }
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                update();
+            }
+            private void update() {
+                presenter.updateTotals();
+                presenter.calculateChange();
+            }
+        });
 
         rules = new GridBagConstraints();
         rules.gridx = 1;
@@ -392,7 +432,24 @@ public class NewSaleView extends JFrame {
         rules.fill = GridBagConstraints.BOTH;
         rules.insets = new Insets(5, 5, 5, 5);
 
-        summaryPanel.add(discountLabel, rules);
+        summaryPanel.add(discountField, rules);
+        
+        discountFieldOnlyView = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_BLACK, Colors.COLOR_WHITE,
+				Font.PLAIN);
+        
+        rules = new GridBagConstraints();
+        rules.gridx = 1;
+        rules.gridy = 2;
+        rules.gridwidth = 1;
+        rules.gridheight = 1;
+        rules.weightx = 0.6;
+        rules.weighty = 0.0;
+        rules.fill = GridBagConstraints.BOTH;
+        rules.insets = new Insets(5, 5, 5, 5);
+
+        summaryPanel.add(discountFieldOnlyView, rules);
+        
+        discountFieldOnlyView.setVisible(this.isLoading);
 
         // Total //
 
@@ -423,7 +480,193 @@ public class NewSaleView extends JFrame {
         rules.insets = new Insets(5, 5, 5, 5);
 
         summaryPanel.add(totalLabel, rules);
+        
+        // Método de pago //
+ 
+        paymentMethodTitleLabel = new CustomLabel(
+                "Metodo de pago:",
+                ManagerFonts.BODY,
+                Colors.COLOR_OLIVE_GREEN,
+                Font.BOLD);
+
+        rules = new GridBagConstraints();
+        rules.gridx = 0;
+        rules.gridy = 4;
+        rules.weightx = 0.4;
+        rules.fill = GridBagConstraints.BOTH;
+        rules.insets = new Insets(5, 5, 5, 5);
+
+        summaryPanel.add(paymentMethodTitleLabel, rules);
+
+        paymentMethodCombo = new JComboBox<>(
+                new String[] { "Efectivo", "Transferencia" });
+
+        rules = new GridBagConstraints();
+        rules.gridx = 1;
+        rules.gridy = 4;
+        rules.weightx = 0.6;
+        rules.fill = GridBagConstraints.HORIZONTAL;
+        rules.insets = new Insets(5, 5, 5, 5);
+
+        summaryPanel.add(paymentMethodCombo, rules);
+        
+        paymentMethodLabel = new CustomLabel(
+                "",
+                ManagerFonts.BODY,
+                Colors.COLOR_BLACK,
+                Font.PLAIN
+        );
+
+        rules = new GridBagConstraints();
+        rules.gridx = 1;
+        rules.gridy = 4;
+        rules.weightx = 0.6;
+        rules.fill = GridBagConstraints.HORIZONTAL;
+        rules.insets = new Insets(5, 5, 5, 5);
+
+        summaryPanel.add(paymentMethodLabel, rules);
+        
+        paymentMethodCombo.setVisible(true);
+        paymentMethodLabel.setVisible(false);
+        
+		// =====================
+		// RECIBIDO (FILA 5)
+		// =====================
+
+		amountReceivedTitleLabel = new CustomLabel("Recibido:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+
+		rules = new GridBagConstraints();
+		rules.gridx = 0;
+		rules.gridy = 5;
+		rules.weightx = 0.4;
+		rules.fill = GridBagConstraints.BOTH;
+		rules.insets = new Insets(5, 5, 5, 5);
+
+		summaryPanel.add(amountReceivedTitleLabel, rules);
+
+		// campo recibido (
+		amountReceivedField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_BLACK, Colors.COLOR_WHITE,
+				Font.PLAIN);
+
+		((AbstractDocument) amountReceivedField.getDocument()).setDocumentFilter(new NumberFilter());
+		amountReceivedField.getDocument().addDocumentListener(new DocumentListener() {
+			@Override
+			public void insertUpdate(DocumentEvent e) {
+				updateChange();
+			}
+			@Override
+			public void removeUpdate(DocumentEvent e) {
+				updateChange();
+			}
+			@Override
+			public void changedUpdate(DocumentEvent e) {
+				updateChange();
+			}
+			private void updateChange() {
+				presenter.calculateChange();
+			}
+		});
+		
+		rules = new GridBagConstraints();
+		rules.gridx = 1;
+		rules.gridy = 5;
+		rules.weightx = 0.6;
+		rules.fill = GridBagConstraints.HORIZONTAL;
+		rules.insets = new Insets(5, 5, 5, 5);
+
+		summaryPanel.add(amountReceivedField, rules);
+		
+		amountReceivedFieldOnlyView = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_BLACK, Colors.COLOR_WHITE,
+				Font.PLAIN);
+		
+		rules = new GridBagConstraints();
+		rules.gridx = 1;
+		rules.gridy = 5;
+		rules.weightx = 0.6;
+		rules.fill = GridBagConstraints.HORIZONTAL;
+		rules.insets = new Insets(5, 5, 5, 5);
+
+		summaryPanel.add(amountReceivedFieldOnlyView, rules);
+		
+		amountReceivedFieldOnlyView.setVisible(this.isLoading);
+
+		// =====================
+		// CAMBIO (FILA 6)
+		// =====================
+
+		changeTitleLabel = new CustomLabel("Cambio:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+
+		rules = new GridBagConstraints();
+		rules.gridx = 0;
+		rules.gridy = 6;
+		rules.weightx = 0.4;
+		rules.fill = GridBagConstraints.BOTH;
+		rules.insets = new Insets(5, 5, 5, 5);
+
+		summaryPanel.add(changeTitleLabel, rules);
+
+		changeField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_BLACK, new Color(230, 230, 230), Font.PLAIN);
+
+		changeField.setEditable(false);
+		changeField.setFocusable(false);
+
+		rules = new GridBagConstraints();
+		rules.gridx = 1;
+		rules.gridy = 6;
+		rules.weightx = 0.6;
+		rules.fill = GridBagConstraints.HORIZONTAL;
+		rules.insets = new Insets(5, 5, 5, 5);
+
+		summaryPanel.add(changeField, rules);
+	}
+    
+    public void initListeners() {
+
+        // Listener del combo de método de pago
+    	paymentMethodCombo.addActionListener(e -> {
+    	    if (isLoading) return;
+    	    updatePaymentUI();
+    	});
+
+        // Listener del botón para agregar productos a la venta
+        addProductButton.addActionListener(e -> {
+            // Abre el diálogo para seleccionar un producto
+            AddProductDialog dialog = new AddProductDialog(this);
+            // Carga los productos disponibles en el diálogo desde el presenter
+            presenter.loadProducts(dialog);
+            // Muestra el diálogo al usuario (modal)
+            dialog.setVisible(true);
+            // Si el usuario seleccionó un producto válido, lo agrega a la venta
+            if (dialog.getSelectedProductId() != null) {
+                presenter.addProductToSale(
+                        dialog.getSelectedProductId(),
+                        dialog.getSelectedQuantity()
+                );
+            }
+        });
+
+        // Listener del botón para procesar la venta
+        generateSaleButton.addActionListener(e -> {
+            // Validación: no permitir generar venta sin productos
+            if (tableModel.getRowCount() == 0) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "No puedes procesar la venta sin productos agregados.",
+                        "Error",
+                        JOptionPane.WARNING_MESSAGE
+                );
+                return;
+            }
+            // Llama al presenter para generar la venta
+            // Se envía el cliente y el método de pago seleccionado
+            presenter.generateSale(
+                    customerField.getText(),
+                    this.getPaymentMethod()
+            );
+        });
+        
     }
+
     
     /**
      * Inicializa el panel de acciones de la venta.
@@ -445,18 +688,7 @@ public class NewSaleView extends JFrame {
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
-        generateSaleButton.addActionListener(e -> {
-            if (tableModel.getRowCount() == 0) {
-                JOptionPane.showMessageDialog(
-                        this,
-                        "No puedes procesar la venta sin productos agregados.",
-                        "Error",
-                        JOptionPane.WARNING_MESSAGE
-                );
-                return;
-            }
-            presenter.generateSale(customerField.getText());
-        });
+
         // Restricciones de posicionamiento del botón en el panel
         GridBagConstraints rules = new GridBagConstraints();
         rules.gridx = 0;
@@ -566,7 +798,7 @@ public class NewSaleView extends JFrame {
      * @param subtotal    resultado de multiplicar cantidad por precio
      */
     public void addProductRow(String productName, int quantity, double price, double subtotal) {
-        tableModel.addRow(new Object[] { productName, quantity, price, subtotal });
+        tableModel.addRow(new Object[] { productName, quantity, MoneyFormatter.formatCurrency(price), MoneyFormatter.formatCurrency(subtotal) });
     }
     
     // Getters and Setters //
@@ -600,15 +832,37 @@ public class NewSaleView extends JFrame {
     }
     
     public void setSubtotal(double subtotal) {
-        subtotalLabel.setText("$ " + subtotal);
+        subtotalLabel.setText(MoneyFormatter.formatCurrency(subtotal));
     }
 
     public void setIva(double iva) {
-        ivaLabel.setText("$ " + iva);
+        ivaLabel.setText(MoneyFormatter.formatCurrency(iva));
     }
 
     public void setTotal(double total) {
-        totalLabel.setText("$ " + total);
+        totalLabel.setText(MoneyFormatter.formatCurrency(total));
+    }
+    
+    /**
+     * Obtiene el valor del descuento ingresado
+     *
+     * @return descuento
+     */
+    public double getDiscount() {
+        String text = discountField.getText();
+        if (text == null || text.trim().isEmpty()) {
+            return 0;
+        }
+        return MoneyFormatter.parse(text);
+    }
+
+    /**
+     * Establece el valor del descuento
+     *
+     * @param discount valor del descuento
+     */
+    public void setDiscount(double discount) {
+        discountFieldOnlyView.setText(MoneyFormatter.formatCurrency(discount));
     }
 
     public void showMessage(String message) {
@@ -657,7 +911,79 @@ public class NewSaleView extends JFrame {
         // =========================
         // OPCIONAL: CAMBIAR TÍTULO DE VENTANA
         // =========================
+        paymentMethodCombo.setVisible(false);
+        paymentMethodLabel.setVisible(true);
+        
+        amountReceivedField.setVisible(false);
+        
+        amountReceivedFieldOnlyView.setVisible(true);
+        amountReceivedFieldOnlyView.setEditable(false);
+        amountReceivedFieldOnlyView.setFocusable(false);
+        amountReceivedFieldOnlyView.setBackground(new Color(230,230,230));
+        
+        discountField.setVisible(false);
+        
+        discountFieldOnlyView.setVisible(true);
+        discountFieldOnlyView.setEditable(false);
+        discountFieldOnlyView.setFocusable(false);
+        discountFieldOnlyView.setBackground(new Color(230,230,230));
+        
         setTitle("Venta (Solo Visualización)");
     }
+	
+	/**
+	 * obtiene el método de pago seleccionado
+	 *
+	 * @return método de pago seleccionado
+	 */
+	public String getPaymentMethod() {
+	    return (String) paymentMethodCombo.getSelectedItem();
+	}
+	
+	public double getAmountReceived() {
+	    try {
+	        return MoneyFormatter.parse(amountReceivedField.getText());
+	    } catch (Exception e) {
+	        return 0;
+	    }
+	}
+
+	public void setAmountReceived(double amountReceived) {
+		amountReceivedFieldOnlyView.setText(MoneyFormatter.formatCurrency(amountReceived));
+	}
+
+	public double getChange() {
+	    try {
+	        return MoneyFormatter.parse(changeField.getText());
+	    } catch (Exception e) {
+	        return 0;
+	    }
+	}
+
+	public void setChange(double change) {
+	    changeField.setText(MoneyFormatter.formatCurrency(change));
+	}
+	
+	/**
+	 * Establece el método de pago en modo visualización
+	 */
+	public void setPaymentMethod(String method) {
+	    paymentMethodLabel.setText(method);
+	    // sincroniza también el combo por si se reutiliza la vista
+	    paymentMethodCombo.setSelectedItem(method);
+	}
+	
+	private void updatePaymentUI() {
+	    boolean cash = paymentMethodCombo.getSelectedItem().equals("Efectivo");
+
+	    amountReceivedTitleLabel.setVisible(cash);
+	    amountReceivedField.setVisible(cash);
+	    changeTitleLabel.setVisible(cash);
+	    changeField.setVisible(cash);
+	}
+
+	public void setLoading(boolean isLoading) {
+		this.isLoading = isLoading;
+	}
 
 }

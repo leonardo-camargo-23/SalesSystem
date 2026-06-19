@@ -91,81 +91,71 @@ public class SaleXmlManager {
         Document doc = createFile();
         Element root = doc.getDocumentElement();
 
-        // Limpia contenido anterior del XML
+        // =========================
+        // LIMPIAR XML ANTERIOR
+        // =========================
         while (root.hasChildNodes()) {
             root.removeChild(root.getFirstChild());
         }
-        // Recorre cada venta
+
+        // =========================
+        // RECORRER VENTAS
+        // =========================
         for (NewSaleModel sale : sales) {
 
             Element saleXML = doc.createElement("sale");
 
-            // Datos generales de la venta
-            Element invoiceNumber = doc.createElement("invoiceNumber");
-            invoiceNumber.appendChild(doc.createTextNode(sale.getInvoiceNumber()));
-            saleXML.appendChild(invoiceNumber);
+            // =========================
+            // DATOS GENERALES DE VENTA
+            // =========================
+            saleXML.appendChild(createText(doc, "invoiceNumber", sale.getInvoiceNumber()));
+            saleXML.appendChild(createText(doc, "date", sale.getDate()));
+            saleXML.appendChild(createText(doc, "customer", sale.getCustomer()));
+            saleXML.appendChild(createText(doc, "seller", sale.getSeller()));
 
-            Element date = doc.createElement("date");
-            date.appendChild(doc.createTextNode(sale.getDate()));
-            saleXML.appendChild(date);
+            // =========================
+            // MÉTODO DE PAGO
+            // =========================
+            saleXML.appendChild(createText(doc, "paymentMethod", sale.getPaymentMethod()));
 
-            Element customer = doc.createElement("customer");
-            customer.appendChild(doc.createTextNode(sale.getCustomer()));
-            saleXML.appendChild(customer);
+            // =========================
+            // DINERO RECIBIDO Y CAMBIO
+            // =========================
+            saleXML.appendChild(createText(doc, "amountReceived", String.valueOf(sale.getAmountReceived())));
+            saleXML.appendChild(createText(doc, "change", String.valueOf(sale.getChange())));
 
-            Element seller = doc.createElement("seller");
-            seller.appendChild(doc.createTextNode(sale.getSeller()));
-            saleXML.appendChild(seller);
-
-            // Productos vendidos
+            // =========================
+            // PRODUCTOS VENDIDOS
+            // =========================
             Element products = doc.createElement("products");
 
             for (SaleProductModel item : sale.getProducts()) {
+
                 Element product = doc.createElement("product");
 
-                // Código del producto
-                Element productId = doc.createElement("productId");
-                productId.appendChild(doc.createTextNode(String.valueOf(item.getProductCode())));
-                product.appendChild(productId);
-
-                // Nombre del producto (snapshot)
-                Element productName = doc.createElement("productName");
-                productName.appendChild(doc.createTextNode(item.getProductName()));
-                product.appendChild(productName);
-
-                // Precio unitario en el momento de la venta
-                Element unitPrice = doc.createElement("unitPrice");
-                unitPrice.appendChild(doc.createTextNode(String.valueOf(item.getUnitPrice())));
-                product.appendChild(unitPrice);
-
-                // Cantidad vendida
-                Element quantity = doc.createElement("quantity");
-                quantity.appendChild(doc.createTextNode(String.valueOf(item.getQuantity())));
-                product.appendChild(quantity);
+                product.appendChild(createText(doc, "productId", String.valueOf(item.getProductCode())));
+                product.appendChild(createText(doc, "productName", item.getProductName()));
+                product.appendChild(createText(doc, "unitPrice", String.valueOf(item.getUnitPrice())));
+                product.appendChild(createText(doc, "quantity", String.valueOf(item.getQuantity())));
 
                 products.appendChild(product);
             }
+
             saleXML.appendChild(products);
 
-            // Totales
-            Element subtotal = doc.createElement("subtotal");
-            subtotal.appendChild(doc.createTextNode(String.valueOf(sale.getSubtotal())));
-            saleXML.appendChild(subtotal);
+            // =========================
+            // TOTALES DE LA VENTA
+            // =========================
+            saleXML.appendChild(createText(doc, "subtotal", String.valueOf(sale.getSubtotal())));
+            saleXML.appendChild(createText(doc, "iva", String.valueOf(sale.getIva())));
+            saleXML.appendChild(createText(doc, "discount", String.valueOf(sale.getDiscount())));
+            saleXML.appendChild(createText(doc, "total", String.valueOf(sale.getTotal())));
 
-            Element iva = doc.createElement("iva");
-            iva.appendChild(doc.createTextNode(String.valueOf(sale.getIva())));
-            saleXML.appendChild(iva);
-
-            Element discount = doc.createElement("discount");
-            discount.appendChild(doc.createTextNode(String.valueOf(sale.getDiscount())));
-            saleXML.appendChild(discount);
-
-            Element total = doc.createElement("total");
-            total.appendChild(doc.createTextNode(String.valueOf(sale.getTotal())));
-            saleXML.appendChild(total);
-
+            // Agregar venta al XML
             root.appendChild(saleXML);
         }
+
+        // Guardar archivo final
         saveDocument(doc);
     }
 
@@ -187,38 +177,62 @@ public class SaleXmlManager {
 
         ArrayList<NewSaleModel> sales = new ArrayList<>();
 
-        // Recorre todas las ventas
+        // =========================
+        // RECORRER TODAS LAS VENTAS
+        // =========================
         for (int i = 0; i < saleList.getLength(); i++) {
+
             Element saleXML = (Element) saleList.item(i);
 
             NewSaleModel sale = new NewSaleModel();
 
-            // Datos generales
+            // =========================
+            // DATOS GENERALES
+            // =========================
             sale.setInvoiceNumber(getText(saleXML, "invoiceNumber"));
             sale.setDate(getText(saleXML, "date"));
             sale.setCustomer(getText(saleXML, "customer"));
             sale.setSeller(getText(saleXML, "seller"));
 
-            sale.setSubtotal(Double.parseDouble(getText(saleXML, "subtotal")));
-            sale.setIva(Double.parseDouble(getText(saleXML, "iva")));
-            sale.setDiscount(Double.parseDouble(getText(saleXML, "discount")));
-            sale.setTotal(Double.parseDouble(getText(saleXML, "total")));
+            // =========================
+            // MÉTODO DE PAGO
+            // =========================
+            sale.setPaymentMethod(getText(saleXML, "paymentMethod"));
 
-            // Productos
+            // =========================
+            // DINERO RECIBIDO Y CAMBIO
+            // =========================
+            sale.setAmountReceived(parseDouble(getText(saleXML, "amountReceived")));
+            sale.setChange(parseDouble(getText(saleXML, "change")));
+
+            // =========================
+            // TOTALES
+            // =========================
+            sale.setSubtotal(parseDouble(getText(saleXML, "subtotal")));
+            sale.setIva(parseDouble(getText(saleXML, "iva")));
+            sale.setDiscount(parseDouble(getText(saleXML, "discount")));
+            sale.setTotal(parseDouble(getText(saleXML, "total")));
+
+            // =========================
+            // PRODUCTOS DE LA VENTA
+            // =========================
             NodeList productList = saleXML.getElementsByTagName("product");
 
             for (int j = 0; j < productList.getLength(); j++) {
+
                 Element productXML = (Element) productList.item(j);
 
-                int productId = Integer.parseInt(getText(productXML, "productId"));
+                int productId = parseInt(getText(productXML, "productId"));
                 String productName = getText(productXML, "productName");
-                double unitPrice = Double.parseDouble(getText(productXML, "unitPrice"));
-                int quantity = Integer.parseInt(getText(productXML, "quantity"));
+                double unitPrice = parseDouble(getText(productXML, "unitPrice"));
+                int quantity = parseInt(getText(productXML, "quantity"));
 
                 sale.addProductHistory(productId, productName, unitPrice, quantity);
             }
+
             sales.add(sale);
         }
+
         return sales;
     }
 
@@ -233,6 +247,28 @@ public class SaleXmlManager {
         NodeList list = element.getElementsByTagName(tag);
         Element node = (Element) list.item(0);
         return node.getTextContent();
+    }
+    
+    private Element createText(Document doc, String tag, String value) {
+        Element element = doc.createElement(tag);
+        element.appendChild(doc.createTextNode(value == null ? "" : value));
+        return element;
+    }
+
+    private double parseDouble(String value) {
+        try {
+            return (value == null || value.isEmpty()) ? 0 : Double.parseDouble(value);
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
+    private int parseInt(String value) {
+        try {
+            return (value == null || value.isEmpty()) ? 0 : Integer.parseInt(value);
+        } catch (Exception e) {
+            return 0;
+        }
     }
     
 }

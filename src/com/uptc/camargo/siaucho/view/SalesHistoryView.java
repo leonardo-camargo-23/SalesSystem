@@ -18,6 +18,7 @@ import javax.swing.table.DefaultTableModel;
 
 import com.uptc.camargo.siaucho.model.NewSaleModel;
 import com.uptc.camargo.siaucho.presenter.SalesHistoryPresenter;
+import com.uptc.camargo.siaucho.utils.MoneyFormatter;
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
 import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
@@ -286,20 +287,20 @@ public class SalesHistoryView extends JFrame {
      * @param sales lista de ventas a mostrar
      */
     public void loadTable(ArrayList<NewSaleModel> sales) {
-        // Obtener el modelo de la tabla
+
         DefaultTableModel model = (DefaultTableModel) salesTable.getModel();
-        // Eliminar todas las filas actuales
         model.setRowCount(0);
-        // Agregar cada venta como una nueva fila
+
         for (NewSaleModel sale : sales) {
+
             model.addRow(new Object[] {
-                    sale.getInvoiceNumber(), // Venta (código factura)
-                    sale.getDate(),          // Fecha
-                    sale.getCustomer(),      // Cliente
-                    sale.getTotalProducts(), // Total productos
-                    sale.getSubtotal(),      // Subtotal
-                    sale.getDiscount(),      // Descuento
-                    sale.getTotal()          // Total
+                    sale.getInvoiceNumber(),
+                    sale.getDate(),
+                    sale.getCustomer(),
+                    sale.getTotalProducts(),
+                    MoneyFormatter.formatCurrency(sale.getSubtotal()),
+                    MoneyFormatter.formatCurrency(sale.getDiscount()),
+                    MoneyFormatter.formatCurrency(sale.getTotal())
             });
         }
     }
@@ -309,15 +310,15 @@ public class SalesHistoryView extends JFrame {
     }
     
     public void setSubtotal(double value) {
-        subtotalLabelValue.setText("$ " + String.format("%.2f", value));
+        subtotalLabelValue.setText(MoneyFormatter.formatCurrency(value));
     }
 
     public void setDiscounts(double value) {
-        discountLabelValue.setText("$ " + String.format("%.2f", value));
+        discountLabelValue.setText(MoneyFormatter.formatCurrency(value));
     }
 
     public void setGrandTotal(double value) {
-        grandTotalLabelValue.setText("$ " + String.format("%.2f", value));
+        grandTotalLabelValue.setText(MoneyFormatter.formatCurrency(value));
     }
     
     public void setPresenter(SalesHistoryPresenter presenter) {

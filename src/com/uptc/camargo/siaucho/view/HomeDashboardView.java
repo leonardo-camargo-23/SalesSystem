@@ -242,16 +242,12 @@ public class HomeDashboardView extends JFrame {
 
         lowStockPanel.setBorder(border);
 
-        lowStockTable = new JTable(
-                new DefaultTableModel(
-                        new Object[] {
-                                "Codigo",
-                                "Producto",
-                                "Stock"
-                        },
-                        0
-                )
-        );
+		lowStockTable = new JTable(new DefaultTableModel(new Object[] { "Codigo", "Producto", "Stock" }, 0) {
+			@Override
+			public boolean isCellEditable(int row, int column) {
+				return false; // BLOQUEA EDICIÓN COMPLETA
+			}
+		});
 
         // Fuente de las filas
         lowStockTable.setFont(

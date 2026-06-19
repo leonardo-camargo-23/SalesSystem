@@ -92,6 +92,25 @@ public class ProductManagementModel {
     public int size() {
         return products.size();
     }
+    
+    /**
+     * obtiene el siguiente código disponible
+     * para un nuevo producto
+     *
+     * busca el mayor código registrado en la lista
+     * y retorna ese valor incrementado en una unidad
+     *
+     * @return siguiente código disponible
+     */
+	public int generateNextCode() {
+		int maxCode = 0;
+		for (ProductModel product : products) {
+			if (product.getCode() > maxCode) {
+				maxCode = product.getCode();
+			}
+		}
+		return maxCode + 1;
+	}
 
     /**
      * elimina todos los productos de la lista

@@ -74,5 +74,14 @@ public class CategoryModel {
     public String toString() {
         return name;
     }
+    
+	/**
+	 * indica si la categoría corresponde a la categoría general del sistema
+	 *
+	 * @return true si es la categoría general
+	 */
+	public boolean isGeneralCategory() {
+		return id == 0;
+	}
 
 }

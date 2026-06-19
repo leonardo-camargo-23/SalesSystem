@@ -191,7 +191,7 @@ public class ProductView extends JFrame {
         rules.insets = new Insets(5, 5, 0, 5);
         mainPanel.add(categoryLabel, rules);
         
-        ArrayList<CategoryModel> categories = presenterMangement.getAllCategories();
+        ArrayList<CategoryModel> categories = presenterMangement.getActiveCategories();
         categoryComboBox = new JComboBox<>();
         for (CategoryModel c : categories) {
             categoryComboBox.addItem(c);
@@ -905,6 +905,27 @@ public class ProductView extends JFrame {
     public String getImagePath() {
         return imagePath;
     }
+    
+    /**
+     * actualiza el código mostrado en el formulario
+     * y bloquea su edición porque es generado
+     * automáticamente por el sistema
+     *
+     * @param code código del producto
+     */
+	public void setProductCode(int code) {
+		codeField.setText(String.valueOf(code));
+
+		// El código no debe modificarse
+		codeField.setEditable(false);
+
+		// Cambiar apariencia para indicar bloqueo
+		codeField.setBackground(new Color(230, 230, 230));
+		codeField.setForeground(Color.DARK_GRAY);
+
+		// Evitar foco
+		codeField.setFocusable(false);
+	}
 
 }
 

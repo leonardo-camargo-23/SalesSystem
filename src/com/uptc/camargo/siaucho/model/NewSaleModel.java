@@ -9,6 +9,16 @@ import java.util.ArrayList;
  * valores económicos asociados a la venta.
  */
 public class NewSaleModel {
+	
+	/**
+	 * método de pago en efectivo
+	 */
+	public static final String PAYMENT_CASH = "Efectivo";
+
+	/**
+	 * método de pago por transferencia
+	 */
+	public static final String PAYMENT_TRANSFER = "Transferencia";
 
     // Número único de la factura.
     private String invoiceNumber;
@@ -36,6 +46,15 @@ public class NewSaleModel {
 
     // Valor final a pagar.
     private double total;
+    
+    // Método de pago utilizado en la venta.
+    private String paymentMethod;
+
+    // Valor recibido del cliente (solo efectivo).
+    private double amountReceived;
+
+    // Cambio entregado al cliente (solo efectivo).
+    private double change;
 
     /**
      * Constructor por defecto. Inicializa la lista de productos vacía.
@@ -116,6 +135,30 @@ public class NewSaleModel {
 
     public void setTotal(double total) {
         this.total = total;
+    }
+    
+    public String getPaymentMethod() {
+        return paymentMethod;
+    }
+
+    public void setPaymentMethod(String paymentMethod) {
+        this.paymentMethod = paymentMethod;
+    }
+
+    public double getAmountReceived() {
+        return amountReceived;
+    }
+
+    public void setAmountReceived(double amountReceived) {
+        this.amountReceived = amountReceived;
+    }
+
+    public double getChange() {
+        return change;
+    }
+
+    public void setChange(double change) {
+        this.change = change;
     }
 
     /**
