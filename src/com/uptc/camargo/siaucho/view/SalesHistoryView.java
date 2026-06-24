@@ -1,6 +1,7 @@
 package com.uptc.camargo.siaucho.view;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
@@ -14,6 +15,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
+import javax.swing.UIManager;
 import javax.swing.table.DefaultTableModel;
 
 import com.uptc.camargo.siaucho.model.NewSaleModel;
@@ -21,6 +23,7 @@ import com.uptc.camargo.siaucho.presenter.SalesHistoryPresenter;
 import com.uptc.camargo.siaucho.utils.MoneyFormatter;
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
 import com.uptc.camargo.siaucho.view.theme.Colors;
+import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 
 public class SalesHistoryView extends JFrame {
@@ -68,8 +71,7 @@ public class SalesHistoryView extends JFrame {
         mainPanel.setBorder(
                 BorderFactory.createEmptyBorder(20, 20, 20, 20)
         );
-        // Color de fondo
-        mainPanel.setBackground(Colors.COLOR_CREAM);
+        
         initComponents();
         // Se asigna como contenido principal del JFrame
         this.add(mainPanel);
@@ -77,9 +79,9 @@ public class SalesHistoryView extends JFrame {
     
     private void configureWindow() {
         // Título de la ventana
-        setTitle("Sales History");
+        setTitle("Sales history");
         // Tamaño inicial de la ventana
-        setSize(1000, 600);
+        setSize(1200, 700);
         // La ventana se abre centrada en la pantalla
         setLocationRelativeTo(null);
         // Operación al cerrar la ventana (cierra la aplicación)
@@ -91,10 +93,9 @@ public class SalesHistoryView extends JFrame {
     private void initTitlePanel() {
         // PANEL PRINCIPAL DEL TÍTULO
         titlePanel = new JPanel();
-        titlePanel.setBackground(Colors.COLOR_CREAM);
         // LABEL DEL TÍTULO
         titleLabel = new CustomLabel(
-                "Historial de Ventas",
+                "Historial de ventas",
                 ManagerFonts.TITLE,
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
@@ -107,13 +108,13 @@ public class SalesHistoryView extends JFrame {
     private void initTablePanel() {
         // PANEL PRINCIPAL
         tablePanel = new JPanel(new BorderLayout());
-        tablePanel.setBackground(Colors.COLOR_CREAM);
+
         // COLUMNAS
         tableColumns = new String[]{
                 "Venta",
                 "Fecha",
                 "Cliente",
-                "Total productos",
+                "Productos",
                 "Subtotal",
                 "Descuento",
                 "Total"
@@ -128,11 +129,21 @@ public class SalesHistoryView extends JFrame {
                 return false;
             }
         };
-
+        
         // TABLA
         salesTable = new JTable(tableModel);
+
+        salesTable.getTableHeader().setFont(
+                ManagerFonts.build(Font.BOLD, ManagerFonts.SUBTITLE)
+        );
+        salesTable.setFont(
+                ManagerFonts.build(Font.PLAIN, ManagerFonts.BODY)
+        );
+        salesTable.setRowHeight(
+                ManagerFonts.build(Font.PLAIN, ManagerFonts.BODY).getSize() + 10
+        );
         tableScrollPane = new JScrollPane(salesTable);
-        tableScrollPane.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
         salesTable.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
             public void mouseClicked(java.awt.event.MouseEvent e) {
@@ -152,7 +163,7 @@ public class SalesHistoryView extends JFrame {
     private void initSummaryPanel() {
 
         summaryPanel = new JPanel(new GridBagLayout());
-        summaryPanel.setBackground(Colors.COLOR_CREAM);
+
         summaryPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
         GridBagConstraints rules = new GridBagConstraints();
@@ -164,7 +175,7 @@ public class SalesHistoryView extends JFrame {
         // TOTAL VENTAS //
 
         totalSalesLabelTitle = new CustomLabel(
-                "📊 Total ventas",
+                "Total ventas",
                 ManagerFonts.BODY,
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
@@ -185,7 +196,7 @@ public class SalesHistoryView extends JFrame {
         // SUBTOTAL
 
         subtotalLabelTitle = new CustomLabel(
-                "Σ Subtotal",
+                "Subtotal",
                 ManagerFonts.BODY,
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
@@ -206,7 +217,7 @@ public class SalesHistoryView extends JFrame {
         // DESCUENTOS //
 
         discountLabelTitle = new CustomLabel(
-                "💸 Descuentos",
+                "Descuentos",
                 ManagerFonts.BODY,
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
@@ -227,7 +238,7 @@ public class SalesHistoryView extends JFrame {
         // TOTAL GENERAL //
 
         grandTotalLabelTitle = new CustomLabel(
-                "💰 Total general",
+                "Total general",
                 ManagerFonts.BODY,
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
@@ -245,17 +256,41 @@ public class SalesHistoryView extends JFrame {
         rules.gridy = 1;
         summaryPanel.add(grandTotalLabelValue, rules);
         
-        totalSalesLabelValue.setOpaque(true);
-        totalSalesLabelValue.setBackground(Colors.COLOR_OLIVE_GREEN); // verde (total ventas)
+        Color textColor = UIManager.getColor("Label.foreground");
+        Color discountColor = new Color(255, 152, 0);
+        Color base = UIManager.getColor("Label.background");
+		Color label = new Color(
+				Math.max(base.getRed() - 30, 0), 
+				Math.max(base.getGreen() - 30, 0),
+				Math.max(base.getBlue() - 30, 0));
 
+		totalSalesLabelValue.setOpaque(true);
+        totalSalesLabelValue.setBackground(label);
+        
         subtotalLabelValue.setOpaque(true);
-        subtotalLabelValue.setBackground(Colors.COLOR_GOLDEN_YELLOW); // amarillo (subtotal)
+        subtotalLabelValue.setBackground(label);
 
         discountLabelValue.setOpaque(true);
-        discountLabelValue.setBackground(Colors.COLOR_INTENSE_RED); // rojo suave (descuentos)
+        discountLabelValue.setBackground(discountColor); // rojo suave (descuentos)
 
         grandTotalLabelValue.setOpaque(true);
-        grandTotalLabelValue.setBackground(Colors.COLOR_OLIVE_GREEN); // verde (total general)
+        grandTotalLabelValue.setBackground(label); // verde (total general)
+        
+        // Subtotal
+        totalSalesLabelTitle.setIcon(Icons.subtotal(textColor, ManagerFonts.BODY));
+        totalSalesLabelTitle.setIconTextGap(10);
+
+        // Subtotal
+        subtotalLabelTitle.setIcon(Icons.subtotal(textColor, ManagerFonts.BODY));
+        subtotalLabelTitle.setIconTextGap(10);
+
+        // Descuentos
+        discountLabelTitle.setIcon(Icons.discount(textColor, ManagerFonts.BODY));
+        discountLabelTitle.setIconTextGap(10);
+
+        // Total general
+        grandTotalLabelTitle.setIcon(Icons.grandTotal(textColor, ManagerFonts.BODY));
+        grandTotalLabelTitle.setIconTextGap(10);
         
         totalSalesLabelValue.setPreferredSize(new Dimension(160, 50));
         subtotalLabelValue.setPreferredSize(new Dimension(160, 50));

@@ -45,11 +45,11 @@ public class LoginView extends JFrame {
         // PANEL PRINCIPAL //
 
         principalPanel = new JPanel(new GridBagLayout());
-        principalPanel.setBackground(Colors.COLOR_OLIVE_GREEN);
+
         this.add(principalPanel);
         GridBagConstraints rules;
 
-        titleLabel = new CustomLabel("Iniciar Sesion", ManagerFonts.TITLE, Colors.COLOR_WHITE, Font.BOLD);
+        titleLabel = new CustomLabel("Iniciar Sesión", ManagerFonts.TITLE, Colors.COLOR_WHITE, Font.BOLD);
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 0;
@@ -60,7 +60,7 @@ public class LoginView extends JFrame {
         rules.fill = GridBagConstraints.HORIZONTAL;
         rules.anchor = GridBagConstraints.CENTER;
         titleLabel.setHorizontalAlignment(SwingConstants.CENTER);
-        rules.insets = new Insets(0, 10, 50, 10);
+        rules.insets = new Insets(0, 10, 80, 10);
         principalPanel.add(titleLabel, rules);
         
         // USUARIO //
@@ -86,14 +86,14 @@ public class LoginView extends JFrame {
         rules.gridheight = 1;
         rules.weightx = 0.0;
         rules.weighty = 0.0;
-        rules.fill = GridBagConstraints.NONE;
+        rules.fill = GridBagConstraints.HORIZONTAL;
         rules.anchor = GridBagConstraints.WEST;
         rules.insets = new Insets(0, 10, 30, 10);
         principalPanel.add(userField, rules);
 
         // CONTRASEÑA //
 
-        passwordLabel = new CustomLabel("Password:", ManagerFonts.BODY, Colors.COLOR_WHITE, Font.BOLD);
+        passwordLabel = new CustomLabel("Contraseña:", ManagerFonts.BODY, Colors.COLOR_WHITE, Font.BOLD);
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 3;
@@ -107,8 +107,10 @@ public class LoginView extends JFrame {
         principalPanel.add(passwordLabel, rules);
 
         passwordField = new JPasswordField();
-        passwordField.setBackground(Colors.COLOR_WHITE);
-        passwordField.setForeground(Colors.COLOR_BLACK);
+		passwordField.setFont(ManagerFonts.build(Font.PLAIN, ManagerFonts.BODY));
+		passwordField.setMargin(new Insets(5, 10, 5, 10));
+        //passwordField.setBackground(Colors.COLOR_WHITE);
+        //passwordField.setForeground(Colors.COLOR_BLACK);
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 4;
@@ -116,14 +118,14 @@ public class LoginView extends JFrame {
         rules.gridheight = 1;
         rules.weightx = 0.0;
         rules.weighty = 0.0;
-        rules.fill = GridBagConstraints.NONE;
+        rules.fill = GridBagConstraints.HORIZONTAL;
         rules.anchor = GridBagConstraints.WEST;
-        rules.insets = new Insets(0, 10, 70, 10);
+        rules.insets = new Insets(0, 10, 80, 10);
         principalPanel.add(passwordField, rules);
 
         // BOTÓN //
 
-        loginButton = new CustomButton("Ingresar", ManagerFonts.TITLE, Colors.COLOR_WHITE,
+        loginButton = new CustomButton("Ingresar", ManagerFonts.SUBTITLE, Colors.COLOR_WHITE,
                 Colors.COLOR_GOLDEN_YELLOW, Font.BOLD);
 
         rules = new GridBagConstraints();
@@ -133,7 +135,7 @@ public class LoginView extends JFrame {
         rules.gridheight = 1;
         rules.weightx = 0.0;
         rules.weighty = 0.0;
-        rules.fill = GridBagConstraints.NONE;
+        rules.fill = GridBagConstraints.HORIZONTAL;
         rules.anchor = GridBagConstraints.CENTER;
         rules.insets = new Insets(0, 10, 10, 10);
         principalPanel.add(loginButton, rules);
@@ -146,18 +148,15 @@ public class LoginView extends JFrame {
                     // Convierte la contraseña de char[] a String para su validación
                     new String(passwordField.getPassword()));
         });
-
-        userField.setBorder(BorderFactory.createEmptyBorder());
-        passwordField.setBorder(BorderFactory.createEmptyBorder());
         
-        userField.setPreferredSize(new Dimension(250, 35));
-        passwordField.setPreferredSize(new Dimension(250, 35));
+        userField.setPreferredSize(new Dimension(250, 45));
+        passwordField.setPreferredSize(new Dimension(250, 45));
         loginButton.setPreferredSize(new Dimension(250, 45));
         
     }
 
     public void initFrame() {
-        this.setSize(350, 500);
+        this.setSize(400, 550);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.setLocationRelativeTo(null);
         this.setTitle("Iniciar sesion");

@@ -5,6 +5,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
 
+import com.uptc.camargo.siaucho.view.theme.Scale;
+
 /**
  * PreferencesReader
  *
@@ -57,28 +59,56 @@ public class PreferencesReader {
     }
 
     // GUARDA CONFIGURACIÓN DEL USUARIO //
-    public void save(String fontFamily, float scale) {
-        try {
-            // Asegurar que la carpeta exista
-            Files.createDirectories(FILE_PATH.getParent());
-            properties.setProperty("fontFamily", fontFamily);
-            properties.setProperty("scale", String.valueOf(scale));
-            try (OutputStream output = new FileOutputStream(FILE_PATH.toFile())) {
-                properties.store(output, "User Preferences");
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
+	public void save(String fontFamily, Scale scale) {
+		try {
+			Files.createDirectories(FILE_PATH.getParent());
+			properties.setProperty("fontFamily", fontFamily);
+			properties.setProperty("scale", scale.name());
+			try (OutputStream output = new FileOutputStream(FILE_PATH.toFile())) {
+				properties.store(output, "User Preferences");
+			}
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+	}
 
-    // ---- GETTERS ---- //
+	// GETTERS //
 
-    public String getFontFamily() {
-        return properties.getProperty("fontFamily", "Segoe UI Symbol");
-    }
+	public String getFontFamily() {
+		return properties.getProperty("fontFamily", "Fira Code");
+	}
 
-    public float getScale() {
-        return Float.parseFloat(properties.getProperty("scale", "1.0"));
-    }
+	/**
+	 * 
+	 * Obtiene la escala configurada en el archivo de preferencias.
+	 * 
+	 * 
+	 * El valor almacenado se lee como texto (por ejemplo: "SMALL", "NORMAL" o
+	 * "LARGE") y se convierte al enum Scale.
+	 * 
+	 * Si la propiedad no existe, se utiliza NORMAL como valor predeterminado.
+	 *
+	 * Si el archivo contiene un valor inválido que no corresponde a ninguna
+	 * constante del enum Scale, también se retorna NORMAL para evitar errores en la
+	 * aplicación.
+	 * 
+	 * @return Escala configurada por el usuario o Scale.NORMAL
+	 * 
+	 *         si ocurre algún problema al leerla.
+	 * 
+	 */
+	public Scale getScale() {
+		// Obtiene el valor almacenado en la propiedad "scale".
+		// Si no existe, utiliza "NORMAL" como valor por defecto.
+		String value = properties.getProperty("scale", Scale.NORMAL.name());
+		try {
+			// Convierte el texto leído a un valor del enum Scale.
+			return Scale.valueOf(value);
+		} catch (IllegalArgumentException e) {
+			// Si el valor almacenado no es válido,
+			// retorna la escala normal por seguridad.
+			return Scale.NORMAL;
+		}
+	}
 
 }

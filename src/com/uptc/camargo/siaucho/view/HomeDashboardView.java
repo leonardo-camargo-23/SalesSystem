@@ -17,6 +17,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
+import javax.swing.UIManager;
 import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
@@ -26,6 +27,7 @@ import com.uptc.camargo.siaucho.presenter.HomeDashboardPresenter;
 import com.uptc.camargo.siaucho.view.components.CustomJMenu;
 import com.uptc.camargo.siaucho.view.components.CustomJMenuItem;
 import com.uptc.camargo.siaucho.view.theme.Colors;
+import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 
 public class HomeDashboardView extends JFrame {
@@ -88,45 +90,63 @@ public class HomeDashboardView extends JFrame {
         initPrincipalPanel();
         initLowStockPanel();
         initWeeklySalesPanel();
+        initLayout(); 
         addPanels();
 
         // ===================== MENU BAR ===================== //
         
         menuBar = new JMenuBar();
-        menuBar.setOpaque(true);
-        menuBar.setBackground(Colors.COLOR_OLIVE_GREEN);
-        menuBar.setPreferredSize(new Dimension(menuBar.getWidth(), 45));
-        menuBar.setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15));
 
         // ===================== MENUS ===================== //
 
-        salesMenu = new CustomJMenu("🛒  Ventas",Font.BOLD,ManagerFonts.BODY);
-        productsMenu = new CustomJMenu("📦  Productos",Font.BOLD,ManagerFonts.BODY);
-        reportsMenu = new CustomJMenu("📊  Reportes",Font.BOLD,ManagerFonts.BODY);
-        usersMenu = new CustomJMenu("👤  Usuarios",Font.BOLD,ManagerFonts.BODY);
-        sessionMenu = new CustomJMenu("🔐  Sesion",Font.BOLD,ManagerFonts.BODY);
-        settingsMenu = new CustomJMenu("⚙  Configuracion",Font.BOLD,ManagerFonts.BODY);
-        helpMenu = new CustomJMenu("❓  Ayuda",Font.BOLD,ManagerFonts.BODY);
+        salesMenu = new CustomJMenu("Ventas", Font.BOLD, ManagerFonts.SUBTITLE);
+        Color menuColor = salesMenu.getForeground();
+        salesMenu.setIcon(Icons.sales(menuColor, ManagerFonts.SUBTITLE));
+        salesMenu.setIconTextGap(10);
+
+        productsMenu = new CustomJMenu("Productos", Font.BOLD, ManagerFonts.SUBTITLE);
+        productsMenu.setIcon(Icons.products(menuColor, ManagerFonts.SUBTITLE));
+        productsMenu.setIconTextGap(10);
+
+        reportsMenu = new CustomJMenu("Reportes", Font.BOLD, ManagerFonts.SUBTITLE);
+        reportsMenu.setIcon(Icons.reports(menuColor, ManagerFonts.SUBTITLE));
+        reportsMenu.setIconTextGap(10);
+
+        usersMenu = new CustomJMenu("Usuarios", Font.BOLD, ManagerFonts.SUBTITLE);
+        usersMenu.setIcon(Icons.users(menuColor, ManagerFonts.SUBTITLE));
+        usersMenu.setIconTextGap(10);
+
+        sessionMenu = new CustomJMenu("Sesión", Font.BOLD, ManagerFonts.SUBTITLE);
+        sessionMenu.setIcon(Icons.session(menuColor, ManagerFonts.SUBTITLE));
+        sessionMenu.setIconTextGap(10);
+
+        settingsMenu = new CustomJMenu("Configuración", Font.BOLD, ManagerFonts.SUBTITLE);
+        settingsMenu.setIcon(Icons.settings(menuColor, ManagerFonts.SUBTITLE));
+        settingsMenu.setIconTextGap(10);
+
+        helpMenu = new CustomJMenu("Ayuda", Font.BOLD, ManagerFonts.SUBTITLE);
+        helpMenu.setIcon(Icons.help(menuColor, ManagerFonts.SUBTITLE));
+        helpMenu.setIconTextGap(10);
 
         // ===================== MENU ITEMS ===================== //
 
         // Ventas
-        newSaleItem = new CustomJMenuItem("Nueva Venta",Font.BOLD,ManagerFonts.BODY);
-        salesHistoryItem = new CustomJMenuItem("Historial de Ventas",Font.BOLD,ManagerFonts.BODY);
+        newSaleItem = new CustomJMenuItem("Nueva venta",Font.BOLD,ManagerFonts.BODY);
+        salesHistoryItem = new CustomJMenuItem("Historial de ventas",Font.BOLD,ManagerFonts.BODY);
 
         // Reportes
-        graphicalReportsItem = new CustomJMenuItem("Reportes Graficos",Font.BOLD,ManagerFonts.BODY);
+        graphicalReportsItem = new CustomJMenuItem("Reportes gráficos",Font.BOLD,ManagerFonts.BODY);
 
         // Productos
-        manageProductsItem = new CustomJMenuItem("Gestionar Productos",Font.BOLD,ManagerFonts.BODY);
-        manageCategoriesItem = new CustomJMenuItem("Gestionar Categorias",Font.BOLD,ManagerFonts.BODY);
+        manageProductsItem = new CustomJMenuItem("Gestión de productos",Font.BOLD,ManagerFonts.BODY);
+        manageCategoriesItem = new CustomJMenuItem("Gestión de categorías",Font.BOLD,ManagerFonts.BODY);
 
         // Usuarios
-        manageUsersItem = new CustomJMenuItem("Gestionar Usuarios",Font.BOLD,ManagerFonts.BODY);
+        manageUsersItem = new CustomJMenuItem("Gestión de usuarios",Font.BOLD,ManagerFonts.BODY);
 
         // Sesión
         //changePasswordItem = new CustomJMenuItem("Cambiar Contraseña",Font.BOLD,ManagerFonts.BODY);
-        logoutItem = new CustomJMenuItem("Cerrar Sesion",Font.BOLD,ManagerFonts.BODY);
+        logoutItem = new CustomJMenuItem("Cerrar sesión",Font.BOLD,ManagerFonts.BODY);
 
         // Configuración
         preferencesItem = new CustomJMenuItem("Preferencias",Font.BOLD,ManagerFonts.BODY);
@@ -190,12 +210,10 @@ public class HomeDashboardView extends JFrame {
         // ===================== ASIGNAR A LA VENTANA ===================== //
         setJMenuBar(menuBar);
         
-
         add(principalPanel);
     }
 
     public void initVentana() {
-    	setTitle("Menú Principal");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setExtendedState(JFrame.MAXIMIZED_BOTH);  
         setLocationRelativeTo(null);
@@ -224,26 +242,24 @@ public class HomeDashboardView extends JFrame {
     
     private void initPrincipalPanel() {
         principalPanel = new JPanel(new GridBagLayout());
-        principalPanel.setBackground(Colors.COLOR_CREAM);
     }
     
     private void initLowStockPanel() {
 
         lowStockPanel = new JPanel(new BorderLayout());
-        lowStockPanel.setBackground(Colors.COLOR_CREAM);
-        lowStockPanel.setPreferredSize(new Dimension(450, 450));
+        lowStockPanel.setPreferredSize(new Dimension(500, 500));
 
         TitledBorder border = BorderFactory.createTitledBorder(
                 "⚠ Productos con bajo stock"
         );
         border.setTitleFont(
-                ManagerFonts.build(Font.BOLD, ManagerFonts.TITLE)
+                ManagerFonts.build(Font.BOLD, ManagerFonts.SUBTITLE)
         );
         border.setTitleColor(Colors.COLOR_INTENSE_RED);
 
         lowStockPanel.setBorder(border);
 
-		lowStockTable = new JTable(new DefaultTableModel(new Object[] { "Codigo", "Producto", "Stock" }, 0) {
+		lowStockTable = new JTable(new DefaultTableModel(new Object[] { "Código", "Producto", "Stock" }, 0) {
 			@Override
 			public boolean isCellEditable(int row, int column) {
 				return false; // BLOQUEA EDICIÓN COMPLETA
@@ -257,12 +273,9 @@ public class HomeDashboardView extends JFrame {
         lowStockTable.setRowHeight(30);
 
         // Encabezado de la tabla
-        lowStockTable.getTableHeader().setBackground(Colors.COLOR_OLIVE_GREEN);
-        lowStockTable.getTableHeader().setForeground(Colors.COLOR_WHITE);
         lowStockTable.getTableHeader().setFont(
                 ManagerFonts.build(Font.BOLD, ManagerFonts.BODY)
         );
-        lowStockTable.getTableHeader().setOpaque(true);
 
         // Centrar contenido de las celdas
         DefaultTableCellRenderer centerRenderer =
@@ -298,16 +311,23 @@ public class HomeDashboardView extends JFrame {
     
     private void initWeeklySalesPanel() {
         weeklySalesPanel = new JPanel(new BorderLayout());
-        weeklySalesPanel.setBackground(Colors.COLOR_CREAM);
-        weeklySalesPanel.setPreferredSize(new Dimension(450, 450));
+        weeklySalesPanel.setPreferredSize(new Dimension(500, 500));
         TitledBorder border = BorderFactory.createTitledBorder(
-                "📈 Ventas de la ultima semana"
+                "📈 Ventas de la última semana"
         );
         border.setTitleFont(
-                ManagerFonts.build(Font.BOLD, ManagerFonts.TITLE)
+                ManagerFonts.build(Font.BOLD, ManagerFonts.SUBTITLE)
         );
-        border.setTitleColor(Colors.COLOR_OLIVE_GREEN);
         weeklySalesPanel.setBorder(border);
+    }
+    
+    private void initLayout() {
+        JPanel wrapper = new JPanel(new BorderLayout());
+        wrapper.setBorder(BorderFactory.createEmptyBorder(30, 10, 30, 10));
+
+        wrapper.add(principalPanel, BorderLayout.CENTER);
+
+        add(wrapper);
     }
     
     private void addPanels() {

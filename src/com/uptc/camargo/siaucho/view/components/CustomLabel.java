@@ -2,6 +2,7 @@ package com.uptc.camargo.siaucho.view.components;
 
 import java.awt.Color;
 import javax.swing.JLabel;
+import javax.swing.UIManager;
 
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 
@@ -34,7 +35,8 @@ public class CustomLabel extends JLabel {
         // Aplica fuente desde el sistema global de tipografía
         setFont(ManagerFonts.build(style, type));
         // Aplica color del texto
-        setForeground(color);
+        // setForeground(color);
+		// setForeground(UIManager.getColor("Label.foreground"));
     }
     
 }

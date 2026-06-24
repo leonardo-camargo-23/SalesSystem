@@ -1,6 +1,7 @@
 package com.uptc.camargo.siaucho.view;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -16,11 +17,13 @@ import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.UIManager;
 
 import com.uptc.camargo.siaucho.presenter.PreferencesPresenter;
 import com.uptc.camargo.siaucho.view.components.CustomButton;
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
 import com.uptc.camargo.siaucho.view.theme.Colors;
+import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 
 public class PreferencesView extends JFrame{
@@ -54,7 +57,7 @@ public class PreferencesView extends JFrame{
     // TAMAÑO DE LETRA //
     private CustomLabel fontSizeTitleLabel;
     private CustomLabel fontSizeLabel;
-    private JComboBox<Integer> fontSizeComboBox;
+    private JComboBox<String> fontSizeComboBox;
     private CustomLabel previewLabelSize;
     
     // Mensaje para el usuario
@@ -100,7 +103,6 @@ public class PreferencesView extends JFrame{
         // Panel principal de la vista
         mainPanel = new JPanel(new BorderLayout(0, 0));
         // Color de fondo de la ventana
-        mainPanel.setBackground(Colors.COLOR_WHITE);
         // Margen interno
         mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 30, 30, 30));
     }
@@ -108,7 +110,6 @@ public class PreferencesView extends JFrame{
     private void createContentPanel() {
         contentPanel = new JPanel();
         contentPanel.setLayout(new BoxLayout(contentPanel, BoxLayout.Y_AXIS));
-        contentPanel.setBackground(Colors.COLOR_WHITE);
     }
     
     /**
@@ -119,10 +120,7 @@ public class PreferencesView extends JFrame{
         // Panel principal del encabezado
         headerPanel = new JPanel();
         headerPanel.setLayout(new BoxLayout(headerPanel, BoxLayout.Y_AXIS));
-        headerPanel.setBackground(Colors.COLOR_WHITE);
-        headerPanel.setBorder(
-                BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(Colors.COLOR_WHITE),
-                        BorderFactory.createEmptyBorder(0, 15, 15, 15)));
+		headerPanel.setBorder(BorderFactory.createEmptyBorder(0, 15, 15, 15));
 
         // TÍTULO //
         titleLabel = new CustomLabel(
@@ -133,7 +131,7 @@ public class PreferencesView extends JFrame{
         );
         // DESCRIPCIÓN //
         descriptionLabel = new CustomLabel(
-                "Personaliza la fuente y la escala de la fuente de la aplicacion.",
+                "Personaliza la fuente y la escala de la aplicación.",
                 ManagerFonts.BODY,
                 Colors.COLOR_CHARCOAL_GRAY,
                 Font.PLAIN
@@ -159,25 +157,30 @@ public class PreferencesView extends JFrame{
         // Panel principal de la sección
         fontPanel = new JPanel(new GridBagLayout());
         GridBagConstraints rules;
-        fontPanel.setBackground(Colors.COLOR_CREAM);
-        fontPanel.setBorder(
-                BorderFactory.createCompoundBorder(
-                        BorderFactory.createLineBorder(
-                                Colors.COLOR_CHARCOAL_GRAY
-                        ),
-                        BorderFactory.createEmptyBorder(
-                                15, 15, 15, 15
-                        )
-                )
-        );
+		fontPanel.setBorder(
+
+						BorderFactory.createEmptyBorder(15, 15, 15, 15));
+        
+        Color panelColor = UIManager.getColor("Panel.background");
+
+        fontPanel.setBackground(new Color(
+            Math.max(panelColor.getRed() - 10, 0),
+            Math.max(panelColor.getGreen() - 10, 0),
+            Math.max(panelColor.getBlue() - 10, 0)
+        ));
+        
+		Color color = UIManager.getColor("Label.foreground");
 
         // TÍTULO //
         fontTitleLabel = new CustomLabel(
-                "Fuente",
+                "",
                 ManagerFonts.SUBTITLE,
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
+
+        fontTitleLabel.setIcon(Icons.font(color, ManagerFonts.SUBTITLE));
+        fontTitleLabel.setIconTextGap(10);
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 0;
@@ -192,8 +195,8 @@ public class PreferencesView extends JFrame{
 
         // TIPO DE FUENTE //
         fontTypeLabel = new CustomLabel(
-                "Tipo de fuente:",
-                ManagerFonts.BODY,
+                "Fuente:",
+                ManagerFonts.SUBTITLE,
                 Colors.COLOR_CHARCOAL_GRAY,
                 Font.BOLD
         );
@@ -211,9 +214,11 @@ public class PreferencesView extends JFrame{
 
         // Combo de fuentes
         fontComboBox = new JComboBox<>();
-        fontComboBox.addItem("Segoe UI Symbol");
-        fontComboBox.addItem("Symbola");
-        //fontComboBox.addItem("Fira Code");
+        fontComboBox.setFont(ManagerFonts.build(Font.PLAIN, ManagerFonts.BODY));
+        fontComboBox.addItem("Fira Code");
+        fontComboBox.addItem("Space Mono");
+        fontComboBox.addItem("Rubik");
+        
         fontComboBox.setSelectedItem(
                 ManagerFonts.getCurrentFont().getFamily()
         );
@@ -226,18 +231,16 @@ public class PreferencesView extends JFrame{
         rules.weightx = 1.0;
         rules.anchor = GridBagConstraints.WEST;
         rules.fill = GridBagConstraints.BOTH;
-        rules.insets = new Insets(5, 35, 10, 5);
+        rules.insets = new Insets(5, 50, 10, 5);
         fontPanel.add(fontComboBox, rules);
 
         // VISTA PREVIA //
         previewLabel = new CustomLabel(
-                "El veloz murcielago hindu comia feliz cardillo y kiwi. 1234567890",
+                "El veloz murciélago hindú comía feliz cardillo y kiwi. 1234567890",
                 ManagerFonts.BODY,
                 Colors.COLOR_CHARCOAL_GRAY,
                 Font.PLAIN
         );
-        previewLabel.setOpaque(true);
-        previewLabel.setBackground(Colors.COLOR_WHITE);
         previewLabel.setBorder(
                 BorderFactory.createCompoundBorder(
                         BorderFactory.createLineBorder(
@@ -268,25 +271,26 @@ public class PreferencesView extends JFrame{
         // Panel principal de la sección
         fontSizePanel = new JPanel(new GridBagLayout());
         GridBagConstraints rules;
-        fontSizePanel.setBackground(Colors.COLOR_CREAM);
-        fontSizePanel.setBorder(
-                BorderFactory.createCompoundBorder(
-                        BorderFactory.createLineBorder(
-                                Colors.COLOR_CHARCOAL_GRAY
-                        ),
-                        BorderFactory.createEmptyBorder(
-                                15, 15, 15, 15
-                        )
-                )
-        );
+		fontSizePanel.setBorder(
+				BorderFactory.createEmptyBorder(15, 15, 15, 15)
+		);
+        Color panelColor = UIManager.getColor("Panel.background");
 
+        fontSizePanel.setBackground(new Color(
+            Math.max(panelColor.getRed() - 10, 0),
+            Math.max(panelColor.getGreen() - 10, 0),
+            Math.max(panelColor.getBlue() - 10, 0)
+        ));
+		Color color = UIManager.getColor("Label.foreground");
         // TÍTULO //
         fontSizeTitleLabel = new CustomLabel(
-                "Escala de fuente",
+                "",
                 ManagerFonts.SUBTITLE,
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
+        fontSizeTitleLabel.setIcon(Icons.scale(color, ManagerFonts.SUBTITLE));
+        fontSizeTitleLabel.setIconTextGap(10);
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 0;
@@ -301,8 +305,8 @@ public class PreferencesView extends JFrame{
 
         // ETIQUETA TAMAÑO //
         fontSizeLabel = new CustomLabel(
-                "Escala:",
-                ManagerFonts.BODY,
+                "Tamaño:",
+                ManagerFonts.SUBTITLE,
                 Colors.COLOR_CHARCOAL_GRAY,
                 Font.BOLD
         );
@@ -320,13 +324,17 @@ public class PreferencesView extends JFrame{
 
         // COMBO DE TAMAÑOS //
         fontSizeComboBox = new JComboBox<>();
-        for (int i = 10; i <= 15; i++) {
-            fontSizeComboBox.addItem(i);
-        }
-        int value = Math.round(
-                (ManagerFonts.getScale() - 1.0f) / 0.05f
-        ) + 10;
-        fontSizeComboBox.setSelectedItem(value);
+        fontSizeComboBox.setFont(ManagerFonts.build(Font.PLAIN, ManagerFonts.BODY));
+        fontSizeComboBox.addItem("Pequeño");
+        fontSizeComboBox.addItem("Normal");
+        fontSizeComboBox.addItem("Grande");
+
+		switch (ManagerFonts.getCurrentScale()) {
+		case SMALL  -> fontSizeComboBox.setSelectedItem("Pequeño");
+		case NORMAL -> fontSizeComboBox.setSelectedItem("Normal");
+		case LARGE  -> fontSizeComboBox.setSelectedItem("Grande");
+		}
+        
         rules = new GridBagConstraints();
         rules.gridx = 1;
         rules.gridy = 1;
@@ -336,18 +344,16 @@ public class PreferencesView extends JFrame{
         rules.weightx = 1.0;
         rules.anchor = GridBagConstraints.WEST;
         rules.fill = GridBagConstraints.BOTH;
-        rules.insets = new Insets(5, 5, 10, 5);
+        rules.insets = new Insets(5, 50, 10, 5);
         fontSizePanel.add(fontSizeComboBox, rules);
         
         // VISTA PREVIA //
         previewLabelSize = new CustomLabel(
-                "El veloz murcielago hindu comia feliz cardillo y kiwi. 1234567890",
+        		"El veloz murciélago hindú comía feliz cardillo y kiwi. 1234567890",
                 ManagerFonts.BODY,
                 Colors.COLOR_CHARCOAL_GRAY,
                 Font.PLAIN
         );
-        previewLabelSize.setOpaque(true);
-        previewLabelSize.setBackground(Colors.COLOR_WHITE);
         previewLabelSize.setBorder(
                 BorderFactory.createCompoundBorder(
                         BorderFactory.createLineBorder(
@@ -372,25 +378,20 @@ public class PreferencesView extends JFrame{
     }
     
     public void createLabelInfoPanel() {
-        // Panel principal de la sección
-        panelLabelInfo = new JPanel(new GridBagLayout());
-        GridBagConstraints rules;
-        panelLabelInfo.setBackground(Colors.COLOR_WHITE);
-        panelLabelInfo.setBorder(
-                BorderFactory.createCompoundBorder(
-                        BorderFactory.createLineBorder(
-                                Colors.COLOR_WHITE
-                        ),
-                        BorderFactory.createEmptyBorder(
-                                15, 15, 0, 15
-                        )
-                )
+		// Panel principal de la sección
+		panelLabelInfo = new JPanel(new GridBagLayout());
+		GridBagConstraints rules;
+		panelLabelInfo.setBorder(BorderFactory.createEmptyBorder(15, 15, 0, 15));
+		// LABEL DE INFORMACION //
+		Color color = UIManager.getColor("Label.foreground");
+        labelInfo = new CustomLabel(
+                "Los cambios se aplicarán al reiniciar el sistema",
+                ManagerFonts.BODY,
+                Colors.COLOR_OLIVE_GREEN,
+                Font.BOLD
         );
-        // LABEL DE INFORMACION //
-        labelInfo = new CustomLabel("ⓘ Los cambios se aplicaran al reiniciar el sistema",
-                ManagerFonts.BODY, 
-                      Colors.COLOR_OLIVE_GREEN, 
-               Font.BOLD);
+        labelInfo.setIcon(Icons.info(color, ManagerFonts.BODY));
+        labelInfo.setIconTextGap(10);
         labelInfo.setAlignmentX(Component.LEFT_ALIGNMENT); 
         rules = new GridBagConstraints();
         rules.gridx = 0;
@@ -408,47 +409,53 @@ public class PreferencesView extends JFrame{
     private void createButtonPanel() {
         // Panel principal de la sección
         buttonPanel = new JPanel(new BorderLayout());
-        buttonPanel.setBackground(Colors.COLOR_WHITE);
 
         // BOTONES //
-
+        Color iconColor = UIManager.getColor("Button.foreground");
         resetButton = new CustomButton(
-                "↺  Restablecer",
-                ManagerFonts.SUBTITLE,
+                "Restablecer",
+                ManagerFonts.BODY,
                 Colors.COLOR_WHITE,
                 Colors.COLOR_CHARCOAL_GRAY,
                 Font.BOLD
         );
+        resetButton.setIcon(Icons.reset(iconColor, ManagerFonts.BODY));
+        resetButton.setIconTextGap(8);
+
         cancelButton = new CustomButton(
-                "✕  Cancelar",
-                ManagerFonts.SUBTITLE,
+                "Cancelar",
+                ManagerFonts.BODY,
                 Colors.COLOR_WHITE,
                 Colors.COLOR_INTENSE_RED,
                 Font.BOLD
         );
+        cancelButton.setIcon(Icons.cancel(iconColor, ManagerFonts.BODY));
+        cancelButton.setIconTextGap(8);
+
         saveButton = new CustomButton(
-                "✓  Guardar",
-                ManagerFonts.SUBTITLE,
+                "Guardar",
+                ManagerFonts.BODY,
                 Colors.COLOR_WHITE,
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
+        saveButton.setIcon(Icons.save(iconColor, ManagerFonts.BODY));
+        saveButton.setIconTextGap(8);
         
         // Tamaños //
         
         resetButton.setPreferredSize(
-                new Dimension(170, 50)
+                new Dimension(200, 50)
         );
         cancelButton.setPreferredSize(
-                new Dimension(135, 50)
+                new Dimension(200, 50)
         );
         saveButton.setPreferredSize(
-                new Dimension(170, 50)
+                new Dimension(200, 50)
         );
 
         // Panel derecho
         JPanel rightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
-        rightPanel.setOpaque(false);
 
         rightPanel.add(cancelButton);
         rightPanel.add(Box.createHorizontalStrut(15));
@@ -473,10 +480,8 @@ public class PreferencesView extends JFrame{
         });
         // Cambio de escala seleccionada
         fontSizeComboBox.addActionListener(e -> {
-            Integer selected = (Integer) fontSizeComboBox.getSelectedItem();
-            if (selected != null) {
-                presenter.onFontSizeChanged(selected);
-            }
+            int selectedIndex = fontSizeComboBox.getSelectedIndex();
+            presenter.onFontSizeChanged((String) fontComboBox.getSelectedItem(), selectedIndex);
         });
         // Cerrar ventana sin guardar cambios
         cancelButton.addActionListener(e -> {
@@ -524,13 +529,13 @@ public class PreferencesView extends JFrame{
     /**
      * Retorna el combo de selección de escala.
      */
-    public JComboBox<Integer> getFontSizeComboBox() {
+    public JComboBox<String> getFontSizeComboBox() {
         return fontSizeComboBox;
     }
 
     // CONFIGURACION BASICA DE LA VENTANA //
     public void initFrame() {
-        this.setSize(800, 700);
+        this.setSize(1100,800);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.setLocationRelativeTo(null);
         this.setTitle("Preferencias - Sistema de Inventario y Ventas");

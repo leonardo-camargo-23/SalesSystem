@@ -1,6 +1,7 @@
 package com.uptc.camargo.siaucho.model;
 
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
+import com.uptc.camargo.siaucho.view.theme.Scale;
 
 /**
  * PreferencesModel
@@ -14,46 +15,38 @@ import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
  */
 public class PreferencesModel {
 
-    // Nombre de la fuente seleccionada por el usuario
-    private String selectedFontFamily;
+	// Fuente seleccionada por el usuario
+	private String selectedFontFamily;
 
-    // Escala global seleccionada para la interfaz
-    private float selectedScale;
+	// Escala seleccionada (ENUM, no float)
+	private Scale selectedScale;
 
-    /**
-     * Inicializa el model con la configuración actualmente aplicada en el sistema.
-     */
-    public PreferencesModel() {
-        this.selectedFontFamily = ManagerFonts.getCurrentFont().getFamily();
-        this.selectedScale = ManagerFonts.getScale();
-    }
+	/**
+	 * Inicializa el modelo con la configuración actual del sistema.
+	 */
+	public PreferencesModel() {
+		this.selectedFontFamily = ManagerFonts.getCurrentFont().getFamily();
+		this.selectedScale = ManagerFonts.getCurrentScale();
+	}
 
-    /**
-     * Retorna la fuente seleccionada.
-     */
-    public String getSelectedFontFamily() {
-        return selectedFontFamily;
-    }
+	// GETTERS //
 
-    /**
-     * Retorna la escala seleccionada.
-     */
-    public float getSelectedScale() {
-        return selectedScale;
-    }
+	public String getSelectedFontFamily() {
+		return selectedFontFamily;
+	}
 
-    /**
-     * Actualiza la fuente seleccionada.
-     */
-    public void setSelectedFontFamily(String selectedFontFamily) {
-        this.selectedFontFamily = selectedFontFamily;
-    }
+	public Scale getSelectedScale() {
+		return selectedScale;
+	}
 
-    /**
-     * Actualiza la escala seleccionada.
-     */
-    public void setSelectedScale(float selectedScale) {
-        this.selectedScale = selectedScale;
-    }
+	// SETTERS //
+
+	public void setSelectedFontFamily(String selectedFontFamily) {
+		this.selectedFontFamily = selectedFontFamily;
+	}
+
+	public void setSelectedScale(Scale selectedScale) {
+		this.selectedScale = selectedScale;
+	}
 
 }

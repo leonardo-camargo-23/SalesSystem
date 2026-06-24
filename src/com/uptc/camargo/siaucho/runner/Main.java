@@ -1,7 +1,14 @@
 package com.uptc.camargo.siaucho.runner;
 
-import javax.swing.SwingUtilities;
+import java.awt.Color;
 
+import javax.swing.BorderFactory;
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
+
+import com.formdev.flatlaf.FlatDarkLaf;
+import com.formdev.flatlaf.FlatLightLaf;
+import com.formdev.flatlaf.themes.FlatMacLightLaf;
 import com.uptc.camargo.siaucho.model.HomeDashboardModel;
 import com.uptc.camargo.siaucho.model.SplashScreenModel;
 import com.uptc.camargo.siaucho.model.UserManagementModel;
@@ -24,6 +31,15 @@ public class Main {
     private static UserManagementPresenter userManagementPresenter;
 
     public static void main(String[] args) {
+    	
+    	FlatMacLightLaf.setup();
+    	//FlatDarkLaf.setup();
+    	UIManager.put(
+    		    "ScrollPane.border",
+    		    BorderFactory.createLineBorder(
+    		        UIManager.getColor("Component.borderColor")
+    		    )
+    		);
     	
         // Ejecuta este bloque en el hilo de eventos de Swing
         // Este hilo es el encargado de dibujar y actualizar la interfaz gráfica
@@ -75,13 +91,13 @@ public class Main {
         PreferencesReader preferencesReader = new PreferencesReader();
         // Restaura la fuente seleccionada previamente
         switch (preferencesReader.getFontFamily()) {
-            case "Segoe UI Symbol":
+            case "Fira Code":
                 ManagerFonts.setCurrentFont(1);
                 break;
-            case "Symbola":
+            case "Rubik":
                 ManagerFonts.setCurrentFont(2);
                 break;
-            case "Fira Code":
+            case "Space Mono":
                 ManagerFonts.setCurrentFont(3);
                 break;
             default:

@@ -1,6 +1,7 @@
 package com.uptc.camargo.siaucho.view;
 
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -14,6 +15,7 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
+import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 
 import com.uptc.camargo.siaucho.model.CategoryModel;
@@ -22,6 +24,7 @@ import com.uptc.camargo.siaucho.view.components.CustomButton;
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
 import com.uptc.camargo.siaucho.view.components.CustomTextField;
 import com.uptc.camargo.siaucho.view.theme.Colors;
+import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 
 public class CategoryView extends JFrame {
@@ -88,8 +91,7 @@ public class CategoryView extends JFrame {
         initVentana();
         // Panel principal con GridBagLayout
         principalPanel = new JPanel(new GridBagLayout());
-        principalPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
-        principalPanel.setBackground(Colors.COLOR_CREAM);
+        principalPanel.setBorder(new EmptyBorder(20, 20, 20, 20));
         this.add(principalPanel);
         GridBagConstraints rules;
 
@@ -104,7 +106,7 @@ public class CategoryView extends JFrame {
         rules.weightx = 0.0;
         //rules.anchor = GridBagConstraints.WEST;
         rules.fill = GridBagConstraints.BOTH;
-        rules.insets = new Insets(10, 5, 10, 0);
+        rules.insets = new Insets(5, 5, 10, 5);
         principalPanel.add(categoryIdLabel, rules);
         
         rules = new GridBagConstraints();
@@ -116,7 +118,7 @@ public class CategoryView extends JFrame {
         rules.weighty = 0.2;
         rules.weightx = 1.0;
         rules.fill = GridBagConstraints.BOTH;
-        rules.insets = new Insets(10, 0, 10, 5);
+        rules.insets = new Insets(5, 0, 10, 5);
         principalPanel.add(categoryIdTextField, rules);
         
         // ----NOMBRE---- //
@@ -147,7 +149,7 @@ public class CategoryView extends JFrame {
 
         // ----DESCRIPCION---- //
         rules = new GridBagConstraints();
-        categoryDescriptionLabel = new CustomLabel("Descripcion:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        categoryDescriptionLabel = new CustomLabel("Descripción:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
         rules.gridx = 0;
         rules.gridy = 2;
         rules.gridwidth = 1;
@@ -169,20 +171,7 @@ public class CategoryView extends JFrame {
                         ManagerFonts.BODY
                         )
         );
-        // Color del texto
-        categoryDescriptionArea.setForeground(
-                Colors.COLOR_BLACK
-        );
-        // Color de fondo del componente
-        categoryDescriptionArea.setBackground(
-                Colors.COLOR_WHITE
-        );
-        // Borde simple alrededor del área de texto
-        categoryDescriptionArea.setBorder(
-                BorderFactory.createLineBorder(
-                        Colors.COLOR_CHARCOAL_GRAY
-                )
-        );
+
         // Permite que el texto pase automáticamente a la siguiente línea
         // cuando alcanza el límite horizontal del componente
         categoryDescriptionArea.setLineWrap(true);
@@ -197,7 +186,7 @@ public class CategoryView extends JFrame {
         rules.weightx = 1.0;
         rules.weighty = 1.0;
         rules.fill = GridBagConstraints.BOTH;
-        rules.insets = new Insets(0, 5, 15, 5);
+        rules.insets = new Insets(5, 5, 15, 5);
         principalPanel.add(categoryDescriptionArea, rules);
    
         // ----COLOR---- //
@@ -231,10 +220,10 @@ public class CategoryView extends JFrame {
         rules.anchor = GridBagConstraints.WEST;
         rules.gridx = 1;
         rules.gridy = 6;
-        rules.weighty = 0.0;
+        rules.weighty = 0.2;
         rules.weightx = 0.5;
-        rules.fill = GridBagConstraints.HORIZONTAL;
-        rules.insets = new Insets(5, 0, 10, 150);
+        rules.fill = GridBagConstraints.BOTH;
+        rules.insets = new Insets(5, 0, 10, 120);
         principalPanel.add(colorButton, rules);
               
         // ----ESTADO---- //
@@ -256,17 +245,15 @@ public class CategoryView extends JFrame {
         categoryStatusCombo.setFont(
             ManagerFonts.build(Font.BOLD,ManagerFonts.BODY)
         );
-        categoryStatusCombo.setForeground(Colors.COLOR_BLACK);
-        categoryStatusCombo.setBackground(Colors.COLOR_WHITE);
-        
+
         rules.gridx = 1;
         rules.gridy = 7;
         rules.gridwidth = 1;
         rules.gridheight = 1;
-        rules.weighty = 0.3;
+        rules.weighty = 0.2;
         rules.weightx = 0.5;
         rules.fill = GridBagConstraints.BOTH;
-        rules.insets = new Insets(5, 0, 10, 150);
+        rules.insets = new Insets(5, 0, 10, 120);
         principalPanel.add(categoryStatusCombo, rules);
 
          // Panel botones (Procesar y salir)
@@ -282,20 +269,30 @@ public class CategoryView extends JFrame {
          rules.fill = GridBagConstraints.BOTH;
          rules.insets = new Insets(20, 5, 10, 5);
          
+         Color iconColor = UIManager.getColor("Button.foreground");
+         
          saveButton = new CustomButton(
-                 "💾  Guardar",
-                 ManagerFonts.BODY,
-                 Colors.COLOR_WHITE,
-                 Colors.COLOR_OLIVE_GREEN,
-                 Font.BOLD
-             );
-         cancelButton = new CustomButton( 
-               "✖  Cancelar",
-               ManagerFonts.BODY,
-               Colors.COLOR_WHITE,
-               Colors.COLOR_CHARCOAL_GRAY,
-               Font.BOLD
-          );
+        	        "Guardar",
+        	        ManagerFonts.BODY,
+        	        Colors.COLOR_WHITE,
+        	        Colors.COLOR_OLIVE_GREEN,
+        	        Font.BOLD
+        	);
+        	saveButton.setIcon(Icons.save(iconColor, ManagerFonts.BODY));
+        	saveButton.setIconTextGap(10);
+
+        	cancelButton = new CustomButton(
+        	        "Cancelar",
+        	        ManagerFonts.BODY,
+        	        Colors.COLOR_WHITE,
+        	        Colors.COLOR_CHARCOAL_GRAY,
+        	        Font.BOLD
+        	);
+        	cancelButton.setIcon(Icons.cancel(iconColor, ManagerFonts.BODY));
+        	cancelButton.setIconTextGap(10);
+        	
+        	saveButton.setPreferredSize(new Dimension(200, 50));
+        	cancelButton.setPreferredSize(new Dimension(200, 50));
          
          this.saveButton.addActionListener(e -> {
              if (editMode) {
@@ -340,9 +337,9 @@ public class CategoryView extends JFrame {
      */
     public void initVentana() {
         // Título mostrado en la barra de la ventana
-        setTitle("Agregar Categoria");
+        setTitle("Agregar categoría");
         // Tamaño de la ventana (ancho x alto)
-        setSize(500, 550);
+        setSize(550, 650);
         // Al cerrar la ventana solo se destruye esta instancia
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         // Impide que el usuario cambie el tamaño de la ventana
@@ -364,11 +361,11 @@ public class CategoryView extends JFrame {
         // definida en el constructor principal
         this();
         // Cambiar título de la ventana
-        setTitle("Editar Categoria");
+        setTitle("Editar categoría");
         // Cargar los datos de la categoría en el formulario
         loadCategoryData(category);
         // Cambiar texto del botón guardar
-        saveButton.setText("✎  Actualizar");
+        saveButton.setText("Actualizar");
         // Activar modo edición
         this.editMode = true;
         // Al cerrar la ventana se libera únicamente esta instancia
@@ -405,8 +402,6 @@ public class CategoryView extends JFrame {
 		// BLOQUEAR CAMPO ID //
 
 		categoryIdTextField.setEditable(false);
-		categoryIdTextField.setBackground(new Color(230, 230, 230));
-		categoryIdTextField.setForeground(Color.DARK_GRAY);
 		categoryIdTextField.setFocusable(false);
 
 		// RESTRICCIONES PARA LA CATEGORÍA GENERAL //
@@ -415,17 +410,13 @@ public class CategoryView extends JFrame {
 
 			// El nombre no debe modificarse
 			categoryNameTextField.setEditable(false);
-			categoryNameTextField.setBackground(new Color(230, 230, 230));
-			categoryNameTextField.setForeground(Color.DARK_GRAY);
 			categoryNameTextField.setFocusable(false);
 
 			// El estado no debe modificarse
 			categoryStatusCombo.setEnabled(false);
-			categoryStatusCombo.setBackground(new Color(230, 230, 230));
-			categoryStatusCombo.setForeground(Colors.COLOR_BLACK);
 
 			// Mensaje informativo opcional
-			categoryStatusCombo.setToolTipText("La categoría General no puede desactivarse");
+			categoryStatusCombo.setToolTipText("La categoría general no puede desactivarse");
 		}
 	}
 
@@ -489,9 +480,6 @@ public class CategoryView extends JFrame {
 		// El ID no debe modificarse
 		categoryIdTextField.setEditable(false);
 
-		// Cambiar apariencia para indicar bloqueo
-		categoryIdTextField.setBackground(new Color(230, 230, 230));
-		categoryIdTextField.setForeground(Color.DARK_GRAY);
 
 		// Evitar foco
 		categoryIdTextField.setFocusable(false);

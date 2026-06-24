@@ -2,158 +2,181 @@ package com.uptc.camargo.siaucho.view.theme;
 
 import java.awt.Font;
 import java.awt.GraphicsEnvironment;
+import java.io.InputStream;
 
 /**
  * ManagerFonts
  *
- * Clase central del sistema de tipografía de la aplicación.
- *
- * Funciona como un "theme engine" de fuentes que permite:
- *
- * - Definir una fuente global activa (UI / Symbola)
- * - Controlar jerarquía de texto (TITLE, SUBTITLE, BODY, CAPTION)
- * - Aplicar escalado global (zoom de interfaz)
- * - Generar fuentes consistentes en toda la aplicación
- *
- * Este sistema evita el uso de tamaños manuales en los componentes
- * y garantiza consistencia visual en toda la UI.
+ * Sistema central de tipografías de la aplicación.
+ * Maneja múltiples fuentes y jerarquía visual consistente.
  */
 public class ManagerFonts {
 
-    // FONTS BASE DEL SISTEMA //
+    // FONTS DEL SISTEMA //
 
-    // Fuente principal del sistema (UI estándar)
-    private static Font uiFont;
+    private static Font systemFont;     // fallback (por defecto)
+    private static Font firaFont;       // Fira Regular
+    private static Font rubik;          // Roboto Regular
+    private static Font spaceMonoFont;  // SpaceMono Regular
 
-    // Fuente especial para símbolos/iconos (Symbola)
-    private static Font symbolaFont;
+    // Fuente activa actual
     
-    private static Font firaFont;
-
-    // Fuente actualmente activa en la aplicación
     private static Font currentFont;
 
-    // Factor de escala global (1.0 = tamaño normal)
-    private static float scale = 1.0f;
+    // ESCALA GLOBAL //
+    
+    private static Scale currentScale = Scale.NORMAL;
+    
+    public static final float SCALE_SMALL = 0.85f;
+    public static final float SCALE_NORMAL = 1.00f;
+    public static final float SCALE_LARGE = 1.15f;
+    
+    // ESCALA GLOBAL //
+    
+    private static float scale = SCALE_NORMAL;
 
-    // JERARQUÍA DE TAMAÑOS BASE //
-
-    // Tamaños base según importancia visual
+    // JERARQUÍA DE TAMAÑOS //
+    
     public static final int TITLE = 27;
-    public static final int SUBTITLE = 21;
-    public static final int BODY = 18;
+    public static final int SUBTITLE = 20;
+    public static final int BODY = 16;
     public static final int CAPTION = 12;
 
-    // INICIALIZACIÓN DE FUENTES //
-
     /**
-     * Carga las fuentes del sistema y registra las fuentes externas
-     * utilizadas por la aplicación. Debe ejecutarse al iniciar el sistema.
+     * Carga todas las fuentes del sistema.
+     * Debe ejecutarse al iniciar la app.
      */
-    public static void loadFonts() {
-        try {
-            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-            // Cargar fuente Symbola
-            symbolaFont = Font.createFont(
-                    Font.TRUETYPE_FONT,
-                    ManagerFonts.class.getResourceAsStream(
-                            "/fonts/SymbolaFont/Symbola.ttf"));
-            ge.registerFont(symbolaFont);
-            // Cargar fuente Fira Code Medium
-            firaFont = Font.createFont(
-                    Font.TRUETYPE_FONT,
-                    ManagerFonts.class.getResourceAsStream(
-                            "/fonts/FiraCodeFont/FiraCode-Medium.ttf"));
-            ge.registerFont(firaFont);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        // Fuente por defecto del sistema
-        uiFont = new Font("Segoe UI Symbol", Font.PLAIN, 18);
-        // Fuente inicial activa
-        currentFont = uiFont;
-    }
+	public static void loadFonts() {
+		try {
+			GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+			// SPACE MONO
+			spaceMonoFont = loadFont("/fonts/SpaceMonoFont/SpaceMono-Regular.ttf", ge);
+			// FIRA
+			firaFont = loadFont("/fonts/FiraCodeFont/FiraCode-Regular.ttf", ge);
+			// ROBOTO
+			rubik = loadFont("/fonts/RubikFont/Rubik-Regular.ttf", ge);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		// FUENTE POR DEFECTO DEL SISTEMA
+		systemFont = new Font("Segoe UI", Font.PLAIN, 18);
+		// FUENTE ACTIVA INICIAL
+		currentFont = systemFont;
+	}
 
-    // CONTROL DE FUENTE GLOBAL //
-    
-    /**
-     * Cambia la fuente global activa.
-     *
-     * @param option 1 = UI Font, 2 = Symbola Font, 3 = Fira Code Font
-     */
-    public static void setCurrentFont(int option) {
-        switch (option) {
-            case 1:
-                currentFont = uiFont;
-                break;
-            case 2:
-                currentFont = symbolaFont;
-                break;
-            case 3:
-                currentFont = firaFont;
-                break;
-            default:
-                currentFont = uiFont;
-                break;
-        }
-    }
+	/**
+	 * Método auxiliar para cargar y registrar fuentes.
+	 */
+	private static Font loadFont(String path, GraphicsEnvironment ge) {
+		try (InputStream is = ManagerFonts.class.getResourceAsStream(path)) {
+			if (is == null) {
+				throw new RuntimeException("Fuente no encontrada: " + path);
+			}
+			Font font = Font.createFont(Font.TRUETYPE_FONT, is);
+			ge.registerFont(font);
+			return font;
+		} catch (Exception e) {
+			e.printStackTrace();
+			return systemFont;
+		}
+	}
 
-    /**
-     * Retorna la fuente actualmente activa.
-     */
-    public static Font getCurrentFont() {
-        return currentFont;
-    }
+	// CONTROL DE FUENTE GLOBAL //
 
-    // CONTROL DE ESCALA GLOBAL //
+	public static void setCurrentFont(int option) {
+		switch (option) {
+		case 1:
+			currentFont = firaFont;
+			break;
+		case 2:
+			currentFont = rubik;
+			break;
+		case 3:
+			currentFont = spaceMonoFont;
+			break;
+		default:
+			currentFont = systemFont;
+			break;
+		}
+	}
+	
+	public static float getScaleValue(Scale scale) {
+		switch (scale) {
+		case SMALL:
+			return SCALE_SMALL;
+		case NORMAL:
+			return SCALE_NORMAL;
+		case LARGE:
+			return SCALE_LARGE;
+		default:
+			return SCALE_NORMAL;
+		}
+	}
 
-    /**
-     * Ajusta el zoom global de la interfaz.
-     *
-     * @param s factor de escala (ej: 1.2 = +20%)
-     */
-    public static void setScale(float s) {
-        scale = s;
-    }
+	public static Font getCurrentFont() {
+		return currentFont;
+	}
+	
+	// ESCALA CON ENUM //
+	
+	public static void setScale(Scale s) {
+		currentScale = s;
+		switch (s) {
+		case SMALL:
+			scale = SCALE_SMALL;
+			break;
+		case NORMAL:
+			scale = SCALE_NORMAL;
+			break;
+		case LARGE:
+			scale = SCALE_LARGE;
+			break;
+		default:
+			scale = SCALE_NORMAL;
+			break;
+		}
+	}
 
-    /**
-     * Obtiene el factor de escala actual.
-     */
-    public static float getScale() {
-        return scale;
-    }
+	// ESCALA GLOBAL //
 
-    // CONSTRUCCIÓN INTERNA DE FUENTES //
+	public static float getScale() {
+		return scale;
+	}
 
-    /**
-     * Construye una fuente final aplicando: 
-     * - estilo (bold, plain, italic) 
-     * - tamaño base según jerarquía 
-     * - escala global (zoom UI)
-     */
-    public static Font build(int style, int baseSize) {
-        int finalSize = Math.round(baseSize * scale);
-        return currentFont.deriveFont(style, finalSize);
-    }
+	// CONSTRUCCIÓN DE FUENTES //
 
-    /**
-     * Restaura la configuración de fuente a valores predeterminados.
-     */
-    public static void reset() {
-        scale = 1.0f;
-        currentFont = uiFont;
-    }
+	public static Font build(int style, int baseSize) {
+		int finalSize = Math.round(baseSize * scale);
+		return currentFont.deriveFont(style, finalSize);
+	}
 
-    public static Font getUiFont() {
-        return uiFont;
-    }
+	// RESET //
 
-    public static Font getSymbolaFont() {
-        return symbolaFont;
-    }
-    
-    public static Font getFiraFont() {
-        return firaFont;
-    }
-    
+	public static void reset() {
+		scale = SCALE_NORMAL;
+		currentFont = firaFont != null ? firaFont : systemFont;
+	}
+
+	// GETTERS //
+	
+	public static Scale getCurrentScale() {
+	    return currentScale;
+	}
+
+	public static Font getSystemFont() {
+		return systemFont;
+	}
+
+	public static Font getFiraFont() {
+		return firaFont;
+	}
+
+	public static Font getRubikFont() {
+		return rubik;
+	}
+
+	public static Font getSpaceMonoFont() {
+		return spaceMonoFont;
+	}
+	
 }

@@ -6,6 +6,7 @@ import com.uptc.camargo.siaucho.model.PreferencesModel;
 import com.uptc.camargo.siaucho.service.readerAndWriter.PreferencesReader;
 import com.uptc.camargo.siaucho.view.PreferencesView;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
+import com.uptc.camargo.siaucho.view.theme.Scale;
 
 /**
  * PreferencesPresenter
@@ -39,7 +40,7 @@ public class PreferencesPresenter {
         model.setSelectedFontFamily(fontFamily);
         // Genera una vista previa de la fuente con tamaño base (escala 1.0)
         // Esto permite ver solo el cambio de tipografía sin afectar el tamaño
-        Font fontPreview = getPreviewFont(fontFamily, 1.0f);
+        Font fontPreview = getPreviewFont(fontFamily, ManagerFonts.getCurrentScale());
         // Genera una vista previa combinando la nueva fuente con la escala actual
         // Esto permite ver cómo se verá el texto con el tamaño ya seleccionado
         Font sizePreview = getPreviewFont(fontFamily, model.getSelectedScale());
@@ -49,64 +50,73 @@ public class PreferencesPresenter {
         view.updateSizePreview(sizePreview);
     }
 
-    public void onFontSizeChanged(int value) {
-
-        // Convierte el valor a un factor de escala
-        // (10 = tamaño base, incrementos de 0.05 por unidad)
-        float scale = 1.0f + (value - 10) * 0.05f;
-
-        // Guarda la escala seleccionada en el modelo
-        model.setSelectedScale(scale);
-
-        // Genera la vista previa del tamaño usando la fuente actual
-        Font sizePreview = getPreviewFont(model.getSelectedFontFamily(), scale);
-
-        // Actualiza únicamente la vista previa del tamaño
-        // La fuente no cambia aquí, solo el escalado
-        view.updateSizePreview(sizePreview);
-    }
+	public void onFontSizeChanged(String fontFamily, int index) {
+		Scale selectedScale;
+		switch (index) {
+		case 0:
+			selectedScale = Scale.SMALL;
+			break;
+		case 1:
+			selectedScale = Scale.NORMAL;
+			break;
+		case 2:
+			selectedScale = Scale.LARGE;
+			break;
+		default:
+			selectedScale = Scale.NORMAL;
+			break;
+		}
+		// Solo guardar en modelo (preview state)
+		model.setSelectedScale(selectedScale);
+        // Esto permite ver cómo se verá el texto con el tamaño ya seleccionado
+        Font sizePreview = getPreviewFont(fontFamily, model.getSelectedScale());
+		view.updateSizePreview(sizePreview);
+	}
 
     /**
      * Restaura las preferencias a los valores actuales del sistema (ManagerFonts).
      * Luego sincroniza la UI y actualiza previews.
      */
     public void onReset() {
-        // Valores de fábrica
+        // Reset del sistema
         ManagerFonts.reset();
-        model.setSelectedFontFamily("Segoe UI Symbol");
-        model.setSelectedScale(ManagerFonts.getScale());
-        // Actualizar combos
-        view.getFontComboBox().setSelectedItem("Segoe UI Symbol");
-        view.getFontSizeComboBox().setSelectedItem(10);
-        // Actualizar previews
-        view.updateFontPreview(ManagerFonts.getCurrentFont());
-        view.updateSizePreview(ManagerFonts.getCurrentFont());
+
+        // Modelo
+        model.setSelectedFontFamily("Fira Code");
+        model.setSelectedScale(Scale.NORMAL);
+
+        // UI combos 
+        view.getFontComboBox().setSelectedItem("Fira Code");
+        view.getFontSizeComboBox().setSelectedItem("Normal"); // o tu BODY base
+        
+        Font previewFont = ManagerFonts.build(Font.PLAIN, ManagerFonts.BODY);
+
+        // Previews
+        view.updateFontPreview(previewFont);
+        view.updateSizePreview(previewFont);
     }
     
-    private Font getPreviewFont(String fontFamily, float scale) {
-        // Fuente base que se usará según la familia seleccionada
-        Font baseFont;
+	private Font getPreviewFont(String fontFamily, Scale scale) {
+		// Fuente base que se usará según la familia seleccionada
+		Font baseFont;
 
-        // Selecciona la fuente base dependiendo del nombre de la familia
-        switch (fontFamily) {
-        case "Segoe UI Symbol":
-            baseFont = ManagerFonts.getUiFont();
-            break;
-        case "Symbola":
-            baseFont = ManagerFonts.getSymbolaFont();
-            break;
-        case "Fira Code":
-            baseFont = ManagerFonts.getFiraFont();
-            break;
-        default:
-            // Fuente por defecto si no coincide ninguna opción
-            baseFont = ManagerFonts.getUiFont();
-        }
-        // Genera la fuente final aplicando:
-        // - estilo plano (PLAIN)
-        // - tamaño base del sistema multiplicado por la escala seleccionada
-        return baseFont.deriveFont(Font.PLAIN, ManagerFonts.BODY * scale);
-    }
+		// Selecciona la fuente base dependiendo del nombre de la familia
+		switch (fontFamily) {
+		case "Rubik":
+			baseFont = ManagerFonts.getRubikFont();
+			break;
+		case "Space Mono":
+			baseFont = ManagerFonts.getSpaceMonoFont();
+			break;
+		case "Fira Code":
+			baseFont = ManagerFonts.getFiraFont();
+			break;
+		default:
+			// Fuente por defecto si no coincide ninguna opción
+			baseFont = ManagerFonts.getSystemFont();
+		}
+		return baseFont.deriveFont(Font.PLAIN, ManagerFonts.BODY * ManagerFonts.getScaleValue(scale));
+	}
 
     /**
      * Aplica los cambios al sistema y los guarda en el archivo de preferencias.
@@ -114,13 +124,13 @@ public class PreferencesPresenter {
     public void onSave() {
         // Aplicar fuente global seleccionada
         switch (model.getSelectedFontFamily()) {
-        case "Segoe UI Symbol":
+        case "Fira Code":
             ManagerFonts.setCurrentFont(1);
             break;
-        case "Symbola":
+        case "Rubik":
             ManagerFonts.setCurrentFont(2);
             break;
-        case "Fira Code":
+        case "Space Mono":
             ManagerFonts.setCurrentFont(3);
             break;
         default:

@@ -1,8 +1,10 @@
 package com.uptc.camargo.siaucho.view.components;
 
 import java.awt.Color;
+import java.awt.Insets;
 
 import javax.swing.JTextField;
+import javax.swing.UIManager;
 
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 
@@ -19,9 +21,7 @@ public class CustomTextField extends JTextField {
      */
     public CustomTextField(int size, Color textColor, Color backgroundColor, int style) {
         setFont(ManagerFonts.build(style, size));
-        // Colores
-        this.setForeground(textColor);
-        this.setBackground(backgroundColor);
+        setMargin(new Insets(5, 10, 5, 10));
     }
 
 }

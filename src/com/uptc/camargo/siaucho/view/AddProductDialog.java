@@ -80,7 +80,6 @@ public class AddProductDialog extends JDialog {
         super(parent, "Agregar Producto", true);
 
         // Color de fondo general del diálogo
-        getContentPane().setBackground(Colors.COLOR_CREAM);
 
         initComponents();
 
@@ -125,14 +124,11 @@ public class AddProductDialog extends JDialog {
             }
         };
 
-        productsTable = new JTable(tableModel);
-        // Color de fondo de la cabecera
-        productsTable.getTableHeader().setBackground(
-                Colors.COLOR_OLIVE_GREEN);
-        // Color del texto de la cabecera
-        productsTable.getTableHeader().setForeground(
-                Colors.COLOR_WHITE);
-        productsTable.getTableHeader().setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.SUBTITLE));
+		productsTable = new JTable(tableModel);
+
+		productsTable.getTableHeader().setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.SUBTITLE));
+		productsTable.setFont(ManagerFonts.build(Font.PLAIN, ManagerFonts.BODY));
+		productsTable.setRowHeight(30);
 
         // Solo permite seleccionar una fila a la vez
         productsTable.setSelectionMode(
@@ -153,7 +149,6 @@ public class AddProductDialog extends JDialog {
         // Selector de cantidad //
 
         quantityPanel = new JPanel();
-        quantityPanel.setBackground(Colors.COLOR_CREAM);
         quantityLabel = new CustomLabel("Cantidad:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
         quantitySpinner = new JSpinner(
                 new SpinnerNumberModel(
@@ -196,10 +191,6 @@ public class AddProductDialog extends JDialog {
 
         buttonsPanel.add(cancelButton);
         buttonsPanel.add(addButton);
-    
-        // Colores de fondo de los paneles
-        mainPanel.setBackground(Colors.COLOR_CREAM);
-        buttonsPanel.setBackground(Colors.COLOR_CREAM);
 
         // Agrega los paneles al diálogo
         add(mainPanel, BorderLayout.CENTER);

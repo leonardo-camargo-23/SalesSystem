@@ -1,6 +1,7 @@
 package com.uptc.camargo.siaucho.view;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -13,6 +14,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.UIManager;
 import javax.swing.table.DefaultTableModel;
 
 import com.uptc.camargo.siaucho.model.UserModel;
@@ -20,6 +22,7 @@ import com.uptc.camargo.siaucho.presenter.UserManagementPresenter;
 import com.uptc.camargo.siaucho.view.components.CustomButton;
 import com.uptc.camargo.siaucho.view.components.CustomTextField;
 import com.uptc.camargo.siaucho.view.theme.Colors;
+import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 
 public class UserManagementView extends JFrame {
@@ -54,12 +57,10 @@ public class UserManagementView extends JFrame {
         principalPanel.setBorder(
                 BorderFactory.createEmptyBorder(20, 20, 20, 20)
         );
-        principalPanel.setBackground(Colors.COLOR_CREAM);
 
         // PANEL SUPERIOR //
 
         topPanel = new JPanel(new BorderLayout(10, 10));
-        topPanel.setBackground(Colors.COLOR_CREAM);
 
         // SEARCH FIELD //
 
@@ -71,32 +72,35 @@ public class UserManagementView extends JFrame {
         );
         searchField.setPreferredSize(new Dimension(250, 40));
 
+        Color iconColor = UIManager.getColor("Button.foreground");
         // BOTÓN AGREGAR //
 
         addButton = new CustomButton(
-                "+  Agregar usuario",
+                "Agregar usuario",
                 ManagerFonts.BODY,
                 Colors.COLOR_WHITE,
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
-        addButton.setPreferredSize(new Dimension(200, 40));
+        addButton.setIcon(Icons.addUser(iconColor, ManagerFonts.BODY));
+        addButton.setIconTextGap(10);
+        addButton.setPreferredSize(new Dimension(250, 40));
 
         // BOTÓN BUSCAR //
 
         searchButton = new CustomButton(
-                "🔍",
+                "",
                 ManagerFonts.BODY,
                 Colors.COLOR_WHITE,
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
-        searchButton.setPreferredSize(new Dimension(50, 40));
+        searchButton.setIcon(Icons.search(iconColor, ManagerFonts.BODY));
+        searchButton.setPreferredSize(new Dimension(60, 40));
 
         // PANEL IZQUIERDO //
 
         leftPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        leftPanel.setBackground(Colors.COLOR_CREAM);
 
         leftPanel.add(searchField);
         leftPanel.add(searchButton);
@@ -122,8 +126,8 @@ public class UserManagementView extends JFrame {
     }
 
     public void initVentana() {
-        setTitle("Gestión de Usuarios");
-        setSize(1000, 700);
+        setTitle("Gestión de usuarios");
+        setSize(1100, 750);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.setResizable(false);
         setLocationRelativeTo(null);
@@ -159,6 +163,7 @@ public class UserManagementView extends JFrame {
         userTable.getColumnModel().getColumn(3).setPreferredWidth(100); // status
 
         scrollPane = new JScrollPane(userTable);
+        
     }
 
     /**

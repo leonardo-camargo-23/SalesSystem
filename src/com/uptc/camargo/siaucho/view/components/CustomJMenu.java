@@ -19,10 +19,6 @@ public class CustomJMenu extends JMenu {
      */
     public CustomJMenu(String text, int style, int size) {
         super(text);
-        // Establece el color del texto
-        this.setForeground(Colors.COLOR_WHITE);
-        // Establece la fuente personalizada
-        setOpaque(false); // importante con FlatLaf
         setFont(ManagerFonts.build(style, size));
     }
 

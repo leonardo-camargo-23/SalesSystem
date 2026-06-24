@@ -19,8 +19,6 @@ public class CustomJMenuItem extends JMenuItem {
      */
     public CustomJMenuItem(String text, int style, int size) {
         super(text);
-        // Establece el color de fondo
-        this.setBackground(Colors.COLOR_WHITE);
         // Establece la fuente personalizada
         setFont(ManagerFonts.build(style, size));
     }

@@ -1,10 +1,12 @@
 package com.uptc.camargo.siaucho.view;
 
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Image;
 
+import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
@@ -13,6 +15,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
 import javax.swing.SwingConstants;
+import javax.swing.UIManager;
 
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
 import com.uptc.camargo.siaucho.view.theme.Colors;
@@ -46,19 +49,20 @@ public class SplashScreenView extends JFrame {
         // Creación del panel principal
         panel = new JPanel();
         // Color de fondo del panel
-        panel.setBackground(Colors.COLOR_CREAM);
+        
         // Organización vertical de componentes
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
         // ----- LOGO -----//
         // Carga el logo desde resources
-        logoIcon = new ImageIcon(getClass().getResource("/sistemImages/LogoProyecto.png"));
+        logoIcon = new ImageIcon(getClass().getResource("/sistemImages/Logo.png"));
         // Escala la imagen del logo
         image = logoIcon.getImage().getScaledInstance(280, 280, Image.SCALE_SMOOTH);
         // Convierte la imagen escalada nuevamente en icono
         ImageIcon resizedIcon = new ImageIcon(image);
         // Crea la etiqueta que mostrará el logo
         logoLabel = new JLabel(resizedIcon);
+
         // Centra horizontalmente el logo
         logoLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
@@ -70,11 +74,12 @@ public class SplashScreenView extends JFrame {
         // Creación de la barra de progreso
         progressBar = new JProgressBar();
         // Color de fondo de la barra
-        progressBar.setBackground(Colors.COLOR_WHITE);
+        // progressBar.setBackground(Colors.COLOR_WHITE);
         // Color de la carga
-        progressBar.setForeground(Colors.COLOR_OLIVE_GREEN);
+        // progressBar.setForeground(Colors.COLOR_OLIVE_GREEN);
         // Oculta el borde de la barra
-        progressBar.setBorderPainted(false);
+        // progressBar.setBorderPainted(false);
+
         // Fuente del porcentaje
         progressBar.setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.BODY));
         // Tamaño preferido de la barra

@@ -18,7 +18,7 @@ public class FiraFont {
     public static Font loadFira(float size, int style) {
         try {
             // Obtiene el archivo .ttf desde la carpeta resources
-            InputStream is = FiraFont.class.getResourceAsStream("/fonts/FiraCodeFont/FiraCode-Medium.ttf");
+            InputStream is = FiraFont.class.getResourceAsStream("/fonts/FiraCodeFont/FiraCode-Regular.ttf");
             // Verifica si la fuente fue encontrada
             if (is == null) {
                 throw new RuntimeException("Fuente no encontrada");

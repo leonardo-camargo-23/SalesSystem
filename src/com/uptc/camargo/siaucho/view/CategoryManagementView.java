@@ -1,6 +1,7 @@
 package com.uptc.camargo.siaucho.view;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -13,6 +14,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.UIManager;
 import javax.swing.table.DefaultTableModel;
 
 import com.uptc.camargo.siaucho.model.CategoryModel;
@@ -21,6 +23,7 @@ import com.uptc.camargo.siaucho.view.components.ColorRenderer;
 import com.uptc.camargo.siaucho.view.components.CustomButton;
 import com.uptc.camargo.siaucho.view.components.CustomTextField;
 import com.uptc.camargo.siaucho.view.theme.Colors;
+import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 
 public class CategoryManagementView extends JFrame {
@@ -67,14 +70,11 @@ public class CategoryManagementView extends JFrame {
         principalPanel.setBorder(
                 BorderFactory.createEmptyBorder(20, 20, 20, 20)
         );
-        // Color de fondo de la interfaz
-        principalPanel.setBackground(Colors.COLOR_CREAM);
 
         // PANEL SUPERIOR //
 
         // Panel que contiene la barra de búsqueda y el botón de agregar
         topPanel = new JPanel(new BorderLayout(10, 10));
-        topPanel.setBackground(Colors.COLOR_CREAM);
 
         // CAMPO DE BÚSQUEDA //
 
@@ -86,40 +86,41 @@ public class CategoryManagementView extends JFrame {
                 Font.PLAIN
         );
         // Tamaño preferido del campo de búsqueda
-        searchField.setPreferredSize(new Dimension(250, 40));
+        searchField.setPreferredSize(new Dimension(280, 40));
 
         // BOTÓN AGREGAR CATEGORÍA //
 
+        Color iconColor = UIManager.getColor("Button.foreground");
+        
         // Botón para registrar una nueva categoría
         addButton = new CustomButton(
-                "+  Agregar categoria",
+                "Agregar categoría",
                 ManagerFonts.BODY,
                 Colors.COLOR_WHITE,
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
-        // Tamaño preferido del botón
-        addButton.setPreferredSize(new Dimension(200, 40));
+        addButton.setIcon(Icons.add(iconColor, ManagerFonts.BODY));
+        addButton.setIconTextGap(10);
+        addButton.setPreferredSize(new Dimension(280, 40));
 
         // BOTÓN DE BÚSQUEDA //
 
         // Botón que ejecuta la búsqueda de categorías
         searchButton = new CustomButton(
-                "🔍",
+                "",
                 ManagerFonts.BODY,
                 Colors.COLOR_WHITE,
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
-        // Tamaño preferido del botón
-        searchButton.setPreferredSize(new Dimension(50, 40));
+        searchButton.setIcon(Icons.search(iconColor, ManagerFonts.BODY));
+        searchButton.setPreferredSize(new Dimension(70, 40));
 
         // PANEL IZQUIERDO DE BÚSQUEDA //
         
         // Panel que agrupa el campo de búsqueda y el botón buscar
         leftPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        // Fondo consistente con el resto de la interfaz
-        leftPanel.setBackground(Colors.COLOR_CREAM);
         
         // Agregar componentes de búsqueda
         leftPanel.add(searchField);
@@ -154,8 +155,8 @@ public class CategoryManagementView extends JFrame {
     }
 
     public void initVentana() {
-        setTitle("Gestion de Categorias");
-        setSize(1000, 700);
+        setTitle("Gestión de categorías");
+        setSize(1100, 700);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.setResizable(false);
         setLocationRelativeTo(null);
@@ -167,7 +168,7 @@ public class CategoryManagementView extends JFrame {
         String[] columns = {
                 "ID",
                 "Nombre",
-                "Descripcion",
+                "Descripción",
                 "Estado",
                 "Color"
         };
@@ -203,14 +204,14 @@ public class CategoryManagementView extends JFrame {
         // La columna Color mostrará un panel coloreado en lugar de texto
         categoryTable.getColumnModel().getColumn(4).setCellRenderer(new ColorRenderer());
         // Configurar ancho fijo de la columna Color
-        categoryTable.getColumnModel().getColumn(4).setMinWidth(60);
-        categoryTable.getColumnModel().getColumn(4).setMaxWidth(60);
-        categoryTable.getColumnModel().getColumn(4).setPreferredWidth(60);
+        categoryTable.getColumnModel().getColumn(4).setMinWidth(80);
+        categoryTable.getColumnModel().getColumn(4).setMaxWidth(80);
+        categoryTable.getColumnModel().getColumn(4).setPreferredWidth(80);
 
         // ANCHO DE COLUMNAS //
 
         // ID
-        categoryTable.getColumnModel().getColumn(0).setPreferredWidth(60);
+        categoryTable.getColumnModel().getColumn(0).setPreferredWidth(30);
         // Nombre
         categoryTable.getColumnModel().getColumn(1).setPreferredWidth(150);
         // Descripción

@@ -1,6 +1,7 @@
 package com.uptc.camargo.siaucho.view;
 
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -12,6 +13,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.ListSelectionModel;
 import javax.swing.border.EmptyBorder;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -25,6 +27,7 @@ import com.uptc.camargo.siaucho.view.components.CustomButton;
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
 import com.uptc.camargo.siaucho.view.components.CustomTextField;
 import com.uptc.camargo.siaucho.view.theme.Colors;
+import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 
 /**
@@ -261,8 +264,10 @@ public class NewSaleView extends JFrame {
         
         // Boton agregar producto //
         
-        addProductButton = new CustomButton("➕ Agregar producto", ManagerFonts.BODY, Colors.COLOR_WHITE,
+        addProductButton = new CustomButton("Agregar producto", ManagerFonts.BODY, Colors.COLOR_WHITE,
                 Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        addProductButton.setIcon(Icons.addProduct(Colors.COLOR_WHITE, ManagerFonts.BODY));
+        addProductButton.setIconTextGap(10);
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 0;
@@ -291,7 +296,7 @@ public class NewSaleView extends JFrame {
         productsPanel = new JPanel(new GridBagLayout());
         productsPanel.setBackground(Colors.COLOR_CREAM);
 
-        // Modelo de datos de la tabla de productos
+     // Modelo de datos de la tabla de productos
         tableModel = new DefaultTableModel(
                 new Object[] { "Producto", "Cantidad", "Precio Unitario", "Subtotal" }, 0
         ) {
@@ -303,6 +308,36 @@ public class NewSaleView extends JFrame {
 
         // Tabla donde se muestran los productos de la venta
         productsTable = new JTable(tableModel);
+
+        // Fuente de las filas
+        productsTable.setFont(
+                ManagerFonts.build(Font.PLAIN, ManagerFonts.BODY)
+        );
+
+        // Altura de las filas
+        productsTable.setRowHeight(30);
+
+        // Selección de una sola fila
+        productsTable.setSelectionMode(
+                ListSelectionModel.SINGLE_SELECTION
+        );
+
+        // Cabecera
+        productsTable.getTableHeader().setBackground(
+                Colors.COLOR_OLIVE_GREEN
+        );
+
+        productsTable.getTableHeader().setForeground(
+                Colors.COLOR_WHITE
+        );
+
+        productsTable.getTableHeader().setFont(
+                ManagerFonts.build(Font.BOLD, ManagerFonts.BODY)
+        );
+
+        // Evita reordenar columnas
+        productsTable.getTableHeader()
+                .setReorderingAllowed(false);
 
         // Restricciones del layout para la tabla (ocupa todo el espacio)
         GridBagConstraints rules = new GridBagConstraints();
@@ -682,12 +717,16 @@ public class NewSaleView extends JFrame {
         actionsPanel.setBackground(Colors.COLOR_CREAM);
         // Botón para generar/procesar la venta
         generateSaleButton = new CustomButton(
-                "💾  Procesar Venta",
+                "Procesar Venta",
                 ManagerFonts.BODY,
                 Colors.COLOR_WHITE,
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
+        generateSaleButton.setIcon(
+                Icons.cashRegister(Colors.COLOR_WHITE, ManagerFonts.BODY)
+        );
+        generateSaleButton.setIconTextGap(10);
 
         // Restricciones de posicionamiento del botón en el panel
         GridBagConstraints rules = new GridBagConstraints();

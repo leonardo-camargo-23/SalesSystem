@@ -28,21 +28,21 @@ public class CustomButton extends JButton {
     public CustomButton(String text, int size, Color colorText, Color colorButton, int style) {
         super(text);
         // Define el color de fondo del botón
-        this.setBackground(colorButton);
+        // this.setBackground(colorButton);
         // Aplica la fuente personalizada
         this.setFont(ManagerFonts.build(style, size));
         // Define el color del texto
-        this.setForeground(colorText);
+        // this.setForeground(colorText);
         // Elimina el borde de enfoque al seleccionar el botón
-        this.setFocusPainted(false);
+        // this.setFocusPainted(false);
         // Crea un borde de línea simple
-        LineBorder borderColor = new LineBorder(Colors.COLOR_CHARCOAL_GRAY);
+        // LineBorder borderColor = new LineBorder(Colors.COLOR_CHARCOAL_GRAY);
         // Crea un espacio interno (padding)
-        EmptyBorder emptyBorder = new EmptyBorder(10, 5, 10, 5);
+        // EmptyBorder emptyBorder = new EmptyBorder(10, 5, 10, 5);
         // Combina el borde visible con el espacio interno
-        CompoundBorder compoundBorder = new CompoundBorder(borderColor, emptyBorder);
+        // CompoundBorder compoundBorder = new CompoundBorder(borderColor, emptyBorder);
         // Aplica el borde al botón
-        this.setBorder(compoundBorder);
+        // this.setBorder(compoundBorder);
     }
 
 }
