@@ -1,6 +1,5 @@
 package com.uptc.camargo.siaucho.view;
 
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
@@ -13,7 +12,6 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
-import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 
 import com.uptc.camargo.siaucho.model.UserModel;
@@ -24,6 +22,7 @@ import com.uptc.camargo.siaucho.view.components.CustomTextField;
 import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
+import com.uptc.camargo.siaucho.view.theme.ThemeManager;
 
 public class UserView extends JFrame {
     
@@ -69,17 +68,17 @@ public class UserView extends JFrame {
     private CustomButton cancelButton;
 
     public UserView() {
-        
+
         // Configuración básica de la ventana
         initVentana();
         // Panel principal con GridBagLayout
         principalPanel = new JPanel(new GridBagLayout());
-        principalPanel.setBorder(new EmptyBorder(30, 30, 30, 30));
+        principalPanel.setBorder(new EmptyBorder(10, 20, 20, 20));
         this.add(principalPanel);
         GridBagConstraints rules;
 
         // ----Nombre---- //
-        
+
         rules = new GridBagConstraints();
         userNameLabel = new CustomLabel("Nombre de usuario:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
         rules.gridx = 0;
@@ -92,9 +91,9 @@ public class UserView extends JFrame {
         rules.fill = GridBagConstraints.BOTH;
         rules.insets = new Insets(0, 0, 0, 0);
         principalPanel.add(userNameLabel, rules);
-        
+
         rules = new GridBagConstraints();
-        userNameTextField = new CustomTextField(ManagerFonts.BODY,Colors.COLOR_BLACK,Colors.COLOR_WHITE,Font.PLAIN);
+        userNameTextField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_BLACK, Colors.COLOR_WHITE, Font.PLAIN);
         rules.gridx = 0;
         rules.gridy = 1;
         rules.gridwidth = 2;
@@ -105,9 +104,9 @@ public class UserView extends JFrame {
         rules.fill = GridBagConstraints.BOTH;
         rules.insets = new Insets(5, 0, 10, 0);
         principalPanel.add(userNameTextField, rules);
-        
+
         // ----Contraseña---- //
-        
+
         rules = new GridBagConstraints();
         passwordLabel = new CustomLabel("Contraseña:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
         rules.gridx = 0;
@@ -120,10 +119,10 @@ public class UserView extends JFrame {
         rules.fill = GridBagConstraints.BOTH;
         rules.insets = new Insets(0, 0, 0, 0);
         principalPanel.add(passwordLabel, rules);
-        
+
         passwordField = new JPasswordField();
-		passwordField.setFont(ManagerFonts.build(Font.PLAIN, ManagerFonts.BODY));
-		passwordField.setMargin(new Insets(5, 10, 5, 10));
+        passwordField.setFont(ManagerFonts.build(Font.PLAIN, ManagerFonts.BODY));
+        passwordField.setMargin(new Insets(5, 10, 5, 10));
 
         rules = new GridBagConstraints();
         rules.gridx = 0;
@@ -136,9 +135,9 @@ public class UserView extends JFrame {
         rules.fill = GridBagConstraints.BOTH;
         rules.insets = new Insets(5, 0, 30, 0);
         principalPanel.add(passwordField, rules);
-        
+
         // ----Perfil---- //
-        
+
         rules = new GridBagConstraints();
         userRoleLabel = new CustomLabel("Perfil:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
         rules.gridx = 0;
@@ -151,14 +150,12 @@ public class UserView extends JFrame {
         rules.fill = GridBagConstraints.BOTH;
         rules.insets = new Insets(5, 0, 5, 20);
         principalPanel.add(userRoleLabel, rules);
-        
+
         rules = new GridBagConstraints();
-        String[] roleOptions = {"Administración", "Ventas"};
+        String[] roleOptions = { "Administración", "Ventas" };
         userRoleCombo = new JComboBox<>(roleOptions);
-        userRoleCombo.setFont(
-            ManagerFonts.build(Font.BOLD,ManagerFonts.BODY)
-        );
-        
+        userRoleCombo.setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.BODY));
+
         rules.gridx = 1;
         rules.gridy = 4;
         rules.gridwidth = 1;
@@ -169,9 +166,9 @@ public class UserView extends JFrame {
         rules.fill = GridBagConstraints.BOTH;
         rules.insets = new Insets(5, 0, 5, 0);
         principalPanel.add(userRoleCombo, rules);
-              
+
         // ----ESTADO---- //
-        
+
         rules = new GridBagConstraints();
         userStatusLabel = new CustomLabel("Estado:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
         rules.gridx = 0;
@@ -184,14 +181,12 @@ public class UserView extends JFrame {
         rules.fill = GridBagConstraints.NONE;
         rules.insets = new Insets(30, 0, 5, 20);
         principalPanel.add(userStatusLabel, rules);
-        
+
         rules = new GridBagConstraints();
-        String[] statusOptions = {"Activo", "Inactivo"};
+        String[] statusOptions = { "Activo", "Inactivo" };
         userStatusCombo = new JComboBox<>(statusOptions);
-        userStatusCombo.setFont(
-            ManagerFonts.build(Font.BOLD,ManagerFonts.BODY)
-        );
-        
+        userStatusCombo.setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.BODY));
+
         rules.gridx = 1;
         rules.gridy = 5;
         rules.gridwidth = 1;
@@ -203,70 +198,48 @@ public class UserView extends JFrame {
         rules.insets = new Insets(30, 0, 5, 0);
         principalPanel.add(userStatusCombo, rules);
 
-         // Panel botones (Procesar y salir) //
-        
-         rules = new GridBagConstraints();
-         this.actionsPanel = new JPanel();
-         this.actionsPanel.setLayout(new GridLayout(1, 0, 10, 0));
-         rules.gridx = 0;
-         rules.gridy = 6;
-         rules.gridwidth = 2;
-         rules.gridheight = 1;
-         rules.weightx = 0.0;
-         rules.weighty = 0.0;
-         rules.fill = GridBagConstraints.BOTH;
-         rules.insets = new Insets(50, 0, 10, 0);
-         
-         Color iconColor = UIManager.getColor("Button.foreground");
-         
-         saveButton = new CustomButton(
-        	        "Guardar",
-        	        ManagerFonts.BODY,
-        	        Colors.COLOR_WHITE,
-        	        Colors.COLOR_OLIVE_GREEN,
-        	        Font.BOLD
-        		 );    	
-         saveButton.setIcon(Icons.save(iconColor, ManagerFonts.BODY));	
-         saveButton.setIconTextGap(10);
+        // Panel botones (Procesar y salir) //
 
-         cancelButton = new CustomButton(
-        	        "Cancelar",
-        	        ManagerFonts.BODY,
-        	        Colors.COLOR_WHITE,
-        	        Colors.COLOR_CHARCOAL_GRAY,
-        	        Font.BOLD
-        		 );
-        cancelButton.setIcon(Icons.cancel(iconColor, ManagerFonts.BODY));
+        rules = new GridBagConstraints();
+        this.actionsPanel = new JPanel();
+        this.actionsPanel.setLayout(new GridLayout(1, 0, 10, 0));
+        rules.gridx = 0;
+        rules.gridy = 6;
+        rules.gridwidth = 2;
+        rules.gridheight = 1;
+        rules.weightx = 0.0;
+        rules.weighty = 0.0;
+        rules.fill = GridBagConstraints.BOTH;
+        rules.insets = new Insets(30, 0, 0, 0);
+
+        saveButton = new CustomButton("Guardar", ManagerFonts.BODY, Colors.COLOR_WHITE, Colors.COLOR_OLIVE_GREEN,
+                Font.BOLD);
+        saveButton.setIcon(Icons.save(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
+        saveButton.setIconTextGap(10);
+
+        cancelButton = new CustomButton("Cancelar", ManagerFonts.BODY, Colors.COLOR_WHITE, Colors.COLOR_CHARCOAL_GRAY,
+                Font.BOLD);
+        cancelButton.setIcon(Icons.cancel(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
         cancelButton.setIconTextGap(10);
-        
-        saveButton.setPreferredSize(new Dimension(150, 60));
-        cancelButton.setPreferredSize(new Dimension(150, 60));
-         
-         this.saveButton.addActionListener(e -> {
-             if (editMode) {
-                 presenter.onClickEditUser(
-                     getUserName(),
-                     getPassword(),
-                     getRole(),
-                     getStatus()
-                 );
-             } else {
-                 presenter.onClickAddUser(
-                     getUserName(),
-                     getPassword(),
-                     getRole(),
-                     getStatus()
-                 );
-             }
-         });
-         
-         this.cancelButton.addActionListener(e -> {
-             this.dispose();
-         });
-         
-         this.actionsPanel.add(cancelButton);
-         this.actionsPanel.add(saveButton);
-         principalPanel.add(actionsPanel, rules);
+
+        saveButton.setPreferredSize(new Dimension(150, 50));
+        cancelButton.setPreferredSize(new Dimension(150, 50));
+
+        this.saveButton.addActionListener(e -> {
+            if (editMode) {
+                presenter.onClickEditUser(getUserName(), getPassword(), getRole(), getStatus());
+            } else {
+                presenter.onClickAddUser(getUserName(), getPassword(), getRole(), getStatus());
+            }
+        });
+
+        this.cancelButton.addActionListener(e -> {
+            this.dispose();
+        });
+
+        this.actionsPanel.add(cancelButton);
+        this.actionsPanel.add(saveButton);
+        principalPanel.add(actionsPanel, rules);
 
     }
 
@@ -284,7 +257,7 @@ public class UserView extends JFrame {
         // Título mostrado en la barra de la ventana
         setTitle("Agregar usuario");
         // Tamaño de la ventana (ancho x alto)
-        setSize(450, 600);
+        setSize(400, 530);
         // Al cerrar la ventana solo se destruye esta instancia
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         // Impide que el usuario cambie el tamaño de la ventana
@@ -350,11 +323,11 @@ public class UserView extends JFrame {
         // Evitar foco
         userNameTextField.setFocusable(false);
     }
-    
+
     public void showMessage(String message) {
         JOptionPane.showMessageDialog(null, message, "Message", JOptionPane.INFORMATION_MESSAGE);
     }
-    
+
     public String getUserName() {
         return userNameTextField.getText();
     }
@@ -389,6 +362,6 @@ public class UserView extends JFrame {
 
     public void setPresenter(UserPresenter presenter) {
         this.presenter = presenter;
-    }   
+    }
 
 }

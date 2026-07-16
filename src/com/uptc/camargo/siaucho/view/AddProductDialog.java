@@ -9,6 +9,7 @@ import java.awt.Insets;
 
 import java.awt.Dimension;
 
+import javax.swing.BorderFactory;
 import javax.swing.JDialog;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -51,7 +52,7 @@ public class AddProductDialog extends JDialog {
     private JSpinner quantitySpinner;
 
     private JPanel buttonsPanel;
-    
+
     // Botón para confirmar la selección
     private CustomButton addButton;
 
@@ -60,12 +61,12 @@ public class AddProductDialog extends JDialog {
 
     // Identificador del producto seleccionado
     private Integer selectedProductId;
-    
+
     private JPanel quantityPanel;
-    
+
     // Identificador de la cantidad
     private CustomLabel quantityLabel;
-    
+
     // Cantidad seleccionada para el producto
     private Integer selectedQuantity;
 
@@ -96,11 +97,13 @@ public class AddProductDialog extends JDialog {
         setLayout(new BorderLayout());
         // Panel central que contiene búsqueda, tabla y cantidad
         JPanel mainPanel = new JPanel(new GridBagLayout());
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 20, 20, 20));
         GridBagConstraints rules;
 
         // Campo de búsqueda //
 
-        searchField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY,Colors.COLOR_WHITE, Font.PLAIN);
+        searchField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE,
+                Font.PLAIN);
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 0;
@@ -111,9 +114,7 @@ public class AddProductDialog extends JDialog {
 
         // Tabla de productos //
 
-        tableModel = new DefaultTableModel(
-                new Object[] { "ID", "Producto", "Precio", "Stock" },
-                0) {
+        tableModel = new DefaultTableModel(new Object[] { "ID", "Producto", "Precio", "Stock" }, 0) {
 
             /**
              * Impide que las celdas de la tabla sean editables.
@@ -124,18 +125,16 @@ public class AddProductDialog extends JDialog {
             }
         };
 
-		productsTable = new JTable(tableModel);
+        productsTable = new JTable(tableModel);
 
-		productsTable.getTableHeader().setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.SUBTITLE));
-		productsTable.setFont(ManagerFonts.build(Font.PLAIN, ManagerFonts.BODY));
-		productsTable.setRowHeight(30);
+        productsTable.getTableHeader().setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.BODY));
+        productsTable.setFont(ManagerFonts.build(Font.PLAIN, ManagerFonts.BODY));
+        productsTable.setRowHeight(30);
 
         // Solo permite seleccionar una fila a la vez
-        productsTable.setSelectionMode(
-                ListSelectionModel.SINGLE_SELECTION);
+        productsTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         // Impide mover columnas arrastrándolas
-        productsTable.getTableHeader()
-                .setReorderingAllowed(false);
+        productsTable.getTableHeader().setReorderingAllowed(false);
 
         rules = new GridBagConstraints();
         rules.gridx = 0;
@@ -150,19 +149,18 @@ public class AddProductDialog extends JDialog {
 
         quantityPanel = new JPanel();
         quantityLabel = new CustomLabel("Cantidad:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
-        quantitySpinner = new JSpinner(
-                new SpinnerNumberModel(
-                        1, // valor inicial
-                        1, // mínimo
-                        9999, // máximo
-                        1 // incremento
-                ));
-		// Impedir escritura manual
-		JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) quantitySpinner.getEditor();
+        quantitySpinner = new JSpinner(new SpinnerNumberModel(1, // valor inicial
+                1, // mínimo
+                9999, // máximo
+                1 // incremento
+        ));
+        // Impedir escritura manual
+        JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) quantitySpinner.getEditor();
 
-		editor.getTextField().setEditable(false);
-		editor.getTextField().setFocusable(false);
+        editor.getTextField().setEditable(false);
+        editor.getTextField().setFocusable(false);
         quantitySpinner.setPreferredSize(new Dimension(80, 30));
+        quantitySpinner.setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.BODY));
 
         quantityPanel.add(quantityLabel);
         quantityPanel.add(quantitySpinner);
@@ -170,23 +168,15 @@ public class AddProductDialog extends JDialog {
         rules.gridx = 0;
         rules.gridy = 2;
         rules.anchor = GridBagConstraints.WEST;
-        rules.insets = new Insets(5, 5, 5, 5);
+        rules.insets = new Insets(5, 5, 0, 5);
         mainPanel.add(quantityPanel, rules);
 
         // Botones de acción //
 
         buttonsPanel = new JPanel();
-        addButton = new CustomButton(
-                "Agregar",
-                ManagerFonts.BODY,
-                Colors.COLOR_WHITE,
-                Colors.COLOR_OLIVE_GREEN,
+        addButton = new CustomButton("Agregar", ManagerFonts.BODY, Colors.COLOR_WHITE, Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD);
-        cancelButton = new CustomButton(
-                "Cancelar",
-                ManagerFonts.BODY,
-                Colors.COLOR_WHITE,
-                Colors.COLOR_OLIVE_GREEN,
+        cancelButton = new CustomButton("Cancelar", ManagerFonts.BODY, Colors.COLOR_WHITE, Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD);
 
         buttonsPanel.add(cancelButton);

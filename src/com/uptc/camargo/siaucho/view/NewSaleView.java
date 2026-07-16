@@ -7,6 +7,7 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 
+import javax.swing.BorderFactory;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
@@ -29,6 +30,7 @@ import com.uptc.camargo.siaucho.view.components.CustomTextField;
 import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
+import com.uptc.camargo.siaucho.view.theme.ThemeManager;
 
 /**
  * Ventana encargada de registrar una nueva venta. Permite seleccionar un
@@ -155,8 +157,7 @@ public class NewSaleView extends JFrame {
 
         // Panel principal con GridBagLayout
         principalPanel = new JPanel(new GridBagLayout());
-        principalPanel.setBorder(new EmptyBorder(10, 10, 10, 10));
-        principalPanel.setBackground(Colors.COLOR_WHITE);
+        principalPanel.setBorder(new EmptyBorder(10, 20, 20, 20));
         this.add(principalPanel);
 
         initHeaderPanel();
@@ -172,7 +173,8 @@ public class NewSaleView extends JFrame {
     private void initHeaderPanel() {
 
         headerPanel = new JPanel(new GridBagLayout());
-        headerPanel.setBackground(Colors.COLOR_CREAM);
+        headerPanel.setBackground(ThemeManager.getColors().getSecondaryColor());
+        headerPanel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
         GridBagConstraints rules;
 
         // Factura //
@@ -259,14 +261,15 @@ public class NewSaleView extends JFrame {
 
     private void initSearchPanel() {
         searchPanel = new JPanel(new GridBagLayout());
-        searchPanel.setBackground(Colors.COLOR_CREAM);
+        searchPanel.setBackground(ThemeManager.getColors().getSecondaryColor());
+        searchPanel.setBorder(BorderFactory.createEmptyBorder(0, 5, 0, 5));
         GridBagConstraints rules = new GridBagConstraints();
         
         // Boton agregar producto //
         
         addProductButton = new CustomButton("Agregar producto", ManagerFonts.BODY, Colors.COLOR_WHITE,
                 Colors.COLOR_OLIVE_GREEN, Font.BOLD);
-        addProductButton.setIcon(Icons.addProduct(Colors.COLOR_WHITE, ManagerFonts.BODY));
+        addProductButton.setIcon(Icons.addProduct(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
         addProductButton.setIconTextGap(10);
         rules = new GridBagConstraints();
         rules.gridx = 0;
@@ -276,7 +279,7 @@ public class NewSaleView extends JFrame {
         rules.weightx = 1.0;
         rules.weighty = 0.0;
         rules.fill = GridBagConstraints.HORIZONTAL;
-        rules.insets = new Insets(0, 5, 0, 5);
+        rules.insets = new Insets(5, 5, 5, 5);
         searchPanel.add(addProductButton, rules);
     }
 
@@ -294,11 +297,12 @@ public class NewSaleView extends JFrame {
 
         // Panel contenedor de productos
         productsPanel = new JPanel(new GridBagLayout());
-        productsPanel.setBackground(Colors.COLOR_CREAM);
-
-     // Modelo de datos de la tabla de productos
+        productsPanel.setBackground(ThemeManager.getColors().getSecondaryColor());
+        productsPanel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        
+        // Modelo de datos de la tabla de productos
         tableModel = new DefaultTableModel(
-                new Object[] { "Producto", "Cantidad", "Precio Unitario", "Subtotal" }, 0
+                new Object[] { "Producto", "Cantidad", "Precio uni", "Subtotal" }, 0
         ) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -320,15 +324,6 @@ public class NewSaleView extends JFrame {
         // Selección de una sola fila
         productsTable.setSelectionMode(
                 ListSelectionModel.SINGLE_SELECTION
-        );
-
-        // Cabecera
-        productsTable.getTableHeader().setBackground(
-                Colors.COLOR_OLIVE_GREEN
-        );
-
-        productsTable.getTableHeader().setForeground(
-                Colors.COLOR_WHITE
         );
 
         productsTable.getTableHeader().setFont(
@@ -357,7 +352,8 @@ public class NewSaleView extends JFrame {
     private void initSummaryPanel() {
 
         summaryPanel = new JPanel(new GridBagLayout());
-        summaryPanel.setBackground(Colors.COLOR_CREAM);
+        summaryPanel.setBackground(ThemeManager.getColors().getSecondaryColor());
+        summaryPanel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
 
         // Subtotal //
 
@@ -535,6 +531,9 @@ public class NewSaleView extends JFrame {
 
         paymentMethodCombo = new JComboBox<>(
                 new String[] { "Efectivo", "Transferencia" });
+        paymentMethodCombo.setFont(
+                ManagerFonts.build(Font.BOLD, ManagerFonts.BODY)
+        );
 
         rules = new GridBagConstraints();
         rules.gridx = 1;
@@ -714,7 +713,7 @@ public class NewSaleView extends JFrame {
     private void initActionsPanel() {
         // Panel contenedor de acciones
         actionsPanel = new JPanel(new GridBagLayout());
-        actionsPanel.setBackground(Colors.COLOR_CREAM);
+        actionsPanel.setBackground(ThemeManager.getColors().getSecondaryColor());
         // Botón para generar/procesar la venta
         generateSaleButton = new CustomButton(
                 "Procesar Venta",
@@ -724,9 +723,10 @@ public class NewSaleView extends JFrame {
                 Font.BOLD
         );
         generateSaleButton.setIcon(
-                Icons.cashRegister(Colors.COLOR_WHITE, ManagerFonts.BODY)
+                Icons.cashRegister(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE)
         );
         generateSaleButton.setIconTextGap(10);
+        generateSaleButton.setPreferredSize(new Dimension(60, 50));
 
         // Restricciones de posicionamiento del botón en el panel
         GridBagConstraints rules = new GridBagConstraints();
@@ -819,7 +819,7 @@ public class NewSaleView extends JFrame {
         // Título mostrado en la barra de la ventana
         setTitle("Nueva Venta");
         // Tamaño de la ventana (ancho x alto)
-        setSize(650, 720);
+        setSize(680, 720);
         // Al cerrar la ventana solo se destruye esta instancia
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         // Impide que el usuario cambie el tamaño de la ventana

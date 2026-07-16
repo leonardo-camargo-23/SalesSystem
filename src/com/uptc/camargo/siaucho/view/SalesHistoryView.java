@@ -25,6 +25,7 @@ import com.uptc.camargo.siaucho.view.components.CustomLabel;
 import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
+import com.uptc.camargo.siaucho.view.theme.ThemeManager;
 
 public class SalesHistoryView extends JFrame {
     
@@ -69,7 +70,7 @@ public class SalesHistoryView extends JFrame {
         mainPanel = new JPanel(new BorderLayout(15, 15));
         // Margen interno
         mainPanel.setBorder(
-                BorderFactory.createEmptyBorder(20, 20, 20, 20)
+                BorderFactory.createEmptyBorder(10, 20, 20, 20)
         );
         
         initComponents();
@@ -164,11 +165,11 @@ public class SalesHistoryView extends JFrame {
 
         summaryPanel = new JPanel(new GridBagLayout());
 
-        summaryPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        summaryPanel.setBorder(BorderFactory.createEmptyBorder(20, 0, 0, 0));
 
         GridBagConstraints rules = new GridBagConstraints();
 
-        rules.insets = new Insets(5, 30, 5, 30);
+        rules.insets = new Insets(0, 30, 5, 30);
         rules.fill = GridBagConstraints.NONE;
         rules.anchor = GridBagConstraints.CENTER;
 
@@ -255,47 +256,39 @@ public class SalesHistoryView extends JFrame {
 
         rules.gridy = 1;
         summaryPanel.add(grandTotalLabelValue, rules);
-        
-        Color textColor = UIManager.getColor("Label.foreground");
-        Color discountColor = new Color(255, 152, 0);
-        Color base = UIManager.getColor("Label.background");
-		Color label = new Color(
-				Math.max(base.getRed() - 30, 0), 
-				Math.max(base.getGreen() - 30, 0),
-				Math.max(base.getBlue() - 30, 0));
 
 		totalSalesLabelValue.setOpaque(true);
-        totalSalesLabelValue.setBackground(label);
+        totalSalesLabelValue.setBackground(ThemeManager.getColors().getSecondaryColor());
         
         subtotalLabelValue.setOpaque(true);
-        subtotalLabelValue.setBackground(label);
+        subtotalLabelValue.setBackground(ThemeManager.getColors().getSecondaryColor());
 
         discountLabelValue.setOpaque(true);
-        discountLabelValue.setBackground(discountColor); // rojo suave (descuentos)
+        discountLabelValue.setBackground(ThemeManager.getColors().getDiscountLabelColor());
 
         grandTotalLabelValue.setOpaque(true);
-        grandTotalLabelValue.setBackground(label); // verde (total general)
+        grandTotalLabelValue.setBackground(ThemeManager.getColors().getSubtotalLabelColor());
         
         // Subtotal
-        totalSalesLabelTitle.setIcon(Icons.subtotal(textColor, ManagerFonts.BODY));
+        totalSalesLabelTitle.setIcon(Icons.totalSales(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.SUBTITLE));
         totalSalesLabelTitle.setIconTextGap(10);
 
         // Subtotal
-        subtotalLabelTitle.setIcon(Icons.subtotal(textColor, ManagerFonts.BODY));
+        subtotalLabelTitle.setIcon(Icons.subtotal(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.SUBTITLE));
         subtotalLabelTitle.setIconTextGap(10);
 
         // Descuentos
-        discountLabelTitle.setIcon(Icons.discount(textColor, ManagerFonts.BODY));
+        discountLabelTitle.setIcon(Icons.discount(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.SUBTITLE));
         discountLabelTitle.setIconTextGap(10);
 
         // Total general
-        grandTotalLabelTitle.setIcon(Icons.grandTotal(textColor, ManagerFonts.BODY));
+        grandTotalLabelTitle.setIcon(Icons.grandTotal(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.SUBTITLE));
         grandTotalLabelTitle.setIconTextGap(10);
         
-        totalSalesLabelValue.setPreferredSize(new Dimension(160, 50));
-        subtotalLabelValue.setPreferredSize(new Dimension(160, 50));
-        discountLabelValue.setPreferredSize(new Dimension(160, 50));
-        grandTotalLabelValue.setPreferredSize(new Dimension(160, 50));
+        totalSalesLabelValue.setPreferredSize(new Dimension(220, 50));
+        subtotalLabelValue.setPreferredSize(new Dimension(220, 50));
+        discountLabelValue.setPreferredSize(new Dimension(220, 50));
+        grandTotalLabelValue.setPreferredSize(new Dimension(220, 50));
         
         totalSalesLabelValue.setHorizontalAlignment(SwingConstants.CENTER);
         subtotalLabelValue.setHorizontalAlignment(SwingConstants.CENTER);

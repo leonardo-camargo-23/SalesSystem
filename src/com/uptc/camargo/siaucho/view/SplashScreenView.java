@@ -55,7 +55,7 @@ public class SplashScreenView extends JFrame {
 
         // ----- LOGO -----//
         // Carga el logo desde resources
-        logoIcon = new ImageIcon(getClass().getResource("/sistemImages/Logo.png"));
+        logoIcon = new ImageIcon(getClass().getResource("/sistemImages/LOGO-MARKET.png"));
         // Escala la imagen del logo
         image = logoIcon.getImage().getScaledInstance(280, 280, Image.SCALE_SMOOTH);
         // Convierte la imagen escalada nuevamente en icono
@@ -67,7 +67,7 @@ public class SplashScreenView extends JFrame {
         logoLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
         // Texto de carga del sistema
-        text = new CustomLabel("Loading system...", ManagerFonts.TITLE, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        text = new CustomLabel("Cargando sistema ...", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
 
         // -----PROGRESSBAR ----- //
 
@@ -79,13 +79,15 @@ public class SplashScreenView extends JFrame {
         // progressBar.setForeground(Colors.COLOR_OLIVE_GREEN);
         // Oculta el borde de la barra
         // progressBar.setBorderPainted(false);
+        
+        // progressBar.setForeground(new Color(50, 75, 27));
 
         // Fuente del porcentaje
         progressBar.setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.BODY));
         // Tamaño preferido de la barra
-        progressBar.setPreferredSize(new Dimension(380, 28));
+        progressBar.setPreferredSize(new Dimension(350, 28));
         // Tamaño máximo para evitar expansión
-        progressBar.setMaximumSize(new Dimension(380, 28));
+        progressBar.setMaximumSize(new Dimension(350, 28));
         // Valor mínimo de progreso
         progressBar.setMinimum(0);
         // Valor máximo de progreso
@@ -99,17 +101,17 @@ public class SplashScreenView extends JFrame {
         progressBar.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         // Espacio superior
-        panel.add(Box.createVerticalStrut(35));
+        panel.add(Box.createVerticalStrut(55));
         // Agrega el logo
         panel.add(logoLabel);
-        // Espacio entre componentes
-        panel.add(Box.createVerticalStrut(15));
-        // Agrega el texto
-        panel.add(text);
         // Espacio entre componentes
         panel.add(Box.createVerticalStrut(25));
         // Agrega la barra de progreso
         panel.add(progressBar);
+        // Espacio entre componentes
+        panel.add(Box.createVerticalStrut(15));
+        // Agrega el texto
+        panel.add(text);
 
         // Agrega el panel a la ventana
         this.add(panel);

@@ -1,7 +1,6 @@
 package com.uptc.camargo.siaucho.view;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -14,7 +13,6 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
-import javax.swing.UIManager;
 import javax.swing.table.DefaultTableModel;
 
 import com.uptc.camargo.siaucho.model.CategoryModel;
@@ -25,6 +23,7 @@ import com.uptc.camargo.siaucho.view.components.CustomTextField;
 import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
+import com.uptc.camargo.siaucho.view.theme.ThemeManager;
 
 public class CategoryManagementView extends JFrame {
 
@@ -67,9 +66,7 @@ public class CategoryManagementView extends JFrame {
         // Panel principal que contendrá todos los componentes de la vista
         principalPanel = new JPanel(new BorderLayout(15, 15));
         // Margen interno para separar el contenido de los bordes
-        principalPanel.setBorder(
-                BorderFactory.createEmptyBorder(20, 20, 20, 20)
-        );
+        principalPanel.setBorder(BorderFactory.createEmptyBorder(10, 20, 20, 20));
 
         // PANEL SUPERIOR //
 
@@ -79,49 +76,32 @@ public class CategoryManagementView extends JFrame {
         // CAMPO DE BÚSQUEDA //
 
         // Campo donde el usuario puede escribir el criterio de búsqueda
-        searchField = new CustomTextField(
-                ManagerFonts.BODY,
-                Colors.COLOR_CHARCOAL_GRAY,
-                Colors.COLOR_WHITE,
-                Font.PLAIN
-        );
+        searchField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE,
+                Font.PLAIN);
         // Tamaño preferido del campo de búsqueda
-        searchField.setPreferredSize(new Dimension(280, 40));
+        searchField.setPreferredSize(new Dimension(250, 50));
 
         // BOTÓN AGREGAR CATEGORÍA //
 
-        Color iconColor = UIManager.getColor("Button.foreground");
-        
         // Botón para registrar una nueva categoría
-        addButton = new CustomButton(
-                "Agregar categoría",
-                ManagerFonts.BODY,
-                Colors.COLOR_WHITE,
-                Colors.COLOR_OLIVE_GREEN,
-                Font.BOLD
-        );
-        addButton.setIcon(Icons.add(iconColor, ManagerFonts.BODY));
+        addButton = new CustomButton("Agregar categoría", ManagerFonts.BODY, Colors.COLOR_WHITE,
+                Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        addButton.setIcon(Icons.add(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
         addButton.setIconTextGap(10);
-        addButton.setPreferredSize(new Dimension(280, 40));
+        addButton.setPreferredSize(new Dimension(260, 50));
 
         // BOTÓN DE BÚSQUEDA //
 
         // Botón que ejecuta la búsqueda de categorías
-        searchButton = new CustomButton(
-                "",
-                ManagerFonts.BODY,
-                Colors.COLOR_WHITE,
-                Colors.COLOR_OLIVE_GREEN,
-                Font.BOLD
-        );
-        searchButton.setIcon(Icons.search(iconColor, ManagerFonts.BODY));
-        searchButton.setPreferredSize(new Dimension(70, 40));
+        searchButton = new CustomButton("", ManagerFonts.BODY, Colors.COLOR_WHITE, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        searchButton.setIcon(Icons.search(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
+        searchButton.setPreferredSize(new Dimension(60, 50));
 
         // PANEL IZQUIERDO DE BÚSQUEDA //
-        
+
         // Panel que agrupa el campo de búsqueda y el botón buscar
-        leftPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        
+        leftPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+
         // Agregar componentes de búsqueda
         leftPanel.add(searchField);
         leftPanel.add(searchButton);
@@ -150,20 +130,19 @@ public class CategoryManagementView extends JFrame {
         principalPanel.add(scrollPane, BorderLayout.CENTER);
 
         // Agregar panel principal a la ventana
-        add(principalPanel);      
+        add(principalPanel);
 
     }
 
     public void initVentana() {
         setTitle("Gestión de categorías");
-        setSize(1100, 700);
+        setSize(1000, 700);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.setResizable(false);
         setLocationRelativeTo(null);
     }
     
     public void createTable() {
-        
         // Columnas que se mostrarán en la tabla
         String[] columns = {
                 "ID",
@@ -191,13 +170,9 @@ public class CategoryManagementView extends JFrame {
         // CONFIGURACIÓN DE FUENTES //
 
         // Fuente del encabezado de la tabla
-        categoryTable.getTableHeader().setFont(
-                ManagerFonts.build(Font.BOLD, ManagerFonts.BODY)
-        );
+        categoryTable.getTableHeader().setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.BODY));
         // Fuente del contenido de la tabla
-        categoryTable.setFont(
-                ManagerFonts.build(Font.BOLD, ManagerFonts.BODY)
-        );
+        categoryTable.setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.BODY));
 
         // RENDERIZADOR DE COLOR //
 
@@ -218,7 +193,7 @@ public class CategoryManagementView extends JFrame {
         categoryTable.getColumnModel().getColumn(2).setPreferredWidth(350);
         // Estado
         categoryTable.getColumnModel().getColumn(3).setPreferredWidth(60);
-        
+
         // Permite desplazarse cuando existen muchas categorías
         scrollPane = new JScrollPane(categoryTable);
     }
@@ -251,8 +226,8 @@ public class CategoryManagementView extends JFrame {
     /**
      * Inicializa todos los eventos de la vista.
      *
-     * Registra los listeners de botones y tabla para permitir
-     * la interacción del usuario con el sistema.
+     * Registra los listeners de botones y tabla para permitir la interacción del
+     * usuario con el sistema.
      */
     public void initListeners() {
         // BOTÓN AGREGAR CATEGORÍA //
@@ -264,20 +239,21 @@ public class CategoryManagementView extends JFrame {
         });
 
         // BOTÓN BUSCAR //
-        // Solicita al presenter realizar una búsqueda utilizando el criterio ingresado por el usuario
+        // Solicita al presenter realizar una búsqueda utilizando el criterio ingresado
+        // por el usuario
         searchButton.addActionListener(e -> {
             if (presenter != null) {
                 presenter.searchCategory();
             }
         });
-        
+
         // EVENTO DE DOBLE CLIC EN LA TABLA //
         categoryTable.addMouseListener(new MouseAdapter() {
             /**
              * Se ejecuta cuando el usuario hace clic sobre una fila.
              *
-             * Si se detecta doble clic sobre una categoría,
-             * se abre el formulario de edición.
+             * Si se detecta doble clic sobre una categoría, se abre el formulario de
+             * edición.
              */
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -296,13 +272,13 @@ public class CategoryManagementView extends JFrame {
             }
         });
     }
-    
+
     public String getSearchText() {
         return searchField.getText().trim();
     }
-    
+
     public void setPresenter(CategoryManagementPresenter presenter) {
         this.presenter = presenter;
     }
-    
+
 }

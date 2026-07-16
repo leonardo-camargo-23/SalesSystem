@@ -34,18 +34,20 @@ import com.uptc.camargo.siaucho.view.components.CustomButton;
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
 import com.uptc.camargo.siaucho.view.components.CustomTextField;
 import com.uptc.camargo.siaucho.view.theme.Colors;
+import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
+import com.uptc.camargo.siaucho.view.theme.ThemeManager;
 
 public class ProductView extends JFrame {
 
     // Indica si la ventana está en modo edición o creación
     private boolean editMode;
-    
+
     // Presenter
     private ProductPresenter presenter;
-    
+
     private ProductManagementPresenter presenterMangement;
-    
+
     // Panel principal de la ventana
     private JPanel mainPanel;
 
@@ -90,12 +92,15 @@ public class ProductView extends JFrame {
     private CustomTextField minimumStockField;
 
     // Panel de imagen
+    
+    private JPanel imageContainer; // NUEVO: contenedor con tamaño fijo
+    
     private JLabel imageLabel;
 
     private Image originalImage;
-    
+
     private String imagePath;
-    
+
     private File selectedImageFile;
 
     // Botón para seleccionar imagen
@@ -117,360 +122,377 @@ public class ProductView extends JFrame {
     public ProductView(ProductManagementPresenter presenter) {
 
         this.presenterMangement = presenter;
+
         initVentana();
         createMainPanel();
         imagenButton();
         image();
+
         GridBagConstraints rules;
-        
-        // NOMBRE //
+
+        // =========================================================
+        // NOMBRE
+        // =========================================================
+
         nameLabel = new CustomLabel("Nombre:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 0;
-        rules.gridwidth = 1;
-        rules.gridheight = 1;
+        rules.weightx = 0.35;
         rules.weighty = 0.0;
-        rules.weightx = 0.0;
         rules.anchor = GridBagConstraints.WEST;
-        rules.fill = GridBagConstraints.NONE;
+        rules.fill = GridBagConstraints.HORIZONTAL;
         rules.insets = new Insets(5, 5, 0, 5);
         mainPanel.add(nameLabel, rules);
-        
+
         nameField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE, Font.PLAIN);
+
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 1;
-        rules.gridwidth = 1;
-        rules.gridheight = 1;
+        rules.weightx = 0.35;
         rules.weighty = 0.0;
-        rules.weightx = 0.5;
-        rules.anchor = GridBagConstraints.WEST;
         rules.fill = GridBagConstraints.HORIZONTAL;
-        rules.insets = new Insets(5, 5, 5, 5);
+        rules.insets = new Insets(5, 5, 10, 5);
         mainPanel.add(nameField, rules);
-        
-        // CÓDIGO //
-        codeLabel = new CustomLabel("Codigo:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+
+        // =========================================================
+        // CÓDIGO
+        // =========================================================
+
+        codeLabel = new CustomLabel("Código:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+
         rules = new GridBagConstraints();
         rules.gridx = 1;
         rules.gridy = 0;
-        rules.gridwidth = 1;
-        rules.gridheight = 1;
+        rules.weightx = 0.35;
         rules.weighty = 0.0;
-        rules.weightx = 0.0;
         rules.anchor = GridBagConstraints.WEST;
-        rules.fill = GridBagConstraints.NONE;
-        rules.insets = new Insets(5, 35, 0, 5);
+        rules.fill = GridBagConstraints.HORIZONTAL;
+        rules.insets = new Insets(5, 20, 0, 5);
         mainPanel.add(codeLabel, rules);
-        
+
         codeField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE, Font.PLAIN);
+
         rules = new GridBagConstraints();
         rules.gridx = 1;
         rules.gridy = 1;
-        rules.gridwidth = 1;
-        rules.gridheight = 1;
+        rules.weightx = 0.35;
         rules.weighty = 0.0;
-        rules.weightx = 0.5;
-        rules.anchor = GridBagConstraints.WEST;
         rules.fill = GridBagConstraints.HORIZONTAL;
-        rules.insets = new Insets(5, 35, 5, 5);
+        rules.insets = new Insets(5, 20, 10, 5);
         mainPanel.add(codeField, rules);
-         
-        // CATEGORÍA //
-        categoryLabel = new CustomLabel("Categoria:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+
+        // =========================================================
+        // CATEGORÍA
+        // =========================================================
+
+        categoryLabel = new CustomLabel("Categoría:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 2;
-        rules.gridwidth = 1;
-        rules.gridheight = 1;
+        rules.weightx = 0.35;
         rules.weighty = 0.0;
-        rules.weightx = 0.0;
         rules.anchor = GridBagConstraints.WEST;
-        rules.fill = GridBagConstraints.NONE;
+        rules.fill = GridBagConstraints.HORIZONTAL;
         rules.insets = new Insets(5, 5, 0, 5);
         mainPanel.add(categoryLabel, rules);
-        
+
         ArrayList<CategoryModel> categories = presenterMangement.getActiveCategories();
+
         categoryComboBox = new JComboBox<>();
+
         for (CategoryModel c : categories) {
             categoryComboBox.addItem(c);
         }
+
         categoryComboBox.setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.BODY));
+
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 3;
-        rules.gridwidth = 1;
-        rules.gridheight = 1;
+        rules.weightx = 0.35;
         rules.weighty = 0.0;
-        rules.weightx = 0.5;
-        rules.anchor = GridBagConstraints.WEST;
         rules.fill = GridBagConstraints.HORIZONTAL;
-        rules.insets = new Insets(5, 5, 5, 5);
+        rules.insets = new Insets(5, 5, 10, 5);
         mainPanel.add(categoryComboBox, rules);
 
-        // MARCA //
+        // =========================================================
+        // MARCA
+        // =========================================================
+
         brandLabel = new CustomLabel("Marca:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+
         rules = new GridBagConstraints();
         rules.gridx = 1;
         rules.gridy = 2;
-        rules.gridwidth = 1;
-        rules.gridheight = 1;
+        rules.weightx = 0.35;
         rules.weighty = 0.0;
-        rules.weightx = 0.0;
         rules.anchor = GridBagConstraints.WEST;
-        rules.fill = GridBagConstraints.NONE;
-        rules.insets = new Insets(5, 35, 0, 5);
+        rules.fill = GridBagConstraints.HORIZONTAL;
+        rules.insets = new Insets(5, 20, 0, 5);
         mainPanel.add(brandLabel, rules);
-        
+
         brandField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE, Font.PLAIN);
+
         rules = new GridBagConstraints();
         rules.gridx = 1;
         rules.gridy = 3;
-        rules.gridwidth = 1;
-        rules.gridheight = 1;
+        rules.weightx = 0.35;
         rules.weighty = 0.0;
-        rules.weightx = 0.5;
-        rules.anchor = GridBagConstraints.WEST;
         rules.fill = GridBagConstraints.HORIZONTAL;
-        rules.insets = new Insets(5, 35, 5, 5);
+        rules.insets = new Insets(5, 20, 10, 5);
         mainPanel.add(brandField, rules);
-        
-        // DESCRIPCIÓN DETALLADA //
-        detailedDescriptionLabel = new CustomLabel(
-                "Descripcion detallada:",
-                ManagerFonts.BODY,
-                Colors.COLOR_OLIVE_GREEN,
-                Font.BOLD
-        );
+
+        // =========================================================
+        // DESCRIPCIÓN DETALLADA
+        // =========================================================
+
+        detailedDescriptionLabel = new CustomLabel("Descripción detallada:", ManagerFonts.BODY,
+                Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 4;
-        rules.gridwidth = 1;
-        rules.gridheight = 1;
+        rules.weightx = 0.35;
         rules.weighty = 0.0;
-        rules.weightx = 0.0;
         rules.anchor = GridBagConstraints.WEST;
-        rules.fill = GridBagConstraints.NONE;
-        rules.insets = new Insets(15, 5, 0, 5);
+        rules.fill = GridBagConstraints.HORIZONTAL;
+        rules.insets = new Insets(10, 5, 0, 5);
         mainPanel.add(detailedDescriptionLabel, rules);
 
         detailedDescriptionArea = new JTextArea();
+        detailedDescriptionArea.setFont(ManagerFonts.build(Font.PLAIN, ManagerFonts.BODY));
+        detailedDescriptionArea.setRows(6);
+        detailedDescriptionArea.setLineWrap(true);
+        detailedDescriptionArea.setWrapStyleWord(true);
+
+        JScrollPane scrollDescription = new JScrollPane(detailedDescriptionArea);
+
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 5;
         rules.gridwidth = 2;
-        rules.gridheight = 1;
-        rules.weighty = 0.5;
-        rules.weightx = 0.5;
-        rules.anchor = GridBagConstraints.WEST;
+        rules.weightx = 0.50;
+        rules.weighty = 1.0; // solo la descripción crece verticalmente
         rules.fill = GridBagConstraints.BOTH;
         rules.insets = new Insets(0, 5, 15, 5);
-        
-        detailedDescriptionArea.setRows(6);
-        detailedDescriptionArea.setLineWrap(true);
-        detailedDescriptionArea.setWrapStyleWord(true);
-        
-        JScrollPane scrollDescription = new JScrollPane(detailedDescriptionArea);
+
         mainPanel.add(scrollDescription, rules);
-        
-        // PRECIO DE COMPRA //
+
+        // =========================================================
+        // PRECIO DE COMPRA
+        // =========================================================
 
         purchasePriceLabel = new CustomLabel("Precio de compra:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD);
+
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 6;
-        rules.gridwidth = 1;
-        rules.gridheight = 1;
+        rules.weightx = 0.35;
         rules.weighty = 0.0;
-        rules.weightx = 0.0;
         rules.anchor = GridBagConstraints.WEST;
-        rules.fill = GridBagConstraints.NONE;
+        rules.fill = GridBagConstraints.HORIZONTAL;
         rules.insets = new Insets(5, 5, 0, 5);
         mainPanel.add(purchasePriceLabel, rules);
 
         purchasePriceField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE,
                 Font.PLAIN);
+
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 7;
-        rules.gridwidth = 1;
-        rules.gridheight = 1;
+        rules.weightx = 0.35;
         rules.weighty = 0.0;
-        rules.weightx = 0.5;
-        rules.anchor = GridBagConstraints.WEST;
         rules.fill = GridBagConstraints.HORIZONTAL;
-        rules.insets = new Insets(5, 5, 5, 5);
+        rules.insets = new Insets(5, 5, 10, 5);
         mainPanel.add(purchasePriceField, rules);
 
-        // PRECIO DE VENTA //
+        // =========================================================
+        // PRECIO DE VENTA
+        // =========================================================
 
         salePriceLabel = new CustomLabel("Precio de venta:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+
         rules = new GridBagConstraints();
         rules.gridx = 1;
         rules.gridy = 6;
-        rules.gridwidth = 1;
-        rules.gridheight = 1;
+        rules.weightx = 0.35;
         rules.weighty = 0.0;
-        rules.weightx = 0.0;
         rules.anchor = GridBagConstraints.WEST;
-        rules.fill = GridBagConstraints.NONE;
-        rules.insets = new Insets(5, 35, 0, 5);
+        rules.fill = GridBagConstraints.HORIZONTAL;
+        rules.insets = new Insets(5, 20, 0, 5);
         mainPanel.add(salePriceLabel, rules);
-        
+
         salePriceField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE,
                 Font.PLAIN);
+
         rules = new GridBagConstraints();
         rules.gridx = 1;
         rules.gridy = 7;
-        rules.gridwidth = 1;
-        rules.gridheight = 1;
+        rules.weightx = 0.35;
         rules.weighty = 0.0;
-        rules.weightx = 0.5;
-        rules.anchor = GridBagConstraints.WEST;
         rules.fill = GridBagConstraints.HORIZONTAL;
-        rules.insets = new Insets(5, 35, 5, 5);
+        rules.insets = new Insets(5, 20, 10, 5);
         mainPanel.add(salePriceField, rules);
 
-        // STOCK ACTUAL //
-        
+        // =========================================================
+        // STOCK ACTUAL
+        // =========================================================
+
         currentStockLabel = new CustomLabel("Stock actual:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 8;
-        rules.gridwidth = 1;
-        rules.gridheight = 1;
-        rules.weightx = 0.0;
+        rules.weightx = 0.35;
         rules.weighty = 0.0;
         rules.anchor = GridBagConstraints.WEST;
-        rules.fill = GridBagConstraints.NONE;
-        rules.insets = new Insets(10, 5, 0, 5);
+        rules.fill = GridBagConstraints.HORIZONTAL;
+        rules.insets = new Insets(5, 5, 0, 5);
         mainPanel.add(currentStockLabel, rules);
 
         currentStockField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE,
                 Font.PLAIN);
+
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 9;
-        rules.gridwidth = 1;
-        rules.gridheight = 1;
-        rules.weightx = 0.0;
-        rules.weighty = 0.5;
-        rules.anchor = GridBagConstraints.WEST;
+        rules.weightx = 0.35;
+        rules.weighty = 0.0;
         rules.fill = GridBagConstraints.HORIZONTAL;
-        rules.insets = new Insets(0, 5, 0, 5);
+        rules.insets = new Insets(5, 5, 10, 5);
         mainPanel.add(currentStockField, rules);
 
-        // STOCK MÍNIMO //
+        // =========================================================
+        // STOCK MÍNIMO
+        // =========================================================
 
-        minimumStockLabel = new CustomLabel("Stock minimo:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        minimumStockLabel = new CustomLabel("Stock mínimo:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+
         rules = new GridBagConstraints();
         rules.gridx = 1;
         rules.gridy = 8;
-        rules.gridwidth = 1;
-        rules.gridheight = 1;
-        rules.weightx = 0.0;
+        rules.weightx = 0.35;
         rules.weighty = 0.0;
         rules.anchor = GridBagConstraints.WEST;
-        rules.fill = GridBagConstraints.NONE;
-        rules.insets = new Insets(10, 35, 0, 5);
+        rules.fill = GridBagConstraints.HORIZONTAL;
+        rules.insets = new Insets(5, 20, 0, 5);
         mainPanel.add(minimumStockLabel, rules);
 
         minimumStockField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE,
                 Font.PLAIN);
+
         rules = new GridBagConstraints();
         rules.gridx = 1;
         rules.gridy = 9;
-        rules.gridwidth = 1;
-        rules.gridheight = 1;
-        rules.weightx = 0.0;
-        rules.weighty = 0.5;
-        rules.anchor = GridBagConstraints.WEST;
+        rules.weightx = 0.35;
+        rules.weighty = 0.0;
         rules.fill = GridBagConstraints.HORIZONTAL;
-        rules.insets = new Insets(0, 35, 0, 5);
+        rules.insets = new Insets(5, 20, 10, 5);
         mainPanel.add(minimumStockField, rules);
-        
-        // ESTADO //
+
+        // =========================================================
+        // ESTADO
+        // =========================================================
 
         statusLabel = new CustomLabel("Estado:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 10;
-        rules.gridwidth = 1;
-        rules.gridheight = 1;
+        rules.weightx = 0.35;
         rules.weighty = 0.0;
-        rules.weightx = 0.0;
-        rules.anchor = GridBagConstraints.WEST;
-        rules.fill = GridBagConstraints.NONE;
-        rules.insets = new Insets(10, 5, 0, 5);
-        mainPanel.add(statusLabel, rules);
-        
-        statusComboBox = new JComboBox<>();
-        String[] statusOptions = {"Activo", "Inactivo"};
-        statusComboBox = new JComboBox<>(statusOptions);
-        statusComboBox.setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.BODY));
-        rules = new GridBagConstraints();
-        rules.gridx = 0;
-        rules.gridy = 11;
-        rules.gridwidth = 1;
-        rules.gridheight = 1;
-        rules.weighty = 0.0;
-        rules.weightx = 0.5;
         rules.anchor = GridBagConstraints.WEST;
         rules.fill = GridBagConstraints.HORIZONTAL;
         rules.insets = new Insets(5, 5, 0, 5);
+        mainPanel.add(statusLabel, rules);
+
+        String[] statusOptions = { "Activo", "Inactivo" };
+
+        statusComboBox = new JComboBox<>(statusOptions);
+        statusComboBox.setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.BODY));
+
+        rules = new GridBagConstraints();
+        rules.gridx = 0;
+        rules.gridy = 11;
+        rules.weightx = 0.35;
+        rules.weighty = 0.0;
+        rules.fill = GridBagConstraints.HORIZONTAL;
+        rules.insets = new Insets(5, 5, 10, 5);
         mainPanel.add(statusComboBox, rules);
 
-        // FECHA DE INGRESO //
+        // =========================================================
+        // FECHA DE INGRESO
+        // =========================================================
 
         entryDateLabel = new CustomLabel("Fecha de ingreso:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+
         rules = new GridBagConstraints();
-        rules.gridx = 3;
-        rules.gridy = 8;
-        rules.gridwidth = 1;
-        rules.gridheight = 1;
-        rules.weightx = 0.0;
+        rules.gridx = 2;
+        rules.gridy = 9;
+        rules.weightx = 0.35;
         rules.weighty = 0.0;
         rules.anchor = GridBagConstraints.WEST;
-        rules.fill = GridBagConstraints.NONE;
-        rules.insets = new Insets(10, 35, 0, 5);
+        rules.fill = GridBagConstraints.HORIZONTAL;
+        rules.insets = new Insets(5, 20, 0, 5);
         mainPanel.add(entryDateLabel, rules);
 
         entryDateField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE,
                 Font.PLAIN);
-        rules = new GridBagConstraints();
-        rules.gridx = 3;
-        rules.gridy = 9;
-        rules.gridwidth = 1;
-        rules.gridheight = 1;
-        rules.weightx = 0.0;
-        rules.weighty = 0.5;
-        rules.anchor = GridBagConstraints.WEST;
-        rules.fill = GridBagConstraints.HORIZONTAL;
-        rules.insets = new Insets(0, 35, 5, 5);
-        mainPanel.add(entryDateField, rules);
-        
-        
-        codeField.setPreferredSize(new Dimension(220, 35));
-        nameField.setPreferredSize(new Dimension(220, 35));
-        brandField.setPreferredSize(new Dimension(220, 35));
-        categoryComboBox.setPreferredSize(new Dimension(220, 35));
-        
-        statusComboBox.setPreferredSize(new Dimension(220, 35));
-        purchasePriceField.setPreferredSize(new Dimension(220, 35));
-        salePriceField.setPreferredSize(new Dimension(220, 35));
 
-        entryDateField.setPreferredSize(new Dimension(220, 35));
-        currentStockField.setPreferredSize(new Dimension(220, 35));
-        minimumStockField.setPreferredSize(new Dimension(220, 35));
-        
+        rules = new GridBagConstraints();
+        rules.gridx = 2;
+        rules.gridy = 10;
+        rules.weightx = 0.35;
+        rules.weighty = 0.0;
+        rules.fill = GridBagConstraints.HORIZONTAL;
+        rules.insets = new Insets(5, 20, 10, 5);
+        mainPanel.add(entryDateField, rules);
+
+        // =========================================================
+        // TAMAÑOS PREFERIDOS
+        // =========================================================
+
+        Dimension fieldSize = new Dimension(220, 40);
+
+        nameField.setPreferredSize(fieldSize);
+        codeField.setPreferredSize(fieldSize);
+        brandField.setPreferredSize(fieldSize);
+
+        categoryComboBox.setPreferredSize(fieldSize);
+        statusComboBox.setPreferredSize(fieldSize);
+
+        purchasePriceField.setPreferredSize(fieldSize);
+        salePriceField.setPreferredSize(fieldSize);
+
+        currentStockField.setPreferredSize(fieldSize);
+        minimumStockField.setPreferredSize(fieldSize);
+        entryDateField.setPreferredSize(fieldSize);
+
+        // =========================================================
+        // PANEL DE ACCIONES
+        // =========================================================
+
         actionsPanel();
-        this.listener();
-        this.add(mainPanel);
+
+        // =========================================================
+        // EVENTOS
+        // =========================================================
+
+        listener();
+
+        // =========================================================
+        // AGREGAR PANEL PRINCIPAL
+        // =========================================================
+
+        add(mainPanel);
 
     }
-   
+
     public void initVentana() {
         setTitle("Agregar Productos");
         // Al cerrar la ventana se libera únicamente esta instancia
@@ -479,10 +501,8 @@ public class ProductView extends JFrame {
         setSize(1200, 700);
         // Centrar en pantalla
         setLocationRelativeTo(null);
-        // Evitar que se pueda redimensionar
-        setResizable(false);
     }
-    
+
     /**
      * Crea y configura el panel principal de la ventana.
      */
@@ -490,136 +510,159 @@ public class ProductView extends JFrame {
         // Panel principal de la vista
         mainPanel = new JPanel(new GridBagLayout());
         // Color de fondo
-        mainPanel.setBackground(Colors.COLOR_CREAM);
         // Margen interno de la ventana
-        mainPanel.setBorder(
-                BorderFactory.createEmptyBorder(
-                        20, 30, 0, 30
-                )
-        );
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 20, 20, 20));
     }
-    
+
+    /**
+     * Crea el panel que contiene los botones de acción del formulario.
+     *
+     * Incluye los botones para cancelar y guardar el producto, alineados a la
+     * derecha de la ventana.
+     */
     public void actionsPanel() {
 
-        // PANEL PRINCIPAL DE BOTONES (HORIZONTAL DERECHA)
+        // PANEL DE BOTONES //
 
         buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 5));
-        buttonPanel.setBackground(Colors.COLOR_CREAM);
 
-        // BOTÓN CANCELAR
-        cancelButton = new CustomButton("✖ Cancelar", ManagerFonts.BODY, Colors.COLOR_WHITE, Colors.COLOR_CHARCOAL_GRAY,
+        // BOTÓN CANCELAR //
+
+        cancelButton = new CustomButton("Cancelar", ManagerFonts.BODY, Colors.COLOR_WHITE, Colors.COLOR_CHARCOAL_GRAY,
                 Font.PLAIN);
-        // BOTÓN GUARDAR
-        saveButton = new CustomButton("💾 Guardar", ManagerFonts.BODY, Colors.COLOR_WHITE, Colors.COLOR_OLIVE_GREEN,
+        cancelButton.setIcon(Icons.cancel(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
+        cancelButton.setIconTextGap(10);
+
+        // BOTÓN GUARDAR //
+
+        saveButton = new CustomButton("Guardar", ManagerFonts.BODY, Colors.COLOR_WHITE, Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD);
-        // AGREGAR BOTONES
+        saveButton.setIcon(Icons.save(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
+        saveButton.setIconTextGap(10);
+
+        // AGREGAR BOTONES AL PANEL //
+
         buttonPanel.add(cancelButton);
         buttonPanel.add(Box.createHorizontalStrut(20));
         buttonPanel.add(saveButton);
-        
+
+        // UBICAR EL PANEL EN EL GRID //
+
         GridBagConstraints rules = new GridBagConstraints();
         rules.gridx = 0;
-        rules.gridy = 12; 
+        rules.gridy = 12;
         rules.gridwidth = 4;
         rules.weightx = 1.0;
         rules.fill = GridBagConstraints.HORIZONTAL;
-        rules.insets = new Insets(0, 5, 20, 0);
+        rules.anchor = GridBagConstraints.EAST;
+        rules.insets = new Insets(5, 5, 0, 5);
 
         mainPanel.add(buttonPanel, rules);
 
-        Dimension buttonSize = new Dimension(150, 50);
+        // TAMAÑO DE LOS BOTONES //
+
+        Dimension buttonSize = new Dimension(200, 50);
 
         cancelButton.setPreferredSize(buttonSize);
         saveButton.setPreferredSize(buttonSize);
     }
 
+    /**
+     * Crea el botón que permite seleccionar una imagen para el producto.
+     */
     public void imagenButton() {
 
         // BOTÓN SELECCIONAR IMAGEN //
 
-        selectImageButton = new CustomButton(
-                "📸    Seleccionar Imagen    📸",
-                ManagerFonts.BODY,
-                Colors.COLOR_WHITE,
-                Colors.COLOR_OLIVE_GREEN,
-                Font.PLAIN
-        );
-        selectImageButton.setPreferredSize(new Dimension(350, 35));
+        selectImageButton = new CustomButton("📸 Seleccionar imagen", ManagerFonts.BODY, Colors.COLOR_WHITE,
+                Colors.COLOR_OLIVE_GREEN, Font.PLAIN);
+
+        selectImageButton.setPreferredSize(new Dimension(300, 40));
+
+        // POSICIONAR EL BOTÓN //
+
         GridBagConstraints rules = new GridBagConstraints();
-        rules.gridx = 2;      
-        rules.gridy = 1;      
-        rules.gridwidth = 2;
-        rules.gridheight = 1;
-        rules.weightx = 1.0;
-        rules.weighty = 0.0;
-        rules.anchor = GridBagConstraints.WEST;
-        rules.fill = GridBagConstraints.BOTH;
-        rules.insets = new Insets(5, 35, 10, 5);
+        rules.gridx = 2;
+        rules.gridy = 1;
+        rules.gridwidth = 1;
+        rules.weightx = 0.40;
+        rules.fill = GridBagConstraints.HORIZONTAL;
+        rules.anchor = GridBagConstraints.NORTH;
+        rules.insets = new Insets(5, 20, 15, 5);
 
         mainPanel.add(selectImageButton, rules);
     }
-    
-    public void image() {
-        // ===================== IMAGEN ===================== //
 
-        GridBagConstraints rules = new GridBagConstraints();
-        // JLabel que actuará como contenedor de la imagen
+    /**
+     * Crea el contenedor donde se visualizará la imagen del producto.
+     *
+     * La imagen se escala automáticamente cuando el contenedor cambia de tamaño,
+     * pero el contenedor tiene un tamaño máximo fijo para no invadir el resto
+     * del formulario.
+     */
+    public void image() {
+
+        // CONTENEDOR FIJO (LA "JAULA") //
+
+        imageContainer = new JPanel(new java.awt.BorderLayout());
+        Dimension imgSize = new Dimension(220, 320);
+        imageContainer.setPreferredSize(imgSize);
+        imageContainer.setMinimumSize(imgSize);
+
+        // LABEL DE LA IMAGEN //
+
         imageLabel = new JLabel();
-        // Inicialmente se usa una imagen por defecto
+        imageLabel.setHorizontalAlignment(JLabel.CENTER);
+        imageLabel.setVerticalAlignment(JLabel.CENTER);
+        imageLabel.setBorder(BorderFactory.createLineBorder(Color.GRAY));
+
+        imageContainer.add(imageLabel, java.awt.BorderLayout.CENTER);
+
+        // IMAGEN POR DEFECTO //
+
         ImageIcon icon = new ImageIcon(getClass().getResource("/sistemImages/ImageDefect.jpg"));
         originalImage = icon.getImage();
 
-        // Tamaño inicial sugerido 
-        imageLabel.setPreferredSize(new Dimension(100, 150));
-        // Borde visual para ver claramente el área del JLabel
-        imageLabel.setBorder(BorderFactory.createLineBorder(Color.BLACK));
+        // POSICIONAR EL CONTENEDOR EN EL GRID //
+
+        GridBagConstraints rules = new GridBagConstraints();
         rules.gridx = 2;
         rules.gridy = 2;
-        rules.gridwidth = 2;
-        rules.gridheight = 6;
-        rules.weightx = 0.5;
-        rules.weighty = 1.0;
+        rules.gridwidth = 1;
+        rules.gridheight = 7;
+        rules.gridwidth = 1;
+        rules.weightx = 0.30;
         rules.fill = GridBagConstraints.BOTH;
-        rules.insets = new Insets(0, 35, 5, 5);
+        rules.anchor = GridBagConstraints.NORTH;
+        rules.insets = new Insets(0, 20, 5, 5);
 
-        mainPanel.add(imageLabel, rules);
+        mainPanel.add(imageContainer, rules);
 
-        imageLabel.setHorizontalAlignment(JLabel.CENTER);
-        imageLabel.setVerticalAlignment(JLabel.CENTER);
+        // ESCALAR LA IMAGEN AUTOMÁTICAMENTE DENTRO DEL CONTENEDOR //
 
-        // ================= RESPONSIVE ================= //
-        /*
-         * Este listener detecta cuando el JLabel cambia de tamaño. (por ejemplo: cuando
-         * se redimensiona la ventana) Cada vez que eso ocurre: 
-         * 1. Se obtiene el nuevo ancho y alto 
-         * 2. Se escala la imagen a ese tamaño 
-         * 3. Se asigna como icono
-         */
         imageLabel.addComponentListener(new ComponentAdapter() {
+
             @Override
             public void componentResized(ComponentEvent e) {
-                if (originalImage == null)
+                if (originalImage == null) {
                     return;
-                int w = imageLabel.getWidth();
-                int h = imageLabel.getHeight();
-                if (w > 0 && h > 0) {
-                    // Se escala la imagen al tamaño actual del JLabel
-                    Image scaled = originalImage.getScaledInstance(w, h, Image.SCALE_SMOOTH);
-                    // Se actualiza el icono con la nueva imagen escalada
-                    imageLabel.setIcon(new ImageIcon(scaled));
+                }
+                int width = imageLabel.getWidth();
+                int height = imageLabel.getHeight();
+                if (width > 0 && height > 0) {
+                    Image scaledImage = originalImage.getScaledInstance(width, height, Image.SCALE_SMOOTH);
+                    imageLabel.setIcon(new ImageIcon(scaledImage));
                 }
             }
         });
     }
-    
+
     public void setProductImage(String path) {
         // 1. DETERMINAR QUÉ IMAGEN USAR //
         // Si no se recibe ruta válida se usa imagen por defecto
         if (path == null || path.isEmpty()) {
             // Cargar imagen por defecto desde recursos del proyecto
-            ImageIcon icon = new ImageIcon(
-                    getClass().getResource("/sistemImages/ImageDefect.jpg")
-            );
+            ImageIcon icon = new ImageIcon(getClass().getResource("/sistemImages/ImageDefect.jpg"));
             imagePath = "/sistemImages/ImageDefect.jpg";
             // Guardar imagen original (sin escalar)
             originalImage = icon.getImage();
@@ -636,15 +679,11 @@ public class ProductView extends JFrame {
         // 3. VALIDAR QUE EL COMPONENTE YA TIENE TAMAÑO
         if (w > 0 && h > 0) {
             // 4. ESCALAR IMAGEN AL TAMAÑO DEL LABEL
-            Image scaled = originalImage.getScaledInstance(
-                    w,
-                    h,
-                    Image.SCALE_SMOOTH
-            );
+            Image scaled = originalImage.getScaledInstance(w, h, Image.SCALE_SMOOTH);
             imageLabel.setIcon(new ImageIcon(scaled));
         }
     }
-    
+
     public void listener() {
         this.selectImageButton.addActionListener(e -> {
             // 1. CREAR SELECTOR DE ARCHIVOS
@@ -672,64 +711,39 @@ public class ProductView extends JFrame {
                 setProductImage(null);
             }
         });
-        
+
         this.saveButton.addActionListener(e -> {
             // 1. VALIDAR SI ESTAMOS EN MODO EDICIÓN O CREACIÓN
             if (editMode) {
                 // 2. ACTUALIZAR PRODUCTO EXISTENTE
-                presenter.onClickEditProduct(
-                        getProductCode(),
-                        getProductName(),
-                        getProductCategoryId(),
-                        getProductBrand(),
-                        getProductStatus(),
-                        getPurchasePrice(),
-                        getSalePrice(),
-                        getCurrentStock(),
-                        getMinimumStock(),
-                        getEntryDate(),
+                presenter.onClickEditProduct(getProductCode(), getProductName(), getProductCategoryId(),
+                        getProductBrand(), getProductStatus(), getPurchasePrice(), getSalePrice(), getCurrentStock(),
+                        getMinimumStock(), getEntryDate(),
                         // Imagen seleccionada (puede ser null si no cambió)
-                        selectedImageFile,
-                        getProductDescription()
-                );
+                        selectedImageFile, getProductDescription());
             } else {
                 // 3. CREAR NUEVO PRODUCTO
-                presenter.onClickAddProduct(
-                        getProductCode(),
-                        getProductName(),
-                        getProductCategoryId(),
-                        getProductBrand(),
-                        getProductStatus(),
-                        getPurchasePrice(),
-                        getSalePrice(),
-                        getCurrentStock(),
-                        getMinimumStock(),
-                        getEntryDate(),
+                presenter.onClickAddProduct(getProductCode(), getProductName(), getProductCategoryId(),
+                        getProductBrand(), getProductStatus(), getPurchasePrice(), getSalePrice(), getCurrentStock(),
+                        getMinimumStock(), getEntryDate(),
                         // Imagen seleccionada (File, no ruta)
-                        selectedImageFile,
-                        getProductDescription()
-                );
+                        selectedImageFile, getProductDescription());
             }
         });
-        
+
         this.cancelButton.addActionListener(e -> {
             this.dispose();
         });
-        
+
     }
 
     public void showMessage(String message) {
-        JOptionPane.showMessageDialog(
-                null,
-                       message,
-                "Message",
-                JOptionPane.INFORMATION_MESSAGE
-        );
+        JOptionPane.showMessageDialog(null, message, "Message", JOptionPane.INFORMATION_MESSAGE);
     }
-    
+
     /**
-     * Muestra la fecha de ingreso en el formulario y bloquea
-     * el campo para evitar modificaciones por parte del usuario.
+     * Muestra la fecha de ingreso en el formulario y bloquea el campo para evitar
+     * modificaciones por parte del usuario.
      *
      * @param entryDate fecha que se mostrará en el campo
      */
@@ -748,13 +762,12 @@ public class ProductView extends JFrame {
     public boolean isEditMode() {
         return editMode;
     }
-    
+
     /**
      * Constructor utilizado para editar un producto existente.
      *
-     * Inicializa la ventana con la configuración básica,
-     * carga los datos del producto seleccionado y adapta
-     * la interfaz al modo edición.
+     * Inicializa la ventana con la configuración básica, carga los datos del
+     * producto seleccionado y adapta la interfaz al modo edición.
      *
      * @param product producto que será editado
      */
@@ -773,19 +786,19 @@ public class ProductView extends JFrame {
         // Al cerrar la ventana se libera únicamente esta instancia
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
     }
-    
+
     /**
      * Carga la información de un producto en el formulario.
      *
-     * Este método se utiliza cuando la ventana está en modo edición.
-     * Los datos del producto seleccionado se muestran en los diferentes
-     * componentes del formulario para que el usuario pueda modificarlos.
+     * Este método se utiliza cuando la ventana está en modo edición. Los datos del
+     * producto seleccionado se muestran en los diferentes componentes del
+     * formulario para que el usuario pueda modificarlos.
      *
      * @param product producto cuyos datos serán cargados
      */
     private void loadProductData(ProductModel product) {
         // CARGAR DATOS BÁSICOS //
-        
+
         // Mostrar el código del producto
         codeField.setText(String.valueOf(product.getCode()));
         // Mostrar el nombre del producto
@@ -798,32 +811,20 @@ public class ProductView extends JFrame {
         statusComboBox.setSelectedItem(product.getStatus());
         // CARGAR PRECIOS
         // Mostrar precio de compra
-        purchasePriceField.setText(
-                String.valueOf(product.getPurchasePrice())
-        );
+        purchasePriceField.setText(String.valueOf(product.getPurchasePrice()));
         // Mostrar precio de venta
-        salePriceField.setText(
-                String.valueOf(product.getSalePrice())
-        );
+        salePriceField.setText(String.valueOf(product.getSalePrice()));
         // CARGAR INVENTARIO
         // Mostrar stock actual
-        currentStockField.setText(
-                String.valueOf(product.getCurrentStock())
-        );
+        currentStockField.setText(String.valueOf(product.getCurrentStock()));
         // Mostrar stock mínimo
-        minimumStockField.setText(
-                String.valueOf(product.getMinimumStock())
-        );
+        minimumStockField.setText(String.valueOf(product.getMinimumStock()));
         // CARGAR FECHA DE INGRESO
         // Mostrar fecha de ingreso
-        entryDateField.setText(
-                String.valueOf(product.getEntryDate())
-        );
+        entryDateField.setText(String.valueOf(product.getEntryDate()));
         // CARGAR DESCRIPCIÓN
         // Mostrar descripción detallada
-        detailedDescriptionArea.setText(
-                product.getDetailedDescription()
-        );
+        detailedDescriptionArea.setText(product.getDetailedDescription());
         // CARGAR IMAGEN
         // Mostrar imagen del producto
         setProductImage(product.getImagePath());
@@ -845,11 +846,11 @@ public class ProductView extends JFrame {
         // Evitar que el usuario lo seleccione
         entryDateField.setFocusable(false);
     }
-    
+
     public void setPresenter(ProductPresenter presenter) {
         this.presenter = presenter;
     };
-    
+
     public String getProductCode() {
         return codeField.getText().trim();
     }
@@ -901,31 +902,29 @@ public class ProductView extends JFrame {
     public String getProductDescription() {
         return detailedDescriptionArea.getText().trim();
     }
-    
+
     public String getImagePath() {
         return imagePath;
     }
-    
+
     /**
-     * actualiza el código mostrado en el formulario
-     * y bloquea su edición porque es generado
-     * automáticamente por el sistema
+     * actualiza el código mostrado en el formulario y bloquea su edición porque es
+     * generado automáticamente por el sistema
      *
      * @param code código del producto
      */
-	public void setProductCode(int code) {
-		codeField.setText(String.valueOf(code));
+    public void setProductCode(int code) {
+        codeField.setText(String.valueOf(code));
 
-		// El código no debe modificarse
-		codeField.setEditable(false);
+        // El código no debe modificarse
+        codeField.setEditable(false);
 
-		// Cambiar apariencia para indicar bloqueo
-		codeField.setBackground(new Color(230, 230, 230));
-		codeField.setForeground(Color.DARK_GRAY);
+        // Cambiar apariencia para indicar bloqueo
+        codeField.setBackground(new Color(230, 230, 230));
+        codeField.setForeground(Color.DARK_GRAY);
 
-		// Evitar foco
-		codeField.setFocusable(false);
-	}
+        // Evitar foco
+        codeField.setFocusable(false);
+    }
 
 }
-

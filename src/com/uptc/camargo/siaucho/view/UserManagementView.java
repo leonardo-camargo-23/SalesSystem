@@ -1,7 +1,6 @@
 package com.uptc.camargo.siaucho.view;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -14,7 +13,6 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
-import javax.swing.UIManager;
 import javax.swing.table.DefaultTableModel;
 
 import com.uptc.camargo.siaucho.model.UserModel;
@@ -24,6 +22,7 @@ import com.uptc.camargo.siaucho.view.components.CustomTextField;
 import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
+import com.uptc.camargo.siaucho.view.theme.ThemeManager;
 
 public class UserManagementView extends JFrame {
 
@@ -54,9 +53,7 @@ public class UserManagementView extends JFrame {
         // PANEL PRINCIPAL //
 
         principalPanel = new JPanel(new BorderLayout(15, 15));
-        principalPanel.setBorder(
-                BorderFactory.createEmptyBorder(20, 20, 20, 20)
-        );
+        principalPanel.setBorder(BorderFactory.createEmptyBorder(10, 20, 20, 20));
 
         // PANEL SUPERIOR //
 
@@ -64,43 +61,28 @@ public class UserManagementView extends JFrame {
 
         // SEARCH FIELD //
 
-        searchField = new CustomTextField(
-                ManagerFonts.BODY,
-                Colors.COLOR_CHARCOAL_GRAY,
-                Colors.COLOR_WHITE,
-                Font.PLAIN
-        );
-        searchField.setPreferredSize(new Dimension(250, 40));
+        searchField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE,
+                Font.PLAIN);
+        searchField.setPreferredSize(new Dimension(260, 50));
 
-        Color iconColor = UIManager.getColor("Button.foreground");
         // BOTÓN AGREGAR //
 
-        addButton = new CustomButton(
-                "Agregar usuario",
-                ManagerFonts.BODY,
-                Colors.COLOR_WHITE,
-                Colors.COLOR_OLIVE_GREEN,
-                Font.BOLD
-        );
-        addButton.setIcon(Icons.addUser(iconColor, ManagerFonts.BODY));
+        addButton = new CustomButton("Agregar usuario", ManagerFonts.BODY, Colors.COLOR_WHITE, Colors.COLOR_OLIVE_GREEN,
+                Font.BOLD);
+        addButton.setIcon(Icons.addUser(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
         addButton.setIconTextGap(10);
-        addButton.setPreferredSize(new Dimension(250, 40));
+        addButton.setPreferredSize(new Dimension(260, 50));
 
         // BOTÓN BUSCAR //
 
-        searchButton = new CustomButton(
-                "",
-                ManagerFonts.BODY,
-                Colors.COLOR_WHITE,
-                Colors.COLOR_OLIVE_GREEN,
-                Font.BOLD
-        );
-        searchButton.setIcon(Icons.search(iconColor, ManagerFonts.BODY));
-        searchButton.setPreferredSize(new Dimension(60, 40));
+        searchButton = new CustomButton("", ManagerFonts.BODY, Colors.COLOR_WHITE, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        searchButton.setIcon(Icons.search(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
+        searchButton.setPreferredSize(new Dimension(60, 50));
 
         // PANEL IZQUIERDO //
 
-        leftPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        // leftPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        leftPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
 
         leftPanel.add(searchField);
         leftPanel.add(searchButton);
@@ -127,19 +109,14 @@ public class UserManagementView extends JFrame {
 
     public void initVentana() {
         setTitle("Gestión de usuarios");
-        setSize(1100, 750);
+        setSize(1000, 700);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.setResizable(false);
         setLocationRelativeTo(null);
     }
 
     public void createTable() {
-        String[] columns = {
-                "Usuario",
-                "Contraseña",
-                "Rol",
-                "Estado"
-        };
+        String[] columns = { "Usuario", "Contraseña", "Rol", "Estado" };
         DefaultTableModel tableModel = new DefaultTableModel(columns, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -163,7 +140,7 @@ public class UserManagementView extends JFrame {
         userTable.getColumnModel().getColumn(3).setPreferredWidth(100); // status
 
         scrollPane = new JScrollPane(userTable);
-        
+
     }
 
     /**
@@ -173,12 +150,7 @@ public class UserManagementView extends JFrame {
         DefaultTableModel model = (DefaultTableModel) userTable.getModel();
         model.setRowCount(0);
         for (UserModel user : users) {
-            model.addRow(new Object[]{
-                    user.getUserName(),
-                    user.getPassword(),
-                    user.getRole(),
-                    user.getStatus()
-            });
+            model.addRow(new Object[] { user.getUserName(), user.getPassword(), user.getRole(), user.getStatus() });
         }
     }
 
@@ -220,5 +192,5 @@ public class UserManagementView extends JFrame {
     public void setPresenter(UserManagementPresenter presenter) {
         this.presenter = presenter;
     }
-    
+
 }

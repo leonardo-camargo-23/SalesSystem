@@ -1,6 +1,5 @@
 package com.uptc.camargo.siaucho.view;
 
-import java.awt.Color;
 import java.awt.Component;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
@@ -9,6 +8,7 @@ import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Insets;
 
+import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
@@ -16,13 +16,13 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
-import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
 import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
+import com.uptc.camargo.siaucho.view.theme.ThemeManager;
 
 public class AboutView extends JFrame {
 
@@ -90,18 +90,21 @@ public class AboutView extends JFrame {
 
         // Panel principal con GridBagLayout
         principalPanel = new JPanel(new GridBagLayout());
-        principalPanel.setBorder(new EmptyBorder(5, 10, 5, 10));
+        principalPanel.setBorder(new EmptyBorder(10, 20, 20, 20));
         this.add(principalPanel);
         GridBagConstraints rules;
 
         // ----- LOGO -----//
 
         // Carga el logo desde resources
-        logoIcon = new ImageIcon(getClass().getResource("/sistemImages/Logo.png"));
+        logoIcon = new ImageIcon(getClass().getResource("/sistemImages/LOGO-MARKET.png"));
+
         // Escala la imagen del logo
         image = logoIcon.getImage().getScaledInstance(200, 200, Image.SCALE_SMOOTH);
+
         // Convierte la imagen escalada nuevamente en icono
         ImageIcon resizedIcon = new ImageIcon(image);
+
         // Crea la etiqueta que mostrará el logo
         logoLabel = new JLabel(resizedIcon);
         logoLabel.setHorizontalAlignment(SwingConstants.CENTER);
@@ -110,24 +113,14 @@ public class AboutView extends JFrame {
         // PANEL DEL LOGO E INFORMACIÓN GENERAL
         // =========================================================
 
-        // Crear panel que contendrá el logo y la información descriptiva
-        Color panelColor = UIManager.getColor("Panel.background");
-
         panelLogo = new JPanel();
-        panelLogo.setBackground(new Color(
-            Math.max(panelColor.getRed() - 10, 0),
-            Math.max(panelColor.getGreen() - 10, 0),
-            Math.max(panelColor.getBlue() - 10, 0)
-        ));
-
-        // Espacio superior para separar el contenido del borde
-        panelLogo.add(Box.createVerticalStrut(30));
+        panelLogo.setBackground(ThemeManager.getColors().getSecondaryColor());
 
         // Organiza los componentes verticalmente
         panelLogo.setLayout(new BoxLayout(panelLogo, BoxLayout.Y_AXIS));
 
-        // Color de fondo del panel
-        //panelLogo.setBackground(Colors.COLOR_CREAM);
+        // Márgenes iguales en la parte superior e inferior
+        panelLogo.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
         // Centrar el logo horizontalmente dentro del panel
         logoLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -135,57 +128,67 @@ public class AboutView extends JFrame {
         // Agregar logo al panel
         panelLogo.add(logoLabel);
 
-        // TÍTULO O NOMBRE DEL SISTEMA //
+        // Espacio flexible entre el logo y la información
+        panelLogo.add(Box.createVerticalGlue());
+
+        // =========================================================
+        // TÍTULO O NOMBRE DEL SISTEMA
+        // =========================================================
 
         // Nombre principal de la aplicación mostrado debajo del logo
-        infoLogo = new CustomLabel(
-                "<html><center>Sistema de<br>Inventario y Ventas</center></html>",
-                ManagerFonts.SUBTITLE,
-                Colors.COLOR_OLIVE_GREEN,
-                Font.BOLD
-        );
+        infoLogo = new CustomLabel("<html><center>Sistema de<br>inventario y ventas</center></html>", ManagerFonts.BODY,
+                Colors.COLOR_OLIVE_GREEN, Font.BOLD);
 
         // Centrar el componente dentro del BoxLayout
         infoLogo.setAlignmentX(Component.CENTER_ALIGNMENT);
+
         // Centrar el texto dentro del JLabel
         infoLogo.setHorizontalAlignment(SwingConstants.CENTER);
+
         // Agregar título al panel
         panelLogo.add(infoLogo);
 
-        // INFORMACIÓN LEGAL / DERECHOS DE AUTOR //
+        // Pequeña separación fija entre el título y la información legal
+        panelLogo.add(Box.createVerticalStrut(20));
 
-		infoDe = new CustomLabel(
-				"<html>"
-				+ "<center>Todos los derechos reservados.<br>" 
-						+ "Este sistema está protegido por leyes<br>"
-						+ "de derechos de autor.</center></html>",
-				ManagerFonts.CAPTION, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        // =========================================================
+        // INFORMACIÓN LEGAL / DERECHOS DE AUTOR
+        // =========================================================
+
+        infoDe = new CustomLabel(
+                "<html>" + "<center>Todos los derechos reservados.<br>" + "Este sistema está protegido por leyes<br>"
+                        + "de derechos de autor.</center></html>",
+                ManagerFonts.CAPTION, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
 
         // Centrar el componente dentro del panel
         infoDe.setAlignmentX(Component.CENTER_ALIGNMENT);
+
         // Centrar el contenido del texto
         infoDe.setHorizontalAlignment(SwingConstants.CENTER);
-        // Espacio vertical entre el título y el texto legal
-        panelLogo.add(Box.createVerticalStrut(110));
+
         // Agregar texto legal al panel
         panelLogo.add(infoDe);
+
+        // =========================================================
+        // AGREGAR PANEL AL CONTENEDOR PRINCIPAL
+        // =========================================================
 
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 0;
         rules.gridwidth = 1;
         rules.gridheight = 2;
-        rules.weighty = 1.0;
         rules.weightx = 1.0;
+        rules.weighty = 1.0;
         rules.anchor = GridBagConstraints.CENTER;
         rules.fill = GridBagConstraints.BOTH;
         rules.insets = new Insets(5, 5, 5, 5);
-        principalPanel.add(panelLogo, rules);
 
+        principalPanel.add(panelLogo, rules);
         // ----- PANEL INFO ----- //
 
         panelInfo = new JPanel(new GridLayout(13, 2));
-        
+
         this.initInfonLabels();
 
         rules = new GridBagConstraints();
@@ -197,13 +200,13 @@ public class AboutView extends JFrame {
         rules.weightx = 1.0;
         rules.anchor = GridBagConstraints.CENTER;
         rules.fill = GridBagConstraints.BOTH;
-        rules.insets = new Insets(5, 30, 5, 5);
+        rules.insets = new Insets(0, 20, 0, 0);
         principalPanel.add(panelInfo, rules);
 
     }
 
     public void initFrame() {
-        this.setSize(1000, 700);
+        this.setSize(900, 600);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.setLocationRelativeTo(null);
         this.setTitle("Acerca de - Sistema de Inventario y Ventas");
@@ -211,97 +214,97 @@ public class AboutView extends JFrame {
     }
     
     public void initInfonLabels() {
-        
+
         // ----- DEVELOPER INFO ----- //
-        
-		developerInfoTitle = new CustomLabel("Developer Information", ManagerFonts.SUBTITLE,
-				Colors.COLOR_OLIVE_GREEN, Font.BOLD);
-		developerLabel = new CustomLabel("Desarrollador:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY,
-				Font.BOLD);
-		Color flatColor = UIManager.getColor("Label.foreground");
-		developerLabel.setIcon(Icons.developer(flatColor, ManagerFonts.BODY));
-		developerLabel.setIconTextGap(20);
 
-		developerValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        developerInfoTitle = new CustomLabel("Developer Information", ManagerFonts.SUBTITLE, Colors.COLOR_OLIVE_GREEN,
+                Font.BOLD);
+        developerLabel = new CustomLabel("Desarrollador:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
 
-		emailLabel = new CustomLabel("Email:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
-		emailLabel.setIcon(Icons.email(flatColor, ManagerFonts.BODY));
-		emailLabel.setIconTextGap(20);
+        developerLabel.setIcon(Icons.developer(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.BODY));
+        developerLabel.setIconTextGap(20);
 
-		emailValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        developerValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
 
-		phoneLabel = new CustomLabel("Teléfono:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
-		phoneLabel.setIcon(Icons.phone(flatColor, ManagerFonts.BODY));
-		phoneLabel.setIconTextGap(20);
+        emailLabel = new CustomLabel("Email:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        emailLabel.setIcon(Icons.email(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.BODY));
+        emailLabel.setIconTextGap(20);
 
-		phoneValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        emailValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
 
-		locationLabel = new CustomLabel("Ubicación:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
-		locationLabel.setIcon(Icons.location(flatColor, ManagerFonts.BODY));
-		locationLabel.setIconTextGap(22);
+        phoneLabel = new CustomLabel("Teléfono:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        phoneLabel.setIcon(Icons.phone(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.BODY));
+        phoneLabel.setIconTextGap(20);
 
-		locationValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        phoneValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
 
-		yearLabel = new CustomLabel("Fecha:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
-		yearLabel.setIcon(Icons.date(flatColor, ManagerFonts.BODY));
-		yearLabel.setIconTextGap(23);
+        locationLabel = new CustomLabel("Ubicación:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        locationLabel.setIcon(Icons.location(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.BODY));
+        locationLabel.setIconTextGap(20);
 
-		yearValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        locationValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+
+        yearLabel = new CustomLabel("Fecha:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        yearLabel.setIcon(Icons.date(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.BODY));
+        yearLabel.setIconTextGap(20);
+
+        yearValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
 
         // ----- ADD COMPONENTS ----- //
-        
+
         // Primera fila: título
         panelInfo.add(developerInfoTitle);
         panelInfo.add(new JLabel());
-        
+
         // Información
         panelInfo.add(developerLabel);
         panelInfo.add(developerValue);
         panelInfo.add(emailLabel);
-        panelInfo.add(emailValue);      
+        panelInfo.add(emailValue);
         panelInfo.add(phoneLabel);
-        panelInfo.add(phoneValue);    
+        panelInfo.add(phoneValue);
         panelInfo.add(locationLabel);
-        panelInfo.add(locationValue);        
+        panelInfo.add(locationValue);
         panelInfo.add(yearLabel);
         panelInfo.add(yearValue);
 
         // ----- SISTEM INFO ----- //
 
-		systemInfoTitle = new CustomLabel("System Information", ManagerFonts.SUBTITLE, Colors.COLOR_OLIVE_GREEN,
-				Font.BOLD);
-		systemNameLabel = new CustomLabel("Nombre del sistema:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY,
-				Font.BOLD);
-		systemNameLabel.setIcon(Icons.systemName(flatColor, ManagerFonts.BODY));
-		systemNameLabel.setIconTextGap(20);
+        systemInfoTitle = new CustomLabel("System Information", ManagerFonts.SUBTITLE, Colors.COLOR_OLIVE_GREEN,
+                Font.BOLD);
+        systemNameLabel = new CustomLabel("Nombre del sistema:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY,
+                Font.BOLD);
+        systemNameLabel
+                .setIcon(Icons.systemName(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.BODY));
+        systemNameLabel.setIconTextGap(20);
 
-		systemNameValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        systemNameValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
 
-		versionLabel = new CustomLabel("Versión:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
-		versionLabel.setIcon(Icons.version(flatColor, ManagerFonts.BODY));
-		versionLabel.setIconTextGap(20);
+        versionLabel = new CustomLabel("Versión:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        versionLabel.setIcon(Icons.version(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.BODY));
+        versionLabel.setIconTextGap(20);
 
-		versionValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        versionValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
 
-		platformLabel = new CustomLabel("Plataforma:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
-		platformLabel.setIcon(Icons.system(flatColor, ManagerFonts.BODY));
-		platformLabel.setIconTextGap(20);
+        platformLabel = new CustomLabel("Plataforma:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        platformLabel.setIcon(Icons.system(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.BODY));
+        platformLabel.setIconTextGap(20);
 
-		platformValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        platformValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
 
-		applicationTypeLabel = new CustomLabel("Tipo de aplicación:", ManagerFonts.BODY,
-				Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
-		applicationTypeLabel.setIcon(Icons.applicationType(flatColor, ManagerFonts.BODY));
-		applicationTypeLabel.setIconTextGap(20);
+        applicationTypeLabel = new CustomLabel("Tipo de aplicación:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY,
+                Font.BOLD);
+        applicationTypeLabel
+                .setIcon(Icons.applicationType(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.BODY));
+        applicationTypeLabel.setIconTextGap(20);
 
-		applicationTypeValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        applicationTypeValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
 
-		databaseLabel = new CustomLabel("Base de datos:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY,
-				Font.BOLD);
-		databaseLabel.setIcon(Icons.database(flatColor, ManagerFonts.BODY));
-		databaseLabel.setIconTextGap(24);
+        databaseLabel = new CustomLabel("Base de datos:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        databaseLabel.setIcon(Icons.database(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.BODY));
+        databaseLabel.setIconTextGap(20);
 
-		databaseValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        databaseValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
 
         // ----- ADD COMPONENTS ----- //
 

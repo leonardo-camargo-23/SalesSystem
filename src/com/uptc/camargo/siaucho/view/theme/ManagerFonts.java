@@ -27,9 +27,9 @@ public class ManagerFonts {
     
     private static Scale currentScale = Scale.NORMAL;
     
-    public static final float SCALE_SMALL = 0.85f;
+    public static final float SCALE_SMALL = 0.90f;
     public static final float SCALE_NORMAL = 1.00f;
-    public static final float SCALE_LARGE = 1.15f;
+    public static final float SCALE_LARGE = 1.10f;
     
     // ESCALA GLOBAL //
     

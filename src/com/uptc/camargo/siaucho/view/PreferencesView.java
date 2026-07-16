@@ -25,6 +25,7 @@ import com.uptc.camargo.siaucho.view.components.CustomLabel;
 import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
+import com.uptc.camargo.siaucho.view.theme.ThemeManager;
 
 public class PreferencesView extends JFrame{
     
@@ -43,7 +44,7 @@ public class PreferencesView extends JFrame{
     private CustomLabel titleLabel;
     // Descripción de la ventana
     private CustomLabel descriptionLabel;
- 
+
     // Panel para la configuración de fuentes
     private JPanel fontPanel;
     // FUENTE //
@@ -51,7 +52,7 @@ public class PreferencesView extends JFrame{
     private CustomLabel fontTypeLabel;
     private JComboBox<String> fontComboBox;
     private CustomLabel previewLabel;
-    
+
     // Panel para la configuración del tamaño de letra
     private JPanel fontSizePanel;
     // TAMAÑO DE LETRA //
@@ -59,7 +60,7 @@ public class PreferencesView extends JFrame{
     private CustomLabel fontSizeLabel;
     private JComboBox<String> fontSizeComboBox;
     private CustomLabel previewLabelSize;
-    
+
     // Mensaje para el usuario
     private JPanel panelLabelInfo;
     private CustomLabel labelInfo;
@@ -70,7 +71,7 @@ public class PreferencesView extends JFrame{
     private CustomButton saveButton;
 
     public PreferencesView() {
-        
+
         initFrame();
         createMainPanel();
         createHeaderPanel();
@@ -80,14 +81,15 @@ public class PreferencesView extends JFrame{
         createLabelInfoPanel();
         createButtonPanel();
         listeners();
-        
-        contentPanel.add(Box.createVerticalStrut(15));
+
+        contentPanel.add(Box.createVerticalStrut(10));
         contentPanel.add(fontPanel);
-        contentPanel.add(Box.createVerticalStrut(20));
+        contentPanel.add(Box.createVerticalStrut(15));
 
         contentPanel.add(fontSizePanel);
+        contentPanel.add(Box.createVerticalStrut(5));
         contentPanel.add(panelLabelInfo);
-        contentPanel.add(Box.createVerticalStrut(30));
+        contentPanel.add(Box.createVerticalStrut(15));
 
         mainPanel.add(headerPanel, BorderLayout.NORTH);
         mainPanel.add(contentPanel, BorderLayout.CENTER);
@@ -95,7 +97,7 @@ public class PreferencesView extends JFrame{
 
         add(mainPanel);
     }
-    
+
     /**
      * Crea y configura el panel principal de la ventana.
      */
@@ -104,9 +106,9 @@ public class PreferencesView extends JFrame{
         mainPanel = new JPanel(new BorderLayout(0, 0));
         // Color de fondo de la ventana
         // Margen interno
-        mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 30, 30, 30));
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 20, 20, 20));
     }
-    
+
     private void createContentPanel() {
         contentPanel = new JPanel();
         contentPanel.setLayout(new BoxLayout(contentPanel, BoxLayout.Y_AXIS));
@@ -116,11 +118,11 @@ public class PreferencesView extends JFrame{
      * Crea el encabezado de la ventana de preferencias.
      */
     private void createHeaderPanel() {
-    
+
         // Panel principal del encabezado
         headerPanel = new JPanel();
         headerPanel.setLayout(new BoxLayout(headerPanel, BoxLayout.Y_AXIS));
-		headerPanel.setBorder(BorderFactory.createEmptyBorder(0, 15, 15, 15));
+        headerPanel.setBorder(BorderFactory.createEmptyBorder(0, 10, 10, 10));
 
         // TÍTULO //
         titleLabel = new CustomLabel(
@@ -143,7 +145,6 @@ public class PreferencesView extends JFrame{
 
         // Agregar componentes verticalmente
         headerPanel.add(titleLabel);
-        headerPanel.add(Box.createVerticalStrut(5));
         headerPanel.add(descriptionLabel);
 
         // Alinear el panel dentro del contentPanel
@@ -157,19 +158,9 @@ public class PreferencesView extends JFrame{
         // Panel principal de la sección
         fontPanel = new JPanel(new GridBagLayout());
         GridBagConstraints rules;
-		fontPanel.setBorder(
+        fontPanel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
 
-						BorderFactory.createEmptyBorder(15, 15, 15, 15));
-        
-        Color panelColor = UIManager.getColor("Panel.background");
-
-        fontPanel.setBackground(new Color(
-            Math.max(panelColor.getRed() - 10, 0),
-            Math.max(panelColor.getGreen() - 10, 0),
-            Math.max(panelColor.getBlue() - 10, 0)
-        ));
-        
-		Color color = UIManager.getColor("Label.foreground");
+        fontPanel.setBackground(ThemeManager.getColors().getSecondaryColor());
 
         // TÍTULO //
         fontTitleLabel = new CustomLabel(
@@ -179,8 +170,7 @@ public class PreferencesView extends JFrame{
                 Font.BOLD
         );
 
-        fontTitleLabel.setIcon(Icons.font(color, ManagerFonts.SUBTITLE));
-        fontTitleLabel.setIconTextGap(10);
+        fontTitleLabel.setIcon(Icons.font(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.SUBTITLE));
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 0;
@@ -241,16 +231,11 @@ public class PreferencesView extends JFrame{
                 Colors.COLOR_CHARCOAL_GRAY,
                 Font.PLAIN
         );
-        previewLabel.setBorder(
-                BorderFactory.createCompoundBorder(
-                        BorderFactory.createLineBorder(
-                                Colors.COLOR_CHARCOAL_GRAY
-                        ),
-                        BorderFactory.createEmptyBorder(
-                                15, 15, 15, 15
-                        )
-                )
-        );
+        previewLabel.setOpaque(true);
+        previewLabel.setBackground(ThemeManager.getColors().getPrimaryColor());
+        
+        previewLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 2;
@@ -272,16 +257,11 @@ public class PreferencesView extends JFrame{
         fontSizePanel = new JPanel(new GridBagLayout());
         GridBagConstraints rules;
 		fontSizePanel.setBorder(
-				BorderFactory.createEmptyBorder(15, 15, 15, 15)
+				BorderFactory.createEmptyBorder(5, 5, 5, 5)
 		);
-        Color panelColor = UIManager.getColor("Panel.background");
+		
+		fontSizePanel.setBackground(ThemeManager.getColors().getSecondaryColor());
 
-        fontSizePanel.setBackground(new Color(
-            Math.max(panelColor.getRed() - 10, 0),
-            Math.max(panelColor.getGreen() - 10, 0),
-            Math.max(panelColor.getBlue() - 10, 0)
-        ));
-		Color color = UIManager.getColor("Label.foreground");
         // TÍTULO //
         fontSizeTitleLabel = new CustomLabel(
                 "",
@@ -289,7 +269,7 @@ public class PreferencesView extends JFrame{
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
-        fontSizeTitleLabel.setIcon(Icons.scale(color, ManagerFonts.SUBTITLE));
+        fontSizeTitleLabel.setIcon(Icons.scale(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.SUBTITLE));
         fontSizeTitleLabel.setIconTextGap(10);
         rules = new GridBagConstraints();
         rules.gridx = 0;
@@ -354,16 +334,15 @@ public class PreferencesView extends JFrame{
                 Colors.COLOR_CHARCOAL_GRAY,
                 Font.PLAIN
         );
+
+        
+        previewLabelSize.setOpaque(true);
+        previewLabelSize.setBackground(ThemeManager.getColors().getPrimaryColor());
+        
         previewLabelSize.setBorder(
-                BorderFactory.createCompoundBorder(
-                        BorderFactory.createLineBorder(
-                                Colors.COLOR_CHARCOAL_GRAY
-                        ),
-                        BorderFactory.createEmptyBorder(
-                                15, 15, 15, 15
-                        )
-                )
+            BorderFactory.createEmptyBorder(10, 10, 10, 10)
         );
+        
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 2;
@@ -381,16 +360,15 @@ public class PreferencesView extends JFrame{
 		// Panel principal de la sección
 		panelLabelInfo = new JPanel(new GridBagLayout());
 		GridBagConstraints rules;
-		panelLabelInfo.setBorder(BorderFactory.createEmptyBorder(15, 15, 0, 15));
+		panelLabelInfo.setBorder(BorderFactory.createEmptyBorder(5, 5, 0, 5));
 		// LABEL DE INFORMACION //
-		Color color = UIManager.getColor("Label.foreground");
         labelInfo = new CustomLabel(
                 "Los cambios se aplicarán al reiniciar el sistema",
                 ManagerFonts.BODY,
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
-        labelInfo.setIcon(Icons.info(color, ManagerFonts.BODY));
+        labelInfo.setIcon(Icons.info(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.TITLE));
         labelInfo.setIconTextGap(10);
         labelInfo.setAlignmentX(Component.LEFT_ALIGNMENT); 
         rules = new GridBagConstraints();
@@ -411,7 +389,7 @@ public class PreferencesView extends JFrame{
         buttonPanel = new JPanel(new BorderLayout());
 
         // BOTONES //
-        Color iconColor = UIManager.getColor("Button.foreground");
+
         resetButton = new CustomButton(
                 "Restablecer",
                 ManagerFonts.BODY,
@@ -419,7 +397,7 @@ public class PreferencesView extends JFrame{
                 Colors.COLOR_CHARCOAL_GRAY,
                 Font.BOLD
         );
-        resetButton.setIcon(Icons.reset(iconColor, ManagerFonts.BODY));
+        resetButton.setIcon(Icons.reset(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
         resetButton.setIconTextGap(8);
 
         cancelButton = new CustomButton(
@@ -429,7 +407,7 @@ public class PreferencesView extends JFrame{
                 Colors.COLOR_INTENSE_RED,
                 Font.BOLD
         );
-        cancelButton.setIcon(Icons.cancel(iconColor, ManagerFonts.BODY));
+        cancelButton.setIcon(Icons.cancel(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
         cancelButton.setIconTextGap(8);
 
         saveButton = new CustomButton(
@@ -439,26 +417,20 @@ public class PreferencesView extends JFrame{
                 Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
-        saveButton.setIcon(Icons.save(iconColor, ManagerFonts.BODY));
+        saveButton.setIcon(Icons.save(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
         saveButton.setIconTextGap(8);
-        
+
         // Tamaños //
-        
-        resetButton.setPreferredSize(
-                new Dimension(200, 50)
-        );
-        cancelButton.setPreferredSize(
-                new Dimension(200, 50)
-        );
-        saveButton.setPreferredSize(
-                new Dimension(200, 50)
-        );
+
+        resetButton.setPreferredSize(new Dimension(200, 50));
+        cancelButton.setPreferredSize(new Dimension(200, 50));
+        saveButton.setPreferredSize(new Dimension(200, 50));
 
         // Panel derecho
         JPanel rightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
 
         rightPanel.add(cancelButton);
-        rightPanel.add(Box.createHorizontalStrut(15));
+        rightPanel.add(Box.createHorizontalStrut(10));
         rightPanel.add(saveButton);
 
         // Agregar componentes
@@ -474,9 +446,7 @@ public class PreferencesView extends JFrame{
     public void listeners() {
         // Cambio de fuente seleccionada
         fontComboBox.addActionListener(e -> {
-            presenter.onFontChanged(
-                    (String) fontComboBox.getSelectedItem()
-            );
+            presenter.onFontChanged((String) fontComboBox.getSelectedItem());
         });
         // Cambio de escala seleccionada
         fontSizeComboBox.addActionListener(e -> {
@@ -535,7 +505,7 @@ public class PreferencesView extends JFrame{
 
     // CONFIGURACION BASICA DE LA VENTANA //
     public void initFrame() {
-        this.setSize(1100,800);
+        this.setSize(850,600);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.setLocationRelativeTo(null);
         this.setTitle("Preferencias - Sistema de Inventario y Ventas");

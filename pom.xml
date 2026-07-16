@@ -1,26 +1,37 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
 	<modelVersion>4.0.0</modelVersion>
+
 	<groupId>com.uptc.camargo</groupId>
 	<artifactId>pos-system</artifactId>
 	<version>1.0-SNAPSHOT</version>
+
 	<name>POS System</name>
-	<description>Sistema de punto de venta y gestión de inventario desarrollado
-		en Java Swing.</description>
+
+	<description>
+		Sistema de punto de venta y gestión de inventario desarrollado en Java
+		Swing.
+	</description>
+
 	<dependencies>
+
+		<!-- Ikonli -->
 		<dependency>
 			<groupId>org.kordamp.ikonli</groupId>
 			<artifactId>ikonli-swing</artifactId>
 			<version>12.4.0</version>
 		</dependency>
 
+		<!-- materialdesign2 -->
 		<dependency>
 			<groupId>org.kordamp.ikonli</groupId>
-			<artifactId>ikonli-fontawesome6-pack</artifactId>
+			<artifactId>ikonli-materialdesign2-pack</artifactId>
 			<version>12.4.0</version>
 		</dependency>
 
+		<!-- FlatLaf -->
 		<dependency>
 			<groupId>com.formdev</groupId>
 			<artifactId>flatlaf</artifactId>
@@ -34,8 +45,11 @@
 		</dependency>
 
 	</dependencies>
+
 	<build>
+
 		<sourceDirectory>src</sourceDirectory>
+
 		<resources>
 			<resource>
 				<directory>resources</directory>
@@ -44,6 +58,7 @@
 				</excludes>
 			</resource>
 		</resources>
+
 		<plugins>
 			<plugin>
 				<artifactId>maven-compiler-plugin</artifactId>
@@ -53,5 +68,7 @@
 				</configuration>
 			</plugin>
 		</plugins>
+
 	</build>
+
 </project>
