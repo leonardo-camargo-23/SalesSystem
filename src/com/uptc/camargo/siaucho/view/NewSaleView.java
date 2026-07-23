@@ -27,7 +27,6 @@ import com.uptc.camargo.siaucho.utils.NumberFilter;
 import com.uptc.camargo.siaucho.view.components.CustomButton;
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
 import com.uptc.camargo.siaucho.view.components.CustomTextField;
-import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 import com.uptc.camargo.siaucho.view.theme.ThemeManager;
@@ -180,7 +179,7 @@ public class NewSaleView extends JFrame {
         // Factura //
         
         invoiceNumberTitleLabel = new CustomLabel(
-                "Factura:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+                "Factura:", ManagerFonts.BODY, Font.BOLD);
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 0;
@@ -189,7 +188,7 @@ public class NewSaleView extends JFrame {
         headerPanel.add(invoiceNumberTitleLabel, rules);
 
         invoiceNumberLabel = new CustomLabel(
-                "", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.PLAIN);
+                "", ManagerFonts.BODY, Font.PLAIN);
         rules = new GridBagConstraints();
         rules.gridx = 1;
         rules.gridy = 0;
@@ -200,7 +199,7 @@ public class NewSaleView extends JFrame {
         // Fecha //
         
         dateTitleLabel = new CustomLabel(
-                "Fecha:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+                "Fecha:", ManagerFonts.BODY, Font.BOLD);
         rules = new GridBagConstraints();
         rules.gridx = 2;
         rules.gridy = 0;
@@ -209,7 +208,7 @@ public class NewSaleView extends JFrame {
         headerPanel.add(dateTitleLabel, rules);
 
         dateLabel = new CustomLabel(
-                "", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.PLAIN);
+                "", ManagerFonts.BODY, Font.PLAIN);
         rules = new GridBagConstraints();
         rules.gridx = 3;
         rules.gridy = 0;
@@ -220,7 +219,7 @@ public class NewSaleView extends JFrame {
         // Cliente //
         
         customerTitleLabel = new CustomLabel(
-                "Cliente:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+                "Cliente:", ManagerFonts.BODY, Font.BOLD);
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 1;
@@ -229,7 +228,7 @@ public class NewSaleView extends JFrame {
         headerPanel.add(customerTitleLabel, rules);
 
         customerField = new CustomTextField(
-                ManagerFonts.BODY, Colors.COLOR_BLACK, Colors.COLOR_WHITE, Font.PLAIN);
+                ManagerFonts.BODY, Font.PLAIN);
         rules = new GridBagConstraints();
         rules.gridx = 1;
         rules.gridy = 1;
@@ -241,7 +240,7 @@ public class NewSaleView extends JFrame {
         // Vendedor //
         
         sellerTitleLabel = new CustomLabel(
-                "Vendedor:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+                "Vendedor:", ManagerFonts.BODY, Font.BOLD);
         rules = new GridBagConstraints();
         rules.gridx = 2;
         rules.gridy = 1;
@@ -250,7 +249,7 @@ public class NewSaleView extends JFrame {
         headerPanel.add(sellerTitleLabel, rules);
 
         sellerLabel = new CustomLabel(
-                "", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.PLAIN);
+                "", ManagerFonts.BODY, Font.PLAIN);
         rules = new GridBagConstraints();
         rules.gridx = 3;
         rules.gridy = 1;
@@ -267,8 +266,7 @@ public class NewSaleView extends JFrame {
         
         // Boton agregar producto //
         
-        addProductButton = new CustomButton("Agregar producto", ManagerFonts.BODY, Colors.COLOR_WHITE,
-                Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        addProductButton = new CustomButton("Agregar producto", ManagerFonts.BODY, Font.BOLD);
         addProductButton.setIcon(Icons.addProduct(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
         addProductButton.setIconTextGap(10);
         rules = new GridBagConstraints();
@@ -357,7 +355,7 @@ public class NewSaleView extends JFrame {
 
         // Subtotal //
 
-        subtotalTitleLabel = new CustomLabel("Subtotal:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        subtotalTitleLabel = new CustomLabel("Subtotal:", ManagerFonts.BODY, Font.BOLD);
 
         GridBagConstraints rules = new GridBagConstraints();
         rules.gridx = 0;
@@ -371,7 +369,7 @@ public class NewSaleView extends JFrame {
 
         summaryPanel.add(subtotalTitleLabel, rules);
 
-        subtotalLabel = new CustomLabel("$0", ManagerFonts.BODY, Colors.COLOR_BLACK, Font.PLAIN);
+        subtotalLabel = new CustomLabel("$0", ManagerFonts.BODY, Font.PLAIN);
 
         rules = new GridBagConstraints();
         rules.gridx = 1;
@@ -387,7 +385,7 @@ public class NewSaleView extends JFrame {
 
         // IVA //
 
-        ivaTitleLabel = new CustomLabel("IVA:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        ivaTitleLabel = new CustomLabel("IVA:", ManagerFonts.BODY, Font.BOLD);
 
         rules = new GridBagConstraints();
         rules.gridx = 0;
@@ -401,7 +399,7 @@ public class NewSaleView extends JFrame {
 
         summaryPanel.add(ivaTitleLabel, rules);
 
-        ivaLabel = new CustomLabel("$0", ManagerFonts.BODY, Colors.COLOR_BLACK, Font.PLAIN);
+        ivaLabel = new CustomLabel("$0", ManagerFonts.BODY, Font.PLAIN);
 
         rules = new GridBagConstraints();
         rules.gridx = 1;
@@ -417,7 +415,7 @@ public class NewSaleView extends JFrame {
 
         // Descuento //
 
-        discountTitleLabel = new CustomLabel("Descuento:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        discountTitleLabel = new CustomLabel("Descuento:", ManagerFonts.BODY, Font.BOLD);
 
         rules = new GridBagConstraints();
         rules.gridx = 0;
@@ -431,8 +429,7 @@ public class NewSaleView extends JFrame {
 
         summaryPanel.add(discountTitleLabel, rules);
 
-        discountField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_BLACK, Colors.COLOR_WHITE,
-				Font.PLAIN);
+        discountField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
         ((AbstractDocument) discountField.getDocument()).setDocumentFilter(new NumberFilter());
         discountField.getDocument().addDocumentListener(new DocumentListener() {
             @Override
@@ -465,8 +462,7 @@ public class NewSaleView extends JFrame {
 
         summaryPanel.add(discountField, rules);
         
-        discountFieldOnlyView = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_BLACK, Colors.COLOR_WHITE,
-				Font.PLAIN);
+        discountFieldOnlyView = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
         
         rules = new GridBagConstraints();
         rules.gridx = 1;
@@ -484,7 +480,7 @@ public class NewSaleView extends JFrame {
 
         // Total //
 
-        totalTitleLabel = new CustomLabel("Total:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        totalTitleLabel = new CustomLabel("Total:", ManagerFonts.BODY, Font.BOLD);
 
         rules = new GridBagConstraints();
         rules.gridx = 0;
@@ -498,7 +494,7 @@ public class NewSaleView extends JFrame {
 
         summaryPanel.add(totalTitleLabel, rules);
 
-        totalLabel = new CustomLabel("$0", ManagerFonts.BODY, Colors.COLOR_BLACK, Font.BOLD);
+        totalLabel = new CustomLabel("$0", ManagerFonts.BODY, Font.BOLD);
 
         rules = new GridBagConstraints();
         rules.gridx = 1;
@@ -517,7 +513,6 @@ public class NewSaleView extends JFrame {
         paymentMethodTitleLabel = new CustomLabel(
                 "Metodo de pago:",
                 ManagerFonts.BODY,
-                Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD);
 
         rules = new GridBagConstraints();
@@ -547,7 +542,6 @@ public class NewSaleView extends JFrame {
         paymentMethodLabel = new CustomLabel(
                 "",
                 ManagerFonts.BODY,
-                Colors.COLOR_BLACK,
                 Font.PLAIN
         );
 
@@ -567,7 +561,7 @@ public class NewSaleView extends JFrame {
 		// RECIBIDO (FILA 5)
 		// =====================
 
-		amountReceivedTitleLabel = new CustomLabel("Recibido:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+		amountReceivedTitleLabel = new CustomLabel("Recibido:", ManagerFonts.BODY, Font.BOLD);
 
 		rules = new GridBagConstraints();
 		rules.gridx = 0;
@@ -579,8 +573,7 @@ public class NewSaleView extends JFrame {
 		summaryPanel.add(amountReceivedTitleLabel, rules);
 
 		// campo recibido (
-		amountReceivedField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_BLACK, Colors.COLOR_WHITE,
-				Font.PLAIN);
+		amountReceivedField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
 
 		((AbstractDocument) amountReceivedField.getDocument()).setDocumentFilter(new NumberFilter());
 		amountReceivedField.getDocument().addDocumentListener(new DocumentListener() {
@@ -610,8 +603,7 @@ public class NewSaleView extends JFrame {
 
 		summaryPanel.add(amountReceivedField, rules);
 		
-		amountReceivedFieldOnlyView = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_BLACK, Colors.COLOR_WHITE,
-				Font.PLAIN);
+		amountReceivedFieldOnlyView = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
 		
 		rules = new GridBagConstraints();
 		rules.gridx = 1;
@@ -628,7 +620,7 @@ public class NewSaleView extends JFrame {
 		// CAMBIO (FILA 6)
 		// =====================
 
-		changeTitleLabel = new CustomLabel("Cambio:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+		changeTitleLabel = new CustomLabel("Cambio:", ManagerFonts.BODY, Font.BOLD);
 
 		rules = new GridBagConstraints();
 		rules.gridx = 0;
@@ -639,7 +631,7 @@ public class NewSaleView extends JFrame {
 
 		summaryPanel.add(changeTitleLabel, rules);
 
-		changeField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_BLACK, new Color(230, 230, 230), Font.PLAIN);
+		changeField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
 
 		changeField.setEditable(false);
 		changeField.setFocusable(false);
@@ -718,8 +710,6 @@ public class NewSaleView extends JFrame {
         generateSaleButton = new CustomButton(
                 "Procesar Venta",
                 ManagerFonts.BODY,
-                Colors.COLOR_WHITE,
-                Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
         generateSaleButton.setIcon(

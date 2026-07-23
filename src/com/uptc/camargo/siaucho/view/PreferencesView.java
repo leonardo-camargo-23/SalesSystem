@@ -22,7 +22,6 @@ import javax.swing.UIManager;
 import com.uptc.camargo.siaucho.presenter.PreferencesPresenter;
 import com.uptc.camargo.siaucho.view.components.CustomButton;
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
-import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 import com.uptc.camargo.siaucho.view.theme.ThemeManager;
@@ -128,14 +127,12 @@ public class PreferencesView extends JFrame{
         titleLabel = new CustomLabel(
                 "Apariencia",
                 ManagerFonts.TITLE,
-                Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
         // DESCRIPCIÓN //
         descriptionLabel = new CustomLabel(
                 "Personaliza la fuente y la escala de la aplicación.",
                 ManagerFonts.BODY,
-                Colors.COLOR_CHARCOAL_GRAY,
                 Font.PLAIN
         );
 
@@ -166,7 +163,6 @@ public class PreferencesView extends JFrame{
         fontTitleLabel = new CustomLabel(
                 "",
                 ManagerFonts.SUBTITLE,
-                Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
 
@@ -187,7 +183,6 @@ public class PreferencesView extends JFrame{
         fontTypeLabel = new CustomLabel(
                 "Fuente:",
                 ManagerFonts.SUBTITLE,
-                Colors.COLOR_CHARCOAL_GRAY,
                 Font.BOLD
         );
         rules = new GridBagConstraints();
@@ -228,7 +223,6 @@ public class PreferencesView extends JFrame{
         previewLabel = new CustomLabel(
                 "El veloz murciélago hindú comía feliz cardillo y kiwi. 1234567890",
                 ManagerFonts.BODY,
-                Colors.COLOR_CHARCOAL_GRAY,
                 Font.PLAIN
         );
         previewLabel.setOpaque(true);
@@ -266,7 +260,6 @@ public class PreferencesView extends JFrame{
         fontSizeTitleLabel = new CustomLabel(
                 "",
                 ManagerFonts.SUBTITLE,
-                Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
         fontSizeTitleLabel.setIcon(Icons.scale(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.SUBTITLE));
@@ -287,7 +280,6 @@ public class PreferencesView extends JFrame{
         fontSizeLabel = new CustomLabel(
                 "Tamaño:",
                 ManagerFonts.SUBTITLE,
-                Colors.COLOR_CHARCOAL_GRAY,
                 Font.BOLD
         );
         rules = new GridBagConstraints();
@@ -331,7 +323,6 @@ public class PreferencesView extends JFrame{
         previewLabelSize = new CustomLabel(
         		"El veloz murciélago hindú comía feliz cardillo y kiwi. 1234567890",
                 ManagerFonts.BODY,
-                Colors.COLOR_CHARCOAL_GRAY,
                 Font.PLAIN
         );
 
@@ -365,7 +356,6 @@ public class PreferencesView extends JFrame{
         labelInfo = new CustomLabel(
                 "Los cambios se aplicarán al reiniciar el sistema",
                 ManagerFonts.BODY,
-                Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
         labelInfo.setIcon(Icons.info(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.TITLE));
@@ -393,8 +383,6 @@ public class PreferencesView extends JFrame{
         resetButton = new CustomButton(
                 "Restablecer",
                 ManagerFonts.BODY,
-                Colors.COLOR_WHITE,
-                Colors.COLOR_CHARCOAL_GRAY,
                 Font.BOLD
         );
         resetButton.setIcon(Icons.reset(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
@@ -403,8 +391,6 @@ public class PreferencesView extends JFrame{
         cancelButton = new CustomButton(
                 "Cancelar",
                 ManagerFonts.BODY,
-                Colors.COLOR_WHITE,
-                Colors.COLOR_INTENSE_RED,
                 Font.BOLD
         );
         cancelButton.setIcon(Icons.cancel(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
@@ -413,8 +399,6 @@ public class PreferencesView extends JFrame{
         saveButton = new CustomButton(
                 "Guardar",
                 ManagerFonts.BODY,
-                Colors.COLOR_WHITE,
-                Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
         saveButton.setIcon(Icons.save(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));

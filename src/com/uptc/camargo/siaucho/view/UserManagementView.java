@@ -19,7 +19,6 @@ import com.uptc.camargo.siaucho.model.UserModel;
 import com.uptc.camargo.siaucho.presenter.UserManagementPresenter;
 import com.uptc.camargo.siaucho.view.components.CustomButton;
 import com.uptc.camargo.siaucho.view.components.CustomTextField;
-import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 import com.uptc.camargo.siaucho.view.theme.ThemeManager;
@@ -61,21 +60,19 @@ public class UserManagementView extends JFrame {
 
         // SEARCH FIELD //
 
-        searchField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE,
-                Font.PLAIN);
+        searchField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
         searchField.setPreferredSize(new Dimension(260, 50));
 
         // BOTÓN AGREGAR //
 
-        addButton = new CustomButton("Agregar usuario", ManagerFonts.BODY, Colors.COLOR_WHITE, Colors.COLOR_OLIVE_GREEN,
-                Font.BOLD);
+        addButton = new CustomButton("Agregar usuario", ManagerFonts.BODY, Font.BOLD);
         addButton.setIcon(Icons.addUser(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
         addButton.setIconTextGap(10);
         addButton.setPreferredSize(new Dimension(260, 50));
 
         // BOTÓN BUSCAR //
 
-        searchButton = new CustomButton("", ManagerFonts.BODY, Colors.COLOR_WHITE, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        searchButton = new CustomButton("", ManagerFonts.BODY, Font.BOLD);
         searchButton.setIcon(Icons.search(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
         searchButton.setPreferredSize(new Dimension(60, 50));
 

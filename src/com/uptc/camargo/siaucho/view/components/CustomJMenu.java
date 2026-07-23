@@ -2,7 +2,6 @@ package com.uptc.camargo.siaucho.view.components;
 
 import javax.swing.JMenu;
 
-import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 
 /**
@@ -11,7 +10,7 @@ import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 public class CustomJMenu extends JMenu {
 
     /**
-     * Crea un menú con fuente y color personalizados.
+     * Crea un menú con fuente personalizada.
      *
      * @param text  Texto que se mostrará en el menú.
      * @param style Estilo de la fuente.

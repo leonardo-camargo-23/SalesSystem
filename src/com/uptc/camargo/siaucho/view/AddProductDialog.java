@@ -24,7 +24,6 @@ import com.uptc.camargo.siaucho.utils.MoneyFormatter;
 import com.uptc.camargo.siaucho.view.components.CustomButton;
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
 import com.uptc.camargo.siaucho.view.components.CustomTextField;
-import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 
 /**
@@ -102,8 +101,7 @@ public class AddProductDialog extends JDialog {
 
         // Campo de búsqueda //
 
-        searchField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE,
-                Font.PLAIN);
+        searchField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 0;
@@ -148,7 +146,7 @@ public class AddProductDialog extends JDialog {
         // Selector de cantidad //
 
         quantityPanel = new JPanel();
-        quantityLabel = new CustomLabel("Cantidad:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        quantityLabel = new CustomLabel("Cantidad:", ManagerFonts.BODY, Font.BOLD);
         quantitySpinner = new JSpinner(new SpinnerNumberModel(1, // valor inicial
                 1, // mínimo
                 9999, // máximo
@@ -174,10 +172,8 @@ public class AddProductDialog extends JDialog {
         // Botones de acción //
 
         buttonsPanel = new JPanel();
-        addButton = new CustomButton("Agregar", ManagerFonts.BODY, Colors.COLOR_WHITE, Colors.COLOR_OLIVE_GREEN,
-                Font.BOLD);
-        cancelButton = new CustomButton("Cancelar", ManagerFonts.BODY, Colors.COLOR_WHITE, Colors.COLOR_OLIVE_GREEN,
-                Font.BOLD);
+        addButton = new CustomButton("Agregar", ManagerFonts.BODY, Font.BOLD);
+        cancelButton = new CustomButton("Cancelar", ManagerFonts.BODY, Font.BOLD);
 
         buttonsPanel.add(cancelButton);
         buttonsPanel.add(addButton);

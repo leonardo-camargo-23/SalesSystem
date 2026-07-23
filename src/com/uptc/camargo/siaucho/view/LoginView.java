@@ -18,7 +18,6 @@ import com.uptc.camargo.siaucho.presenter.LoginPresenter;
 import com.uptc.camargo.siaucho.view.components.CustomButton;
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
 import com.uptc.camargo.siaucho.view.components.CustomTextField;
-import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 
 public class LoginView extends JFrame {
@@ -49,7 +48,7 @@ public class LoginView extends JFrame {
         this.add(principalPanel);
         GridBagConstraints rules;
 
-        titleLabel = new CustomLabel("Iniciar Sesión", ManagerFonts.TITLE, Colors.COLOR_WHITE, Font.BOLD);
+        titleLabel = new CustomLabel("Iniciar Sesión", ManagerFonts.TITLE, Font.BOLD);
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 0;
@@ -65,7 +64,7 @@ public class LoginView extends JFrame {
         
         // USUARIO //
 
-        userLabel = new CustomLabel("Nombre:", ManagerFonts.BODY, Colors.COLOR_WHITE, Font.BOLD);
+        userLabel = new CustomLabel("Nombre:", ManagerFonts.BODY, Font.BOLD);
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 1;
@@ -78,7 +77,7 @@ public class LoginView extends JFrame {
         rules.insets = new Insets(0, 10, 5, 10);
         principalPanel.add(userLabel, rules);
         
-        userField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_BLACK, Colors.COLOR_WHITE, Font.PLAIN);
+        userField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 2;
@@ -93,7 +92,7 @@ public class LoginView extends JFrame {
 
         // CONTRASEÑA //
 
-        passwordLabel = new CustomLabel("Contraseña:", ManagerFonts.BODY, Colors.COLOR_WHITE, Font.BOLD);
+        passwordLabel = new CustomLabel("Contraseña:", ManagerFonts.BODY, Font.BOLD);
         rules = new GridBagConstraints();
         rules.gridx = 0;
         rules.gridy = 3;
@@ -125,8 +124,7 @@ public class LoginView extends JFrame {
 
         // BOTÓN //
 
-        loginButton = new CustomButton("Ingresar", ManagerFonts.SUBTITLE, Colors.COLOR_WHITE,
-                Colors.COLOR_GOLDEN_YELLOW, Font.BOLD);
+        loginButton = new CustomButton("Ingresar", ManagerFonts.SUBTITLE, Font.BOLD);
 
         rules = new GridBagConstraints();
         rules.gridx = 0;

@@ -13,24 +13,6 @@ public class UserManagementModel {
     }
 
     /**
-     * Verifica las credenciales de un usuario activo.
-     *
-     * @param userName Nombre de usuario.
-     * @param password Contraseña del usuario.
-     * @return El usuario encontrado si las credenciales son válidas; de lo
-     *         contrario, null.
-     */
-    public UserModel verifyUser(String userName, String password) {
-        for (UserModel user : users) {
-            if (user.getUserName().equals(userName) && user.getPassword().equals(password)
-                    && user.getStatus().equals("Activo")) {
-                return user;
-            }
-        }
-        return null;
-    }
-
-    /**
      * Establece la lista de usuarios.
      *
      * @param users Lista de usuarios.

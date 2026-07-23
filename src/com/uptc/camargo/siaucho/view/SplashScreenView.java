@@ -18,7 +18,6 @@ import javax.swing.SwingConstants;
 import javax.swing.UIManager;
 
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
-import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 import com.uptc.camargo.siaucho.view.theme.FiraFont;
 
@@ -67,7 +66,7 @@ public class SplashScreenView extends JFrame {
         logoLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
         // Texto de carga del sistema
-        text = new CustomLabel("Cargando sistema ...", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        text = new CustomLabel("Cargando sistema ...", ManagerFonts.BODY, Font.BOLD);
 
         // -----PROGRESSBAR ----- //
 

@@ -19,7 +19,6 @@ import com.uptc.camargo.siaucho.presenter.UserPresenter;
 import com.uptc.camargo.siaucho.view.components.CustomButton;
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
 import com.uptc.camargo.siaucho.view.components.CustomTextField;
-import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 import com.uptc.camargo.siaucho.view.theme.ThemeManager;
@@ -80,7 +79,7 @@ public class UserView extends JFrame {
         // ----Nombre---- //
 
         rules = new GridBagConstraints();
-        userNameLabel = new CustomLabel("Nombre de usuario:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        userNameLabel = new CustomLabel("Nombre de usuario:", ManagerFonts.BODY, Font.BOLD);
         rules.gridx = 0;
         rules.gridy = 0;
         rules.gridwidth = 2;
@@ -93,7 +92,7 @@ public class UserView extends JFrame {
         principalPanel.add(userNameLabel, rules);
 
         rules = new GridBagConstraints();
-        userNameTextField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_BLACK, Colors.COLOR_WHITE, Font.PLAIN);
+        userNameTextField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
         rules.gridx = 0;
         rules.gridy = 1;
         rules.gridwidth = 2;
@@ -108,7 +107,7 @@ public class UserView extends JFrame {
         // ----Contraseña---- //
 
         rules = new GridBagConstraints();
-        passwordLabel = new CustomLabel("Contraseña:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        passwordLabel = new CustomLabel("Contraseña:", ManagerFonts.BODY, Font.BOLD);
         rules.gridx = 0;
         rules.gridy = 2;
         rules.gridwidth = 2;
@@ -139,7 +138,7 @@ public class UserView extends JFrame {
         // ----Perfil---- //
 
         rules = new GridBagConstraints();
-        userRoleLabel = new CustomLabel("Perfil:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        userRoleLabel = new CustomLabel("Perfil:", ManagerFonts.BODY, Font.BOLD);
         rules.gridx = 0;
         rules.gridy = 4;
         rules.gridwidth = 1;
@@ -170,7 +169,7 @@ public class UserView extends JFrame {
         // ----ESTADO---- //
 
         rules = new GridBagConstraints();
-        userStatusLabel = new CustomLabel("Estado:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        userStatusLabel = new CustomLabel("Estado:", ManagerFonts.BODY, Font.BOLD);
         rules.gridx = 0;
         rules.gridy = 5;
         rules.gridwidth = 1;
@@ -212,13 +211,11 @@ public class UserView extends JFrame {
         rules.fill = GridBagConstraints.BOTH;
         rules.insets = new Insets(30, 0, 0, 0);
 
-        saveButton = new CustomButton("Guardar", ManagerFonts.BODY, Colors.COLOR_WHITE, Colors.COLOR_OLIVE_GREEN,
-                Font.BOLD);
+        saveButton = new CustomButton("Guardar", ManagerFonts.BODY, Font.BOLD);
         saveButton.setIcon(Icons.save(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
         saveButton.setIconTextGap(10);
 
-        cancelButton = new CustomButton("Cancelar", ManagerFonts.BODY, Colors.COLOR_WHITE, Colors.COLOR_CHARCOAL_GRAY,
-                Font.BOLD);
+        cancelButton = new CustomButton("Cancelar", ManagerFonts.BODY, Font.BOLD);
         cancelButton.setIcon(Icons.cancel(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
         cancelButton.setIconTextGap(10);
 

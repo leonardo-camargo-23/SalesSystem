@@ -22,7 +22,6 @@ import com.uptc.camargo.siaucho.model.NewSaleModel;
 import com.uptc.camargo.siaucho.presenter.SalesHistoryPresenter;
 import com.uptc.camargo.siaucho.utils.MoneyFormatter;
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
-import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 import com.uptc.camargo.siaucho.view.theme.ThemeManager;
@@ -98,7 +97,6 @@ public class SalesHistoryView extends JFrame {
         titleLabel = new CustomLabel(
                 "Historial de ventas",
                 ManagerFonts.TITLE,
-                Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
         titlePanel.add(titleLabel);
@@ -178,13 +176,11 @@ public class SalesHistoryView extends JFrame {
         totalSalesLabelTitle = new CustomLabel(
                 "Total ventas",
                 ManagerFonts.BODY,
-                Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
         totalSalesLabelValue = new CustomLabel(
                 "",
                 ManagerFonts.BODY,
-                Colors.COLOR_WHITE,
                 Font.PLAIN
         );
         rules.gridx = 0;
@@ -199,13 +195,11 @@ public class SalesHistoryView extends JFrame {
         subtotalLabelTitle = new CustomLabel(
                 "Subtotal",
                 ManagerFonts.BODY,
-                Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
         subtotalLabelValue = new CustomLabel(
                 "",
                 ManagerFonts.BODY,
-                Colors.COLOR_WHITE,
                 Font.PLAIN
         );
         rules.gridx = 1;
@@ -220,13 +214,11 @@ public class SalesHistoryView extends JFrame {
         discountLabelTitle = new CustomLabel(
                 "Descuentos",
                 ManagerFonts.BODY,
-                Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
         discountLabelValue = new CustomLabel(
                 "",
                 ManagerFonts.BODY,
-                Colors.COLOR_WHITE,
                 Font.PLAIN
         );
         rules.gridx = 2;
@@ -241,13 +233,11 @@ public class SalesHistoryView extends JFrame {
         grandTotalLabelTitle = new CustomLabel(
                 "Total general",
                 ManagerFonts.BODY,
-                Colors.COLOR_OLIVE_GREEN,
                 Font.BOLD
         );
         grandTotalLabelValue = new CustomLabel(
                 "",
                 ManagerFonts.BODY,
-                Colors.COLOR_WHITE,
                 Font.PLAIN
         );
         rules.gridx = 3;

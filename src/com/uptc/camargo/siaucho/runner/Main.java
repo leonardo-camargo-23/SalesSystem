@@ -4,6 +4,7 @@ import javax.swing.BorderFactory;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
+import com.uptc.camargo.siaucho.database.DatabaseInitializer;
 import com.uptc.camargo.siaucho.model.HomeDashboardModel;
 import com.uptc.camargo.siaucho.model.SplashScreenModel;
 import com.uptc.camargo.siaucho.model.UserManagementModel;
@@ -46,6 +47,10 @@ public class Main {
 
             // Inicializa las carpetas donde se almacenarán las imágenes del sistema
             ImageDirectories.initImageFolders();
+            
+            // Inicializa la base de datos.
+            // Si no existe, crea las tablas y registra la información inicial.
+            DatabaseInitializer.initialize();
 
             // Carga la configuración de la aplicación (archivos, properties, etc.)
             loadConfi();
@@ -129,12 +134,10 @@ public class Main {
      * Inicializa y muestra la ventana de inicio de sesión.
      */
     public static void initLogin() {
-        UserModel model = new UserModel();
         LoginView view = new LoginView();
-        LoginPresenter presenter = new LoginPresenter(model, view);
+        LoginPresenter presenter = new LoginPresenter(view);
         // Se establece la comunicación entre la vista y el presenter
         view.setPresenter(presenter);
-        presenter.setPresenter(userManagementPresenter);
         // Se muestra la ventana de inicio de sesión
         view.setVisible(true);
     }

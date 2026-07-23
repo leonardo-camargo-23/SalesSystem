@@ -1,6 +1,5 @@
 package com.uptc.camargo.siaucho.service.readerAndWriter;
 
-import java.awt.Color;
 import java.io.File;
 import java.util.ArrayList;
 
@@ -17,6 +16,7 @@ import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
 import com.uptc.camargo.siaucho.model.CategoryModel;
+import com.uptc.camargo.siaucho.utils.ColorUtils;
 
 public class CategoryXmlManager {
 
@@ -102,11 +102,7 @@ public class CategoryXmlManager {
 
             Element color = doc.createElement("color");
 
-            // Conversión de Color a formato HEX (#RRGGBB)
-            String hexColor = String.format("#%02X%02X%02X", category.getColor().getRed(),
-                    category.getColor().getGreen(), category.getColor().getBlue());
-
-            color.appendChild(doc.createTextNode(hexColor));
+            color.appendChild(doc.createTextNode(ColorUtils.toHex(category.getColor())));
             categoryXML.appendChild(color);
 
             Element status = doc.createElement("status");
@@ -137,7 +133,7 @@ public class CategoryXmlManager {
             category.setId(Integer.parseInt(getText(categoryXML, "id")));
             category.setName(getText(categoryXML, "name"));
             category.setDescription(getText(categoryXML, "description"));
-            category.setColor(Color.decode(getText(categoryXML, "color")));
+            category.setColor(ColorUtils.fromHex(getText(categoryXML, "color")));
             category.setStatus(getText(categoryXML, "status"));
             categories.add(category);
         }

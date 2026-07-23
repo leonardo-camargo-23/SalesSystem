@@ -67,10 +67,6 @@ public class UserManagementPresenter {
         }
         view.loadTable(model.getUsers());
     }
-
-    public UserModel verifyUser(String userName, String password) {
-        return model.verifyUser(userName, password);
-    }
     
     /**
      * busca usuarios por nombre según el texto ingresado en la vista

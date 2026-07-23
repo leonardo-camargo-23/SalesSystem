@@ -33,7 +33,6 @@ import com.uptc.camargo.siaucho.presenter.ProductPresenter;
 import com.uptc.camargo.siaucho.view.components.CustomButton;
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
 import com.uptc.camargo.siaucho.view.components.CustomTextField;
-import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 import com.uptc.camargo.siaucho.view.theme.ThemeManager;
@@ -134,7 +133,7 @@ public class ProductView extends JFrame {
         // NOMBRE
         // =========================================================
 
-        nameLabel = new CustomLabel("Nombre:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        nameLabel = new CustomLabel("Nombre:", ManagerFonts.BODY, Font.BOLD);
 
         rules = new GridBagConstraints();
         rules.gridx = 0;
@@ -146,7 +145,7 @@ public class ProductView extends JFrame {
         rules.insets = new Insets(5, 5, 0, 5);
         mainPanel.add(nameLabel, rules);
 
-        nameField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE, Font.PLAIN);
+        nameField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
 
         rules = new GridBagConstraints();
         rules.gridx = 0;
@@ -161,7 +160,7 @@ public class ProductView extends JFrame {
         // CÓDIGO
         // =========================================================
 
-        codeLabel = new CustomLabel("Código:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        codeLabel = new CustomLabel("Código:", ManagerFonts.BODY, Font.BOLD);
 
         rules = new GridBagConstraints();
         rules.gridx = 1;
@@ -173,7 +172,7 @@ public class ProductView extends JFrame {
         rules.insets = new Insets(5, 20, 0, 5);
         mainPanel.add(codeLabel, rules);
 
-        codeField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE, Font.PLAIN);
+        codeField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
 
         rules = new GridBagConstraints();
         rules.gridx = 1;
@@ -188,7 +187,7 @@ public class ProductView extends JFrame {
         // CATEGORÍA
         // =========================================================
 
-        categoryLabel = new CustomLabel("Categoría:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        categoryLabel = new CustomLabel("Categoría:", ManagerFonts.BODY, Font.BOLD);
 
         rules = new GridBagConstraints();
         rules.gridx = 0;
@@ -223,7 +222,7 @@ public class ProductView extends JFrame {
         // MARCA
         // =========================================================
 
-        brandLabel = new CustomLabel("Marca:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        brandLabel = new CustomLabel("Marca:", ManagerFonts.BODY, Font.BOLD);
 
         rules = new GridBagConstraints();
         rules.gridx = 1;
@@ -235,7 +234,7 @@ public class ProductView extends JFrame {
         rules.insets = new Insets(5, 20, 0, 5);
         mainPanel.add(brandLabel, rules);
 
-        brandField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE, Font.PLAIN);
+        brandField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
 
         rules = new GridBagConstraints();
         rules.gridx = 1;
@@ -251,7 +250,7 @@ public class ProductView extends JFrame {
         // =========================================================
 
         detailedDescriptionLabel = new CustomLabel("Descripción detallada:", ManagerFonts.BODY,
-                Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+                Font.BOLD);
 
         rules = new GridBagConstraints();
         rules.gridx = 0;
@@ -286,8 +285,7 @@ public class ProductView extends JFrame {
         // PRECIO DE COMPRA
         // =========================================================
 
-        purchasePriceLabel = new CustomLabel("Precio de compra:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN,
-                Font.BOLD);
+        purchasePriceLabel = new CustomLabel("Precio de compra:", ManagerFonts.BODY, Font.BOLD);
 
         rules = new GridBagConstraints();
         rules.gridx = 0;
@@ -299,8 +297,7 @@ public class ProductView extends JFrame {
         rules.insets = new Insets(5, 5, 0, 5);
         mainPanel.add(purchasePriceLabel, rules);
 
-        purchasePriceField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE,
-                Font.PLAIN);
+        purchasePriceField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
 
         rules = new GridBagConstraints();
         rules.gridx = 0;
@@ -315,7 +312,7 @@ public class ProductView extends JFrame {
         // PRECIO DE VENTA
         // =========================================================
 
-        salePriceLabel = new CustomLabel("Precio de venta:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        salePriceLabel = new CustomLabel("Precio de venta:", ManagerFonts.BODY, Font.BOLD);
 
         rules = new GridBagConstraints();
         rules.gridx = 1;
@@ -327,8 +324,7 @@ public class ProductView extends JFrame {
         rules.insets = new Insets(5, 20, 0, 5);
         mainPanel.add(salePriceLabel, rules);
 
-        salePriceField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE,
-                Font.PLAIN);
+        salePriceField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
 
         rules = new GridBagConstraints();
         rules.gridx = 1;
@@ -343,7 +339,7 @@ public class ProductView extends JFrame {
         // STOCK ACTUAL
         // =========================================================
 
-        currentStockLabel = new CustomLabel("Stock actual:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        currentStockLabel = new CustomLabel("Stock actual:", ManagerFonts.BODY, Font.BOLD);
 
         rules = new GridBagConstraints();
         rules.gridx = 0;
@@ -355,8 +351,7 @@ public class ProductView extends JFrame {
         rules.insets = new Insets(5, 5, 0, 5);
         mainPanel.add(currentStockLabel, rules);
 
-        currentStockField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE,
-                Font.PLAIN);
+        currentStockField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
 
         rules = new GridBagConstraints();
         rules.gridx = 0;
@@ -371,7 +366,7 @@ public class ProductView extends JFrame {
         // STOCK MÍNIMO
         // =========================================================
 
-        minimumStockLabel = new CustomLabel("Stock mínimo:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        minimumStockLabel = new CustomLabel("Stock mínimo:", ManagerFonts.BODY, Font.BOLD);
 
         rules = new GridBagConstraints();
         rules.gridx = 1;
@@ -383,8 +378,7 @@ public class ProductView extends JFrame {
         rules.insets = new Insets(5, 20, 0, 5);
         mainPanel.add(minimumStockLabel, rules);
 
-        minimumStockField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE,
-                Font.PLAIN);
+        minimumStockField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
 
         rules = new GridBagConstraints();
         rules.gridx = 1;
@@ -399,7 +393,7 @@ public class ProductView extends JFrame {
         // ESTADO
         // =========================================================
 
-        statusLabel = new CustomLabel("Estado:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        statusLabel = new CustomLabel("Estado:", ManagerFonts.BODY, Font.BOLD);
 
         rules = new GridBagConstraints();
         rules.gridx = 0;
@@ -429,7 +423,7 @@ public class ProductView extends JFrame {
         // FECHA DE INGRESO
         // =========================================================
 
-        entryDateLabel = new CustomLabel("Fecha de ingreso:", ManagerFonts.BODY, Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        entryDateLabel = new CustomLabel("Fecha de ingreso:", ManagerFonts.BODY, Font.BOLD);
 
         rules = new GridBagConstraints();
         rules.gridx = 2;
@@ -441,8 +435,7 @@ public class ProductView extends JFrame {
         rules.insets = new Insets(5, 20, 0, 5);
         mainPanel.add(entryDateLabel, rules);
 
-        entryDateField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE,
-                Font.PLAIN);
+        entryDateField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
 
         rules = new GridBagConstraints();
         rules.gridx = 2;
@@ -528,15 +521,13 @@ public class ProductView extends JFrame {
 
         // BOTÓN CANCELAR //
 
-        cancelButton = new CustomButton("Cancelar", ManagerFonts.BODY, Colors.COLOR_WHITE, Colors.COLOR_CHARCOAL_GRAY,
-                Font.PLAIN);
+        cancelButton = new CustomButton("Cancelar", ManagerFonts.BODY, Font.PLAIN);
         cancelButton.setIcon(Icons.cancel(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
         cancelButton.setIconTextGap(10);
 
         // BOTÓN GUARDAR //
 
-        saveButton = new CustomButton("Guardar", ManagerFonts.BODY, Colors.COLOR_WHITE, Colors.COLOR_OLIVE_GREEN,
-                Font.BOLD);
+        saveButton = new CustomButton("Guardar", ManagerFonts.BODY, Font.BOLD);
         saveButton.setIcon(Icons.save(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
         saveButton.setIconTextGap(10);
 
@@ -574,8 +565,7 @@ public class ProductView extends JFrame {
 
         // BOTÓN SELECCIONAR IMAGEN //
 
-        selectImageButton = new CustomButton("📸 Seleccionar imagen", ManagerFonts.BODY, Colors.COLOR_WHITE,
-                Colors.COLOR_OLIVE_GREEN, Font.PLAIN);
+        selectImageButton = new CustomButton("📸 Seleccionar imagen", ManagerFonts.BODY, Font.PLAIN);
 
         selectImageButton.setPreferredSize(new Dimension(300, 40));
 

@@ -19,7 +19,6 @@ import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
 import com.uptc.camargo.siaucho.view.components.CustomLabel;
-import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 import com.uptc.camargo.siaucho.view.theme.ThemeManager;
@@ -137,7 +136,7 @@ public class AboutView extends JFrame {
 
         // Nombre principal de la aplicación mostrado debajo del logo
         infoLogo = new CustomLabel("<html><center>Sistema de<br>inventario y ventas</center></html>", ManagerFonts.BODY,
-                Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+                Font.BOLD);
 
         // Centrar el componente dentro del BoxLayout
         infoLogo.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -158,7 +157,7 @@ public class AboutView extends JFrame {
         infoDe = new CustomLabel(
                 "<html>" + "<center>Todos los derechos reservados.<br>" + "Este sistema está protegido por leyes<br>"
                         + "de derechos de autor.</center></html>",
-                ManagerFonts.CAPTION, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+                ManagerFonts.CAPTION, Font.PLAIN);
 
         // Centrar el componente dentro del panel
         infoDe.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -217,38 +216,37 @@ public class AboutView extends JFrame {
 
         // ----- DEVELOPER INFO ----- //
 
-        developerInfoTitle = new CustomLabel("Developer Information", ManagerFonts.SUBTITLE, Colors.COLOR_OLIVE_GREEN,
-                Font.BOLD);
-        developerLabel = new CustomLabel("Desarrollador:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        developerInfoTitle = new CustomLabel("Developer Information", ManagerFonts.SUBTITLE, Font.BOLD);
+        developerLabel = new CustomLabel("Desarrollador:", ManagerFonts.BODY, Font.BOLD);
 
         developerLabel.setIcon(Icons.developer(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.BODY));
         developerLabel.setIconTextGap(20);
 
-        developerValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        developerValue = new CustomLabel("", ManagerFonts.BODY, Font.PLAIN);
 
-        emailLabel = new CustomLabel("Email:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        emailLabel = new CustomLabel("Email:", ManagerFonts.BODY, Font.BOLD);
         emailLabel.setIcon(Icons.email(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.BODY));
         emailLabel.setIconTextGap(20);
 
-        emailValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        emailValue = new CustomLabel("", ManagerFonts.BODY, Font.PLAIN);
 
-        phoneLabel = new CustomLabel("Teléfono:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        phoneLabel = new CustomLabel("Teléfono:", ManagerFonts.BODY, Font.BOLD);
         phoneLabel.setIcon(Icons.phone(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.BODY));
         phoneLabel.setIconTextGap(20);
 
-        phoneValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        phoneValue = new CustomLabel("", ManagerFonts.BODY, Font.PLAIN);
 
-        locationLabel = new CustomLabel("Ubicación:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        locationLabel = new CustomLabel("Ubicación:", ManagerFonts.BODY, Font.BOLD);
         locationLabel.setIcon(Icons.location(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.BODY));
         locationLabel.setIconTextGap(20);
 
-        locationValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        locationValue = new CustomLabel("", ManagerFonts.BODY, Font.PLAIN);
 
-        yearLabel = new CustomLabel("Fecha:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        yearLabel = new CustomLabel("Fecha:", ManagerFonts.BODY, Font.BOLD);
         yearLabel.setIcon(Icons.date(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.BODY));
         yearLabel.setIconTextGap(20);
 
-        yearValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        yearValue = new CustomLabel("", ManagerFonts.BODY, Font.PLAIN);
 
         // ----- ADD COMPONENTS ----- //
 
@@ -270,41 +268,38 @@ public class AboutView extends JFrame {
 
         // ----- SISTEM INFO ----- //
 
-        systemInfoTitle = new CustomLabel("System Information", ManagerFonts.SUBTITLE, Colors.COLOR_OLIVE_GREEN,
-                Font.BOLD);
-        systemNameLabel = new CustomLabel("Nombre del sistema:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY,
-                Font.BOLD);
+        systemInfoTitle = new CustomLabel("System Information", ManagerFonts.SUBTITLE, Font.BOLD);
+        systemNameLabel = new CustomLabel("Nombre del sistema:", ManagerFonts.BODY, Font.BOLD);
         systemNameLabel
                 .setIcon(Icons.systemName(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.BODY));
         systemNameLabel.setIconTextGap(20);
 
-        systemNameValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        systemNameValue = new CustomLabel("", ManagerFonts.BODY, Font.PLAIN);
 
-        versionLabel = new CustomLabel("Versión:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        versionLabel = new CustomLabel("Versión:", ManagerFonts.BODY, Font.BOLD);
         versionLabel.setIcon(Icons.version(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.BODY));
         versionLabel.setIconTextGap(20);
 
-        versionValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        versionValue = new CustomLabel("", ManagerFonts.BODY, Font.PLAIN);
 
-        platformLabel = new CustomLabel("Plataforma:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        platformLabel = new CustomLabel("Plataforma:", ManagerFonts.BODY, Font.BOLD);
         platformLabel.setIcon(Icons.system(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.BODY));
         platformLabel.setIconTextGap(20);
 
-        platformValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        platformValue = new CustomLabel("", ManagerFonts.BODY, Font.PLAIN);
 
-        applicationTypeLabel = new CustomLabel("Tipo de aplicación:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY,
-                Font.BOLD);
+        applicationTypeLabel = new CustomLabel("Tipo de aplicación:", ManagerFonts.BODY, Font.BOLD);
         applicationTypeLabel
                 .setIcon(Icons.applicationType(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.BODY));
         applicationTypeLabel.setIconTextGap(20);
 
-        applicationTypeValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        applicationTypeValue = new CustomLabel("", ManagerFonts.BODY, Font.PLAIN);
 
-        databaseLabel = new CustomLabel("Base de datos:", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.BOLD);
+        databaseLabel = new CustomLabel("Base de datos:", ManagerFonts.BODY, Font.BOLD);
         databaseLabel.setIcon(Icons.database(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.BODY));
         databaseLabel.setIconTextGap(20);
 
-        databaseValue = new CustomLabel("", ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Font.PLAIN);
+        databaseValue = new CustomLabel("", ManagerFonts.BODY, Font.PLAIN);
 
         // ----- ADD COMPONENTS ----- //
 

@@ -19,7 +19,6 @@ import com.uptc.camargo.siaucho.model.ProductModel;
 import com.uptc.camargo.siaucho.presenter.ProductManagementPresenter;
 import com.uptc.camargo.siaucho.view.components.CustomButton;
 import com.uptc.camargo.siaucho.view.components.CustomTextField;
-import com.uptc.camargo.siaucho.view.theme.Colors;
 import com.uptc.camargo.siaucho.view.theme.Icons;
 import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 import com.uptc.camargo.siaucho.view.theme.ThemeManager;
@@ -130,22 +129,19 @@ public class ProductManagementView extends JFrame {
 
         // CAMPO DE BÚSQUEDA
 
-        searchField = new CustomTextField(ManagerFonts.BODY, Colors.COLOR_CHARCOAL_GRAY, Colors.COLOR_WHITE,
-                Font.PLAIN);
+        searchField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
         searchField.setPreferredSize(new Dimension(250, 50));
 
         // BOTÓN AGREGAR
 
-        addButton = new CustomButton("Agregar producto", ManagerFonts.BODY, Colors.COLOR_WHITE,
-                Colors.COLOR_OLIVE_GREEN, Font.BOLD);
+        addButton = new CustomButton("Agregar producto", ManagerFonts.BODY, Font.BOLD);
         addButton.setIcon(Icons.add(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
         addButton.setIconTextGap(10);
         addButton.setPreferredSize(new Dimension(250, 50));
 
         // BOTÓN BUSCAR
 
-        searchButton = new CustomButton("", ManagerFonts.BODY, Colors.COLOR_WHITE, Colors.COLOR_OLIVE_GREEN,
-                Font.BOLD);
+        searchButton = new CustomButton("", ManagerFonts.BODY, Font.BOLD);
         searchButton.setIcon(Icons.search(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
         searchButton.setIconTextGap(10);
         searchButton.setPreferredSize(new Dimension(60, 50));
