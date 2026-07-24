@@ -54,7 +54,7 @@ public class CategoryPresenter {
 			model.setColor(form.getColor());
 			model.setStatus(form.getStatus());
 			try {
-				presenter.saveChanges(model);
+				presenter.updateCategory(model);
 				view.showMessage("Categoría actualizada correctamente");
 				view.dispose();
 			} catch (Exception e) {

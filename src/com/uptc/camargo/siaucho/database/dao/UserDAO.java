@@ -9,6 +9,7 @@ import java.util.ArrayList;
 
 import com.uptc.camargo.siaucho.database.DatabaseConnection;
 import com.uptc.camargo.siaucho.model.UserModel;
+import com.uptc.camargo.siaucho.security.PasswordUtils;
 
 public class UserDAO {
 
@@ -61,7 +62,7 @@ public class UserDAO {
 		try (Connection connection = DatabaseConnection.getConnection();
 				PreparedStatement statement = connection.prepareStatement(sql)) {
 			statement.setString(1, user.getUserName());
-			statement.setString(2, user.getPassword());
+			statement.setString(2, PasswordUtils.hash(user.getPassword()));
 			statement.setString(3, user.getRole());
 			statement.setString(4, user.getStatus());
 			statement.executeUpdate();
@@ -88,7 +89,7 @@ public class UserDAO {
 		try (Connection connection = DatabaseConnection.getConnection();
 				PreparedStatement statement = connection.prepareStatement(sql)) {
 			statement.setString(1, user.getUserName());
-			statement.setString(2, user.getPassword());
+			statement.setString(2, PasswordUtils.hash(user.getPassword()));
 			statement.setString(3, user.getRole());
 			statement.setString(4, user.getStatus());
 			statement.setInt(5, user.getId());
@@ -122,15 +123,13 @@ public class UserDAO {
 			statement.setInt(1, id);
 			try (ResultSet result = statement.executeQuery()) {
 				if (result.next()) {
-					UserModel user = new UserModel();
-
-					user.setId(result.getInt("id"));
-					user.setUserName(result.getString("username"));
-					user.setPassword(result.getString("password"));
-					user.setRole(result.getString("role"));
-					user.setStatus(result.getString("status"));
-
-					return user;
+					return new UserModel(
+						    result.getInt("id"),
+						    result.getString("username"),
+						    result.getString("password"),
+						    result.getString("role"),
+						    result.getString("status")
+							);
 				}
 			}
 		}
@@ -163,21 +162,16 @@ public class UserDAO {
 			statement.setString(1, userName);
 			try (ResultSet result = statement.executeQuery()) {
 				if (result.next()) {
-
-					UserModel user = new UserModel();
-
-					user.setId(result.getInt("id"));
-					user.setUserName(result.getString("username"));
-					user.setPassword(result.getString("password"));
-					user.setRole(result.getString("role"));
-					user.setStatus(result.getString("status"));
-
-					return user;
+					return new UserModel(
+	                        result.getInt("id"),
+	                        result.getString("username"),
+	                        result.getString("password"),
+	                        result.getString("role"),
+	                        result.getString("status"));
 				}
 			}
 		}
 		return null;
-
 	}
 	
 	/**
@@ -199,20 +193,17 @@ public class UserDAO {
 				FROM users
 				ORDER BY username
 				""";
-
 		try (Connection connection = DatabaseConnection.getConnection();
 				PreparedStatement statement = connection.prepareStatement(sql);
 				ResultSet result = statement.executeQuery()) {
 			while (result.next()) {
-				UserModel user = new UserModel();
-
-				user.setId(result.getInt("id"));
-				user.setUserName(result.getString("username"));
-				user.setPassword(result.getString("password"));
-				user.setRole(result.getString("role"));
-				user.setStatus(result.getString("status"));
-
-				users.add(user);
+				users.add(new UserModel(
+					    result.getInt("id"),
+					    result.getString("username"),
+					    result.getString("password"),
+					    result.getString("role"),
+					    result.getString("status")
+						));
 			}
 		}
 		return users;
@@ -228,6 +219,17 @@ public class UserDAO {
 	 */
 	public boolean existsByUserName(String userName) throws SQLException {
 		return findByUserName(userName) != null;
+	}
+	
+	/**
+	 * Verifica si existe un usuario con el identificador indicado.
+	 *
+	 * @param id identificador del usuario
+	 * @return true si el usuario existe; false en caso contrario
+	 * @throws SQLException si ocurre un error durante la consulta
+	 */
+	public boolean existsById(int id) throws SQLException {
+		return findById(id) != null;
 	}
 
 }

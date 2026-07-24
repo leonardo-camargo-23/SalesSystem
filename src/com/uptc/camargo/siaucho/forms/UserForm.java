@@ -35,18 +35,22 @@ public class UserForm implements BaseFormInterface {
         errors.clear();
         valid = true;
 
-        // USERNAME (OBLIGATORIO)
+        // USERNAME
         if (userName.isBlank()) {
             addError("El nombre de usuario es obligatorio");
         } else if (userName.length() < 3) {
             addError("El nombre de usuario debe tener al menos 3 caracteres");
         }
 
-        // PASSWORD (OBLIGATORIO)
+        if (userName.contains(" ")) {
+            addError("El nombre de usuario no puede contener espacios");
+        }
+
+        // PASSWORD
         if (password.isBlank()) {
             addError("La contraseña es obligatoria");
-        } else if (password.length() < 3) {
-            addError("La contraseña debe tener al menos 3 caracteres");
+        } else if (password.length() < 8) {
+            addError("La contraseña debe tener al menos 8 caracteres");
         }
         
         // ROLE (OBLIGATORIO)

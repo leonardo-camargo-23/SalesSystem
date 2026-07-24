@@ -2,7 +2,9 @@ package com.uptc.camargo.siaucho.presenter;
 
 import java.util.ArrayList;
 
+import com.uptc.camargo.siaucho.forms.UpdateUserForm;
 import com.uptc.camargo.siaucho.forms.UserForm;
+import com.uptc.camargo.siaucho.interfaces.BaseFormInterface;
 import com.uptc.camargo.siaucho.model.UserModel;
 import com.uptc.camargo.siaucho.view.UserView;
 
@@ -25,98 +27,97 @@ public class UserPresenter {
 
     }
 
-    /**
-     * constructor para modo agregar usuario
-     */
-    public UserPresenter(UserModel model, UserView view) {
-        this.model = model;
-        this.view = view;
-        this.editMode = false;
-    }
+	/**
+	 * Constructor encargado de inicializar el presenter del formulario de usuario.
+	 *
+	 * Se utiliza tanto para el registro de nuevos usuarios como para la edición de
+	 * usuarios existentes, dependiendo del valor del parámetro {@code editMode}.
+	 *
+	 * @param model    modelo del usuario asociado al formulario
+	 * @param view     vista del formulario de usuario
+	 * @param editMode {@code true} si el formulario se encuentra en modo edición;
+	 *                 {@code false} si se utilizará para registrar un nuevo usuario
+	 */
+	public UserPresenter(UserModel model, UserView view, boolean editMode) {
+		this.model = model;
+		this.view = view;
+		this.editMode = editMode;
+	}
 
-    /**
-     * constructor para modo editar usuario
-     */
-    public UserPresenter(UserModel model, UserView view, UserModel user) {
-        this.model = model;
-        this.view = view;
-        this.editMode = true;
-    }
+	/**
+	 * agrega un nuevo usuario
+	 */
+	public void onClickAddUser(String userName, String password, String role, String status) {
+		UserForm form = new UserForm(userName, password, role, status);
+		if (form.validate()) {
+			model.setUserName(form.getUserName());
+			model.setPassword(form.getPassword());
+			model.setRole(form.getRole());
+			model.setStatus(form.getStatus());
+			try {
+				presenter.addUser(model);
+				view.showMessage("Usuario agregado correctamente");
+				view.dispose();
+			} catch (Exception e) {
+				e.printStackTrace();
+				view.showMessage("Error al guardar el usuario");
+			}
+		} else {
+			showErrors(form);
+		}
+	}
 
-    /**
-     * agrega un nuevo usuario
-     */
-    public void onClickAddUser(String userName, String password, String role, String status) {
-        UserForm form = new UserForm(userName, password, role, status);
-        if (form.validate()) {
-            model.setUserName(form.getUserName());
-            model.setPassword(form.getPassword());
-            model.setRole(form.getRole());
-            model.setStatus(form.getStatus());
-            try {
-                presenter.addUser(model);
-                view.showMessage("Usuario agregado correctamente");
-                view.dispose();
-            } catch (Exception e) {
-                e.printStackTrace();
-                view.showMessage("Error al guardar el usuario");
-            }
-        } else {
-            showErrors(form);
-        }
-    }
+	/**
+	 * edita un usuario existente
+	 */
+	public void onClickEditUser(String userName, String password, String role, String status) {
+		UpdateUserForm form = new UpdateUserForm(userName, password, role, status);
+		if (form.validate()) {
+			model.setUserName(form.getUserName());
+			model.setPassword(form.getPassword());
+			model.setRole(form.getRole());
+			model.setStatus(form.getStatus());
+			try {
+				presenter.updateUser(model);
+				view.showMessage("Usuario actualizado correctamente");
+				view.dispose();
+			} catch (Exception e) {
+				e.printStackTrace();
+				view.showMessage("Error al actualizar el usuario");
+			}
+		} else {
+			showErrors(form);
+		}
+	}
 
-    /**
-     * edita un usuario existente
-     */
-    public void onClickEditUser(String userName, String password, String role, String status) {
-        UserForm form = new UserForm(userName, password, role, status);
-        if (form.validate()) {
-            model.setUserName(form.getUserName());
-            model.setPassword(form.getPassword());
-            model.setRole(form.getRole());
-            model.setStatus(form.getStatus());
-            try {
-                presenter.updateUser(model);
-                view.showMessage("Usuario actualizado correctamente");
-                view.dispose();
-            } catch (Exception e) {
-                e.printStackTrace();
-                view.showMessage("Error al actualizar el usuario");
-            }
-        } else {
-            showErrors(form);
-        }
-    }
+	/**
+	 * muestra errores del formulario
+	 */
+	private void showErrors(BaseFormInterface form) {
+		ArrayList<String> errors = form.getErrors();
+		String message = "Correcciones necesarias:";
+		for (String error : errors) {
+			message += "\n" + error;
+		}
+		view.showMessage(message);
+	}
 
-    /**
-     * muestra errores del formulario
-     */
-    private void showErrors(UserForm form) {
-        ArrayList<String> errors = form.getErrors();
-        String message = "Correcciones necesarias:";
-        for (String error : errors) {
-            message += "\n" + error;
-        }
-        view.showMessage(message);
-    }
+	/**
+	 * indica si está en modo edición
+	 */
+	public boolean isEditMode() {
+		return editMode;
+	}
 
-    /**
-     * indica si está en modo edición
-     */
-    public boolean isEditMode() {
-        return editMode;
-    }
+	public void setEditMode(boolean editMode) {
+		this.editMode = editMode;
+	}
 
-    public void setEditMode(boolean editMode) {
-        this.editMode = editMode;
-    }
-
-    /**
-     * conecta con el presenter de gestión de usuarios
-     */
-    public void setPresenter(UserManagementPresenter presenter) {
-        this.presenter = presenter;
-    }
+	/**
+	 * conecta con el presenter de gestión de usuarios
+	 */
+	public void setPresenter(UserManagementPresenter presenter) {
+		this.presenter = presenter;
+	}
 
 }

@@ -49,9 +49,8 @@ public class CategoryManagementPresenter {
 	 * @param category categoría que se va a editar
 	 */
 	public void editCategoryView(CategoryModel category) {
-		CategoryModel model = new CategoryModel();
 		CategoryView view = new CategoryView(category);
-		CategoryPresenter presenter = new CategoryPresenter(model, view);
+		CategoryPresenter presenter = new CategoryPresenter(category, view);
 		view.setPresenter(presenter);
 		presenter.setPresenter(this);
 		view.setVisible(true);
@@ -65,6 +64,34 @@ public class CategoryManagementPresenter {
 		try {
 			model.setCategories(categoryDAO.findAll());
 			view.loadTable(model.getCategories());
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
+	/**
+	 * agrega una nueva categoría al modelo y la guarda en la base de datos
+	 *
+	 * @param category categoría a agregar
+	 */
+	public void addCategory(CategoryModel category) {
+		try {
+			categoryDAO.insert(category);
+			loadCategories();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+
+	/**
+	 * guarda los cambios realizados a una categoría existente
+	 *
+	 * @param category categoría con los datos actualizados
+	 */
+	public void updateCategory(CategoryModel category) {
+		try {
+			categoryDAO.update(category);
+			loadCategories();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -100,34 +127,6 @@ public class CategoryManagementPresenter {
 			}
 		}
 		view.loadTable(result);
-	}
-
-	/**
-	 * agrega una nueva categoría al modelo y la guarda en la base de datos
-	 *
-	 * @param category categoría a agregar
-	 */
-	public void addCategory(CategoryModel category) {
-		try {
-			categoryDAO.insert(category);
-			loadCategories();
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
-
-	/**
-	 * guarda los cambios realizados a una categoría existente
-	 *
-	 * @param category categoría con los datos actualizados
-	 */
-	public void saveChanges(CategoryModel category) {
-		try {
-			categoryDAO.update(category);
-			loadCategories();
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
 	}
 
 	/**

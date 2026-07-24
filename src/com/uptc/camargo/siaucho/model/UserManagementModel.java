@@ -4,54 +4,32 @@ import java.util.ArrayList;
 
 public class UserManagementModel {
 
-    // Lista de usuarios del sistema
-    private ArrayList<UserModel> users;
+	// Lista de usuarios cargados en memoria.
+	private ArrayList<UserModel> users;
 
-    // Inicializa la lista de usuarios
-    public UserManagementModel() { 
-        users = new ArrayList<>();
-    }
+	/**
+	 * Inicializa la lista de usuarios.
+	 */
+	public UserManagementModel() {
+		users = new ArrayList<>();
+	}
 
-    /**
-     * Establece la lista de usuarios.
-     *
-     * @param users Lista de usuarios.
-     */
-    public void setUsers(ArrayList<UserModel> users) {
-        this.users = users;
-    }
+	/**
+	 * Establece la lista de usuarios.
+	 *
+	 * @param users lista de usuarios.
+	 */
+	public void setUsers(ArrayList<UserModel> users) {
+		this.users = users;
+	}
 
-    /**
-     * Obtiene la lista de usuarios.
-     *
-     * @return Lista de usuarios.
-     */
-    public ArrayList<UserModel> getUsers() {
-        return users;
-    }
-
-    /**
-     * agrega un nuevo usuario a la lista
-     *
-     * @param user usuario a agregar
-     */
-    public void addUser(UserModel user) {
-        users.add(user);
-    }
-
-    /**
-     * busca un usuario por su nombre de usuario
-     *
-     * @param userName nombre de usuario
-     * @return usuario encontrado o null si no existe
-     */
-    public UserModel getUserByUserName(String userName) {
-        for (UserModel user : users) {
-            if (user.getUserName().equals(userName)) {
-                return user;
-            }
-        }
-        return null;
-    }
+	/**
+	 * Obtiene la lista de usuarios.
+	 *
+	 * @return lista de usuarios.
+	 */
+	public ArrayList<UserModel> getUsers() {
+		return users;
+	}
 
 }

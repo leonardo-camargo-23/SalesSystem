@@ -22,14 +22,7 @@ public class UserModel {
     }
     
     public UserModel(int id, String userName, String password, String role, String status) {
-		this.id = id;
-		this.userName = userName;
-		this.password = password;
-		this.role = role;
-		this.status = status;
-	}
-
-	public UserModel(String userName, String password, String role, String status) {
+        this.id = id;
         this.userName = userName;
         this.password = password;
         this.role = role;
@@ -46,7 +39,7 @@ public class UserModel {
 		this.id = id;
 	}
 
-    public String getUserName() {
+	public String getUserName() {
         return userName;
     }
 

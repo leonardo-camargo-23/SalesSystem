@@ -32,46 +32,45 @@ public class LoginPresenter {
 	/**
 	 * Procesa el intento de inicio de sesión.
 	 *
-	 * @param userName nombre de usuario ingresado
-	 * @param password contraseña ingresada
+	 * Obtiene las credenciales ingresadas desde la vista, valida la información y
+	 * autentica al usuario antes de permitir el acceso al sistema.
 	 */
-	public void onClickLogin(String userName, String password) {
+	public void onClickLogin() {
+		// Obtener los datos ingresados en la vista.
+		LoginForm form = new LoginForm(view.getUserName(), view.getPassword());
 
-		LoginForm form = new LoginForm(userName, password);
+		// Validar la información del formulario.
 		if (!form.validate()) {
 			showErrors(form);
 			return;
 		}
 		try {
-			// Buscar usuario
+			// Buscar el usuario en la base de datos.
 			UserModel user = userDAO.findByUserName(form.getUserName());
-
-			// Verificar existencia
+			// Verificar que el usuario exista.
 			if (user == null) {
 				view.showMessage("Usuario o contraseña incorrectos.");
 				return;
 			}
-
-			// Verificar estado
+			// Verificar que el usuario se encuentre activo.
 			if (!UserStatus.ACTIVE.getValue().equals(user.getStatus())) {
 				view.showMessage("El usuario se encuentra inactivo.");
 				return;
 			}
-
-			// Verificar contraseña
+			// Verificar que la contraseña sea correcta.
 			if (!PasswordUtils.verify(form.getPassword(), user.getPassword())) {
 				view.showMessage("Usuario o contraseña incorrectos.");
 				return;
 			}
-
-			// Inicio de sesión exitoso
+			// Cerrar la ventana de inicio de sesión.
 			view.dispose();
+
+			// Abrir la ventana principal del sistema.
 			Main.homeDashboardView(user);
 		} catch (SQLException e) {
 			view.showMessage("Ocurrió un error al iniciar sesión.");
 			e.printStackTrace();
 		}
-		
 	}
 
 	/**
@@ -80,14 +79,12 @@ public class LoginPresenter {
 	 * @param form formulario validado
 	 */
 	private void showErrors(LoginForm form) {
-		
 		ArrayList<String> errors = form.getErrors();
 		String message = "Correcciones necesarias:";
 		for (String error : errors) {
 			message += "\n" + error;
 		}
 		view.showMessage(message);
-		
 	}
 
 }

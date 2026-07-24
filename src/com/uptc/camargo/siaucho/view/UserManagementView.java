@@ -78,7 +78,6 @@ public class UserManagementView extends JFrame {
 
         // PANEL IZQUIERDO //
 
-        // leftPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         leftPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
 
         leftPanel.add(searchField);
@@ -104,53 +103,90 @@ public class UserManagementView extends JFrame {
         add(principalPanel);
     }
 
-    public void initVentana() {
-        setTitle("Gestión de usuarios");
-        setSize(1000, 700);
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        this.setResizable(false);
-        setLocationRelativeTo(null);
-    }
+	/**
+	 * Configura las propiedades principales de la ventana.
+	 *
+	 * Define el título, tamaño, posición, comportamiento al cerrarse y evita que el
+	 * usuario pueda redimensionarla.
+	 */
+	public void initVentana() {
+		setTitle("Gestión de usuarios");
+		setSize(1000, 700);
+		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		this.setResizable(false);
+		setLocationRelativeTo(null);
+	}
 
-    public void createTable() {
-        String[] columns = { "Usuario", "Contraseña", "Rol", "Estado" };
-        DefaultTableModel tableModel = new DefaultTableModel(columns, 0) {
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        };
+	/**
+	 * Crea la tabla de usuarios.
+	 *
+	 * La tabla muestra la información básica de los usuarios. Internamente almacena
+	 * el identificador (ID) de cada usuario, el cual permanece oculto y se utiliza
+	 * para operaciones como edición y eliminación.
+	 */
+	public void createTable() {
 
-        userTable = new JTable(tableModel);
-        userTable.setRowHeight(50);
+		String[] columns = { "ID", "Usuario", "Rol", "Estado" };
 
-        // FUENTES //
+		DefaultTableModel model = new DefaultTableModel(columns, 0) {
+			@Override
+			public boolean isCellEditable(int row, int column) {
+				return false;
+			}
+		};
 
-        userTable.getTableHeader().setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.BODY));
-        userTable.setFont(ManagerFonts.build(Font.PLAIN, ManagerFonts.BODY));
+		userTable = new JTable(model);
+		userTable.setRowHeight(50);
 
-        // ANCHOS //
+		// FUENTES //
 
-        userTable.getColumnModel().getColumn(0).setPreferredWidth(200); // username
-        userTable.getColumnModel().getColumn(1).setPreferredWidth(200); // password
-        userTable.getColumnModel().getColumn(2).setPreferredWidth(120); // role
-        userTable.getColumnModel().getColumn(3).setPreferredWidth(100); // status
+		userTable.getTableHeader().setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.BODY));
+		userTable.setFont(ManagerFonts.build(Font.PLAIN, ManagerFonts.BODY));
 
-        scrollPane = new JScrollPane(userTable);
+		// OCULTAR COLUMNA ID //
 
-    }
+		userTable.getColumnModel().getColumn(0).setMinWidth(0);
+		userTable.getColumnModel().getColumn(0).setMaxWidth(0);
+		userTable.getColumnModel().getColumn(0).setWidth(0);
 
-    /**
-     * carga usuarios en la tabla
-     */
-    public void loadTable(ArrayList<UserModel> users) {
-        DefaultTableModel model = (DefaultTableModel) userTable.getModel();
-        model.setRowCount(0);
-        for (UserModel user : users) {
-            model.addRow(new Object[] { user.getUserName(), user.getPassword(), user.getRole(), user.getStatus() });
-        }
-    }
+		// ANCHOS //
 
+		userTable.getColumnModel().getColumn(1).setPreferredWidth(300); // Usuario
+		userTable.getColumnModel().getColumn(2).setPreferredWidth(180); // Rol
+		userTable.getColumnModel().getColumn(3).setPreferredWidth(120); // Estado
+
+		scrollPane = new JScrollPane(userTable);
+	}
+
+	/**
+	 * Carga la información de los usuarios en la tabla.
+	 *
+	 * El identificador de cada usuario se almacena en una columna oculta para
+	 * facilitar operaciones posteriores como edición o eliminación.
+	 *
+	 * @param users lista de usuarios a mostrar.
+	 */
+	public void loadTable(ArrayList<UserModel> users) {
+
+	    DefaultTableModel model = (DefaultTableModel) userTable.getModel();
+	    model.setRowCount(0);
+
+	    for (UserModel user : users) {
+	        model.addRow(new Object[] {
+	                user.getId(),
+	                user.getUserName(),
+	                user.getRole(),
+	                user.getStatus()
+	        });
+	    }
+	}
+	
+	/**
+	 * Registra todos los eventos de la ventana.
+	 *
+	 * Se encarga de asociar las acciones de los botones, la búsqueda de usuarios y
+	 * la apertura del formulario de edición mediante doble clic sobre la tabla.
+	 */
     public void initListeners() {
 
         // AGREGAR USUARIO
@@ -174,12 +210,20 @@ public class UserManagementView extends JFrame {
                 if (e.getClickCount() == 2) {
                     int row = userTable.getSelectedRow();
                     if (row != -1) {
-                        String userName = (String) userTable.getValueAt(row, 0);
-                        presenter.editUser(userName);
+                        int id = (Integer) userTable.getValueAt(row, 0);
+                        presenter.editUser(id);
                     }
                 }
             }
         });
+        
+        //ENTER PARA BUSCAR
+        searchField.addActionListener(e -> {
+            if (presenter != null) {
+                presenter.searchUser();
+            }
+        });
+        
     }
 
     public String getSearchText() {

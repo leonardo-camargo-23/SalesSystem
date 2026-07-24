@@ -1,5 +1,6 @@
 package com.uptc.camargo.siaucho.session;
 
+import com.uptc.camargo.siaucho.enums.UserRole;
 import com.uptc.camargo.siaucho.model.UserModel;
 
 /**
@@ -33,6 +34,16 @@ public class Session {
      */
     public static void clear() {
         currentUser = null;
+    }
+    
+    /**
+     * Indica si el usuario autenticado es administrador.
+     *
+     * @return true si el usuario es administrador.
+     */
+    public static boolean isAdministrator() {
+        return currentUser != null
+                && UserRole.ADMINISTRATOR.getValue().equals(currentUser.getRole());
     }
 
 }

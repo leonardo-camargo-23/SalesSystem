@@ -2,6 +2,8 @@ package com.uptc.camargo.siaucho.model;
 
 import java.util.ArrayList;
 
+import com.uptc.camargo.siaucho.enums.CategoryStatus;
+
 public class CategoryManagementModel {
 
 	public static final int GENERAL_CATEGORY_ID = 1;
@@ -23,14 +25,14 @@ public class CategoryManagementModel {
 	}
 
 	/**
-	 * obtiene únicamente las categorías activas
+	 * Obtiene únicamente las categorías activas.
 	 *
-	 * @return lista de categorías con estado activo
+	 * @return lista de categorías con estado activo.
 	 */
 	public ArrayList<CategoryModel> getActiveCategories() {
 		ArrayList<CategoryModel> activeCategories = new ArrayList<>();
 		for (CategoryModel category : categories) {
-			if (category.getStatus() != null && category.getStatus().equalsIgnoreCase("Activa")) {
+			if (CategoryStatus.ACTIVE.getValue().equals(category.getStatus())) {
 				activeCategories.add(category);
 			}
 		}
@@ -84,10 +86,10 @@ public class CategoryManagementModel {
 	}
 
 	/**
-	 * verifica si una categoría corresponde a la categoría general del sistema
+	 * Indica si esta categoría corresponde a la categoría general del sistema.
 	 *
-	 * @param category categoría a evaluar
-	 * @return true si es la categoría general
+	 * @return {@code true} si la categoría es la categoría general; 
+	 *         {@code false} en caso contrario.
 	 */
 	public boolean isGeneralCategory(CategoryModel category) {
 		return category != null && category.getId() == GENERAL_CATEGORY_ID;

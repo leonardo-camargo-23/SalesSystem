@@ -84,7 +84,7 @@ public class DatabaseInitializer {
 		CategoryModel generalCategory = new CategoryModel();
 
 		generalCategory.setName("General");
-		generalCategory.setDescription("Categoría predeterminada del sistema");
+		generalCategory.setDescription("Categoría predeterminada");
 		generalCategory.setColor(Color.GRAY);
 		generalCategory.setStatus(CategoryStatus.ACTIVE.getValue());
 
