@@ -16,7 +16,7 @@ Actualmente, el sistema se encuentra en una etapa de evolución, centrada en la 
 - Historial de ventas.
 - Control de inventario.
 - Persistencia mediante SQLite.
-- Autenticación con contraseñas cifradas mediante SHA-256.
+- Protección de contraseñas utilizando el algoritmo BCrypt.
 - Arquitectura desacoplada.
 - Diseño modular y mantenible.
 
@@ -102,7 +102,7 @@ El proyecto se encuentra en desarrollo activo.
 - Control de inventario.
 - Arquitectura desacoplada basada en MVP.
 - Persistencia con SQLite.
-- Cifrado de contraseñas mediante SHA-256.
+- Las contraseñas se almacenan mediante hashes BCrypt con verificación segura.
 
 ### 🔄 Trabajo actual
 
