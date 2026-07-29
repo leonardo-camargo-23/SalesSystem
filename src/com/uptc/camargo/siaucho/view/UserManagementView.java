@@ -61,20 +61,20 @@ public class UserManagementView extends JFrame {
         // SEARCH FIELD //
 
         searchField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
-        searchField.setPreferredSize(new Dimension(260, 50));
+        searchField.setPreferredSize(new Dimension(260, 46));
 
         // BOTÓN AGREGAR //
 
         addButton = new CustomButton("Agregar usuario", ManagerFonts.BODY, Font.BOLD);
         addButton.setIcon(Icons.addUser(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
         addButton.setIconTextGap(10);
-        addButton.setPreferredSize(new Dimension(260, 50));
+        addButton.setPreferredSize(new Dimension(260, 46));
 
         // BOTÓN BUSCAR //
 
         searchButton = new CustomButton("", ManagerFonts.BODY, Font.BOLD);
         searchButton.setIcon(Icons.search(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
-        searchButton.setPreferredSize(new Dimension(60, 50));
+        searchButton.setPreferredSize(new Dimension(60, 46));
 
         // PANEL IZQUIERDO //
 

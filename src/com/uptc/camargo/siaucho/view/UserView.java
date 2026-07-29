@@ -334,8 +334,8 @@ public class UserView extends JFrame {
 		cancelButton.setIcon(Icons.cancel(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
 		cancelButton.setIconTextGap(10);
 
-		saveButton.setPreferredSize(new Dimension(150, 50));
-		cancelButton.setPreferredSize(new Dimension(150, 50));
+		saveButton.setPreferredSize(new Dimension(150, 46));
+		cancelButton.setPreferredSize(new Dimension(150, 46));
 
 		actionsPanel.add(cancelButton);
 		actionsPanel.add(saveButton);

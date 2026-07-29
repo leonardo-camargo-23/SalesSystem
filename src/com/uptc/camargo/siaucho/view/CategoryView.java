@@ -426,8 +426,8 @@ public class CategoryView extends JFrame {
 
 		// ---------- TAMAÑO DE LOS BOTONES ----------
 
-		saveButton.setPreferredSize(new Dimension(200, 50));
-		cancelButton.setPreferredSize(new Dimension(200, 50));
+		saveButton.setPreferredSize(new Dimension(200, 46));
+		cancelButton.setPreferredSize(new Dimension(200, 46));
 
 		// ---------- AGREGAR BOTONES AL PANEL ----------
 

@@ -406,9 +406,9 @@ public class PreferencesView extends JFrame{
 
         // Tamaños //
 
-        resetButton.setPreferredSize(new Dimension(200, 50));
-        cancelButton.setPreferredSize(new Dimension(200, 50));
-        saveButton.setPreferredSize(new Dimension(200, 50));
+        resetButton.setPreferredSize(new Dimension(200, 46));
+        cancelButton.setPreferredSize(new Dimension(200, 46));
+        saveButton.setPreferredSize(new Dimension(200, 46));
 
         // Panel derecho
         JPanel rightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
@@ -496,14 +496,9 @@ public class PreferencesView extends JFrame{
         this.setResizable(false);
     }
     
-    public void showMessage(String message) {
-        JOptionPane.showMessageDialog(
-                null,
-                       message,
-                "Éxito",
-                JOptionPane.INFORMATION_MESSAGE
-        );
-    }
+	public void showMessage(String message) {
+		JOptionPane.showMessageDialog(null, message, "Éxito", JOptionPane.INFORMATION_MESSAGE);
+	}
     
     /**
      * Los eventos se implementan mediante expresiones lambda.

@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.sql.SQLException;
 
 import com.uptc.camargo.siaucho.database.dao.CategoryDAO;
+import com.uptc.camargo.siaucho.database.dao.ProductDAO;
 import com.uptc.camargo.siaucho.database.dao.UserDAO;
 import com.uptc.camargo.siaucho.enums.CategoryStatus;
 import com.uptc.camargo.siaucho.enums.UserRole;
@@ -33,6 +34,8 @@ public class DatabaseInitializer {
 
 			// Más adelante:
 			createDefaultUser();
+			
+			
 			// createDefaultPreferences();
 
 		} catch (SQLException e) {
@@ -56,8 +59,7 @@ public class DatabaseInitializer {
 
 		new UserDAO().createTable();
 		
-		// En el futuro:
-		// new ProductDAO().createTable();
+		new ProductDAO().createTable();
 		// new SaleDAO().createTable();
 		// new SaleDetailDAO().createTable();
 	}
