@@ -2,7 +2,7 @@
 
 SalesSystem es una aplicación de escritorio para la gestión de inventario y ventas desarrollada en **Java**. El proyecto sigue la arquitectura **MVP (Model-View-Presenter)**, lo que permite mantener una separación clara entre la interfaz de usuario, la lógica de negocio y el acceso a los datos.
 
-Actualmente, el sistema se encuentra en una etapa de evolución, centrada en la migración de la persistencia de datos de **XML** a **SQLite**, así como en la refactorización y optimización del código para mejorar su mantenibilidad, escalabilidad y rendimiento.
+Actualmente, el sistema cuenta con una arquitectura desacoplada, persistencia de datos implementada mediante **SQLite** y almacenamiento seguro de contraseñas utilizando **BCrypt**. El proyecto continúa en desarrollo con el objetivo de incorporar nuevas funcionalidades, como reportes, personalización de temas, mejoras en la interfaz de usuario y herramientas que fortalezcan la administración del negocio.
 
 ---
 
@@ -136,11 +136,55 @@ El proyecto se encuentra en desarrollo activo.
 
 ---
 
-## 📷 Capturas de pantalla
+## 📸 Capturas de pantalla
 
+A continuación se presentan algunas de las principales interfaces del sistema, mostrando las funcionalidades implementadas para la gestión de inventario, ventas y administración.
 
+### Inicio de sesión
 
-Próximamente.
+<p align="center">
+  <img src="screenshots/login.png" alt="Inicio de sesión" width="45%">
+</p>
+
+### Dashboard
+
+<p align="center">
+  <img src="screenshots/dashboard.png" alt="Dashboard" width="90%">
+</p>
+
+### Gestión de productos
+
+<p align="center">
+  <img src="screenshots/products.png" alt="Gestión de productos" width="48%">
+  <img src="screenshots/product-form.png" alt="Formulario de producto" width="48%">
+</p>
+
+### Gestión de categorías
+
+<p align="center">
+  <img src="screenshots/categories.png" alt="Gestión de categorías" width="48%">
+  <img src="screenshots/category-form.png" alt="Formulario de categoría" width="48%">
+</p>
+
+### Gestión de usuarios y preferencias
+
+<p align="center">
+  <img src="screenshots/users.png" alt="Gestión de usuarios" width="48%">
+  <img src="screenshots/preferences.png" alt="Preferencias" width="48%">
+</p>
+
+### Ventas e historial
+
+<p align="center">
+  <img src="screenshots/new-sale.png" alt="Nueva venta" width="48%">
+  <img src="screenshots/sales-history.png" alt="Historial de ventas" width="48%">
+</p>
+
+### Detalle de venta
+
+<p align="center">
+  <img src="screenshots/sale-details.png" alt="Detalle de venta" width="70%">
+</p>
 
 ---
 
