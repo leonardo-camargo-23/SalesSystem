@@ -41,22 +41,31 @@ El proyecto sigue el patrón **MVP (Model-View-Presenter)**, lo que permite mant
 
 ```text
 src
-│
+└── com.uptc.camargo.siaucho
+    ├── database
+    │   ├── dao
+    │   ├── DatabaseConnection.java
+    │   ├── DatabaseInitializer.java
+    │   └── ScriptRunner.java
+    ├── enums
+    ├── forms
+    ├── interfaces
+    ├── model
+    ├── presenter
+    ├── runner
+    ├── security
+    ├── service.readerAndWriter
+    ├── session
+    ├── utils
+    └── view
+
+resources
+├── config
 ├── database
-│   ├── connection
-│   ├── dao
-│   └── initializer
-│
-├── forms
-├── model
-├── presenter
-├── runner
-├── util
-├── view
-│   ├── components
-│   └── theme
-│
-└── enums
+│   └── schema.sql
+├── defectUser
+├── fonts
+└── sistemImages
 ```
 
 Esta estructura facilita el mantenimiento del código, mejora la escalabilidad del proyecto y permite realizar modificaciones sin afectar otras capas de la aplicación.
@@ -93,33 +102,43 @@ El proyecto se encuentra en desarrollo activo.
 
 ### ✅ Funcionalidades implementadas
 
-- Inicio de sesión.
+- Inicio de sesión con autenticación segura.
 - Gestión de categorías.
 - Gestión de productos.
 - Gestión de usuarios.
 - Registro de ventas.
 - Historial de ventas.
 - Control de inventario.
+- Persistencia de datos con SQLite.
+- Contraseñas protegidas mediante hashes BCrypt.
+- Inicialización automática de la base de datos mediante scripts SQL (`schema.sql`).
 - Arquitectura desacoplada basada en MVP.
-- Persistencia con SQLite.
-- Las contraseñas se almacenan mediante hashes BCrypt con verificación segura.
 
-### 🔄 Trabajo actual
+### ⚙️ Mejoras recientes
 
 - Migración completa de XML a SQLite.
-- Refactorización y mejora de la arquitectura MVP.
-- Mejoras en la organización del proyecto.
+- Refactorización de la capa de persistencia.
+- Centralización del esquema de la base de datos en `schema.sql`.
+- Inicialización automática de la base de datos con `ScriptRunner`.
+- Mejora del esquema con restricciones, claves foráneas e índices.
+- Reorganización y limpieza del código.
+- Mejora de la documentación del proyecto.
 
 ### 🚧 Próximas funcionalidades
 
-- Reportes.
-- Temas personalizables.
-- Mejoras en la interfaz de usuario.
-- Nuevas funcionalidades de administración.
+- Reportes y estadísticas.
+- Dashboard con indicadores de ventas.
+- Temas personalizables (claro/oscuro).
+- Búsquedas y filtros avanzados.
+- Exportación de reportes (PDF y Excel).
+- Integración con una API REST mediante Spring Boot.
+- Sistema de respaldos y restauración de la base de datos.
 
 ---
 
 ## 📷 Capturas de pantalla
+
+
 
 Próximamente.
 
