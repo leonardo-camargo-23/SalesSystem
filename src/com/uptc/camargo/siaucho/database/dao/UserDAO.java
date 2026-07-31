@@ -14,32 +14,6 @@ import com.uptc.camargo.siaucho.security.PasswordUtils;
 public class UserDAO {
 
 	/**
-	 * Crea la tabla de usuarios en la base de datos si aún no existe.
-	 *
-	 * La tabla almacena la información necesaria para la autenticación y
-	 * administración de usuarios del sistema.
-	 */
-	public void createTable() {
-
-		String sql = """
-				CREATE TABLE IF NOT EXISTS users (
-				    id INTEGER PRIMARY KEY AUTOINCREMENT,
-				    username TEXT NOT NULL UNIQUE,
-				    password TEXT NOT NULL,
-				    role TEXT NOT NULL,
-				    status TEXT NOT NULL
-				);
-				""";
-		try (Connection connection = DatabaseConnection.getConnection();
-				Statement statement = connection.createStatement()) {
-			statement.execute(sql);
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
-
-	}
-
-	/**
 	 * Inserta un nuevo usuario en la base de datos.
 	 *
 	 * Antes de almacenar el usuario, la contraseña es cifrada mediante BCrypt para
@@ -62,7 +36,7 @@ public class UserDAO {
 		try (Connection connection = DatabaseConnection.getConnection();
 				PreparedStatement statement = connection.prepareStatement(sql)) {
 			statement.setString(1, user.getUserName());
-			statement.setString(2, PasswordUtils.hash(user.getPassword()));
+			statement.setString(2, user.getPassword()); 
 			statement.setString(3, user.getRole());
 			statement.setString(4, user.getStatus());
 			statement.executeUpdate();

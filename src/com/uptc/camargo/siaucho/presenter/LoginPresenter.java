@@ -57,11 +57,13 @@ public class LoginPresenter {
 				view.showMessage("El usuario se encuentra inactivo.");
 				return;
 			}
+			
 			// Verificar que la contraseña sea correcta.
 			if (!PasswordUtils.verify(form.getPassword(), user.getPassword())) {
 				view.showMessage("Usuario o contraseña incorrectos.");
 				return;
 			}
+			
 			// Cerrar la ventana de inicio de sesión.
 			view.dispose();
 

@@ -109,14 +109,14 @@ public class SaleXmlManager {
             // DATOS GENERALES DE VENTA
             // =========================
             saleXML.appendChild(createText(doc, "invoiceNumber", sale.getInvoiceNumber()));
-            saleXML.appendChild(createText(doc, "date", sale.getDate()));
+            //saleXML.appendChild(createText(doc, "date", sale.getDate()));
             saleXML.appendChild(createText(doc, "customer", sale.getCustomer()));
             saleXML.appendChild(createText(doc, "seller", sale.getSeller()));
 
             // =========================
             // MÉTODO DE PAGO
             // =========================
-            saleXML.appendChild(createText(doc, "paymentMethod", sale.getPaymentMethod()));
+            //saleXML.appendChild(createText(doc, "paymentMethod", sale.getPaymentMethod()));
 
             // =========================
             // DINERO RECIBIDO Y CAMBIO
@@ -190,14 +190,14 @@ public class SaleXmlManager {
             // DATOS GENERALES
             // =========================
             sale.setInvoiceNumber(getText(saleXML, "invoiceNumber"));
-            sale.setDate(getText(saleXML, "date"));
+            //sale.setDate(getText(saleXML, "date"));
             sale.setCustomer(getText(saleXML, "customer"));
             sale.setSeller(getText(saleXML, "seller"));
 
             // =========================
             // MÉTODO DE PAGO
             // =========================
-            sale.setPaymentMethod(getText(saleXML, "paymentMethod"));
+            //sale.setPaymentMethod(getText(saleXML, "paymentMethod"));
 
             // =========================
             // DINERO RECIBIDO Y CAMBIO

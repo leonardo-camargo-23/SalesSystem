@@ -6,6 +6,7 @@ import com.uptc.camargo.siaucho.forms.UpdateUserForm;
 import com.uptc.camargo.siaucho.forms.UserForm;
 import com.uptc.camargo.siaucho.interfaces.BaseFormInterface;
 import com.uptc.camargo.siaucho.model.UserModel;
+import com.uptc.camargo.siaucho.security.PasswordUtils;
 import com.uptc.camargo.siaucho.view.UserView;
 
 /**
@@ -51,7 +52,7 @@ public class UserPresenter {
 		UserForm form = new UserForm(userName, password, role, status);
 		if (form.validate()) {
 			model.setUserName(form.getUserName());
-			model.setPassword(form.getPassword());
+			model.setPassword(PasswordUtils.hash(form.getPassword()));
 			model.setRole(form.getRole());
 			model.setStatus(form.getStatus());
 			try {
