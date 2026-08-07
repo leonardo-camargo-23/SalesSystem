@@ -29,18 +29,15 @@ public class Main {
 
     public static void main(String[] args) {
    
-        //ThemeManager.useLightTheme();
+        ThemeManager.useLightTheme();
         //ThemeManager.useDarkTheme();
-        ThemeManager.useNordTheme();
-
-
+        //ThemeManager.useNordTheme();
     	UIManager.put(
     		    "ScrollPane.border",
     		    BorderFactory.createLineBorder(
     		        UIManager.getColor("Component.borderColor")
     		    )
     		);
-    	
         // Ejecuta este bloque en el hilo de eventos de Swing
         // Este hilo es el encargado de dibujar y actualizar la interfaz gráfica
         SwingUtilities.invokeLater(() -> {
@@ -63,7 +60,7 @@ public class Main {
 
         });
     }
-
+    
     // Método encargado de mostrar la Splash Screen y manejar la carga inicial
     public static void splashScreen() {
         // Creación del patrón MVP (Model - View - Presenter)

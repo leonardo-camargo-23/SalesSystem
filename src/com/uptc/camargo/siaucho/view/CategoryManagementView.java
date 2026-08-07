@@ -81,7 +81,6 @@ public class CategoryManagementView extends JFrame {
 		setTitle("Gestión de categorías");
 		setSize(1000, 700);
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setResizable(false);
 		setLocationRelativeTo(null);
 	}
 
@@ -114,20 +113,20 @@ public class CategoryManagementView extends JFrame {
 		// ---------- CAMPO DE BÚSQUEDA ----------
 		
 		searchField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
-		searchField.setPreferredSize(new Dimension(250, 46));
+		searchField.setPreferredSize(new Dimension(260, 44));
 
 		// ---------- BOTÓN AGREGAR ----------
 
 		addButton = new CustomButton("Agregar categoría", ManagerFonts.BODY, Font.BOLD);
 		addButton.setIcon(Icons.add(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
 		addButton.setIconTextGap(10);
-		addButton.setPreferredSize(new Dimension(260, 46));
+		addButton.setPreferredSize(new Dimension(270, 44));
 
 		// ---------- BOTÓN BUSCAR ----------
 
 		searchButton = new CustomButton("", ManagerFonts.BODY, Font.BOLD);
 		searchButton.setIcon(Icons.search(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
-		searchButton.setPreferredSize(new Dimension(60, 46));
+		searchButton.setPreferredSize(new Dimension(60, 44));
 
 		// ---------- PANEL IZQUIERDO ----------
 

@@ -81,20 +81,30 @@ public class PreferencesView extends JFrame{
         createButtonPanel();
         listeners();
 
-        contentPanel.add(Box.createVerticalStrut(10));
+        contentPanel.add(Box.createVerticalStrut(16));
         contentPanel.add(fontPanel);
-        contentPanel.add(Box.createVerticalStrut(15));
-
+        contentPanel.add(Box.createVerticalStrut(16));
         contentPanel.add(fontSizePanel);
-        contentPanel.add(Box.createVerticalStrut(5));
+        contentPanel.add(Box.createVerticalStrut(16));
         contentPanel.add(panelLabelInfo);
-        contentPanel.add(Box.createVerticalStrut(15));
-
+        contentPanel.add(Box.createVerticalStrut(16));
+        
         mainPanel.add(headerPanel, BorderLayout.NORTH);
         mainPanel.add(contentPanel, BorderLayout.CENTER);
         mainPanel.add(buttonPanel, BorderLayout.SOUTH);
 
         add(mainPanel);
+        
+        pack();
+
+        // El alto que calculó pack() es correcto (ya cabe todo el contenido).
+        // Solo forzamos un ancho mínimo cómodo para que no se vea "cuadrada".
+        Dimension calculated = getSize();
+        int finalWidth = Math.max(calculated.width, 780);
+        setSize(finalWidth, calculated.height);
+
+        setLocationRelativeTo(null);
+        
     }
 
     /**
@@ -121,12 +131,12 @@ public class PreferencesView extends JFrame{
         // Panel principal del encabezado
         headerPanel = new JPanel();
         headerPanel.setLayout(new BoxLayout(headerPanel, BoxLayout.Y_AXIS));
-        headerPanel.setBorder(BorderFactory.createEmptyBorder(0, 10, 10, 10));
+        headerPanel.setBorder(BorderFactory.createEmptyBorder(0, 4, 10, 4));
 
         // TÍTULO //
         titleLabel = new CustomLabel(
                 "Apariencia",
-                ManagerFonts.TITLE,
+                ManagerFonts.SUBTITLE_LARGE,
                 Font.BOLD
         );
         // DESCRIPCIÓN //
@@ -155,7 +165,7 @@ public class PreferencesView extends JFrame{
         // Panel principal de la sección
         fontPanel = new JPanel(new GridBagLayout());
         GridBagConstraints rules;
-        fontPanel.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        fontPanel.setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
 
         fontPanel.setBackground(ThemeManager.getColors().getSecondaryColor());
 
@@ -216,12 +226,12 @@ public class PreferencesView extends JFrame{
         rules.weightx = 1.0;
         rules.anchor = GridBagConstraints.WEST;
         rules.fill = GridBagConstraints.BOTH;
-        rules.insets = new Insets(5, 50, 10, 5);
+        rules.insets = new Insets(5, 16, 10, 5);
         fontPanel.add(fontComboBox, rules);
 
         // VISTA PREVIA //
         previewLabel = new CustomLabel(
-                "El veloz murciélago hindú comía feliz cardillo y kiwi. 1234567890",
+                "El veloz murciélago comía feliz cardillo y kiwi. 1234567890",
                 ManagerFonts.BODY,
                 Font.PLAIN
         );
@@ -250,9 +260,7 @@ public class PreferencesView extends JFrame{
         // Panel principal de la sección
         fontSizePanel = new JPanel(new GridBagLayout());
         GridBagConstraints rules;
-		fontSizePanel.setBorder(
-				BorderFactory.createEmptyBorder(5, 5, 5, 5)
-		);
+        fontSizePanel.setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
 		
 		fontSizePanel.setBackground(ThemeManager.getColors().getSecondaryColor());
 
@@ -316,12 +324,12 @@ public class PreferencesView extends JFrame{
         rules.weightx = 1.0;
         rules.anchor = GridBagConstraints.WEST;
         rules.fill = GridBagConstraints.BOTH;
-        rules.insets = new Insets(5, 50, 10, 5);
+        rules.insets = new Insets(5, 16, 10, 5);
         fontSizePanel.add(fontSizeComboBox, rules);
         
         // VISTA PREVIA //
         previewLabelSize = new CustomLabel(
-        		"El veloz murciélago hindú comía feliz cardillo y kiwi. 1234567890",
+        		"El veloz murciélago comía feliz cardillo y kiwi. 1234567890",
                 ManagerFonts.BODY,
                 Font.PLAIN
         );
@@ -355,10 +363,10 @@ public class PreferencesView extends JFrame{
 		// LABEL DE INFORMACION //
         labelInfo = new CustomLabel(
                 "Los cambios se aplicarán al reiniciar el sistema",
-                ManagerFonts.BODY,
+                ManagerFonts.CAPTION_LARGE,
                 Font.BOLD
         );
-        labelInfo.setIcon(Icons.info(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.TITLE));
+        labelInfo.setIcon(Icons.info(ThemeManager.getColors().getLabelForegroundColor(), ManagerFonts.SUBTITLE));
         labelInfo.setIconTextGap(10);
         labelInfo.setAlignmentX(Component.LEFT_ALIGNMENT); 
         rules = new GridBagConstraints();
@@ -377,6 +385,7 @@ public class PreferencesView extends JFrame{
     private void createButtonPanel() {
         // Panel principal de la sección
         buttonPanel = new JPanel(new BorderLayout());
+        buttonPanel.setBorder(BorderFactory.createEmptyBorder(16, 0, 0, 0));
 
         // BOTONES //
 
@@ -406,9 +415,9 @@ public class PreferencesView extends JFrame{
 
         // Tamaños //
 
-        resetButton.setPreferredSize(new Dimension(200, 46));
-        cancelButton.setPreferredSize(new Dimension(200, 46));
-        saveButton.setPreferredSize(new Dimension(200, 46));
+        resetButton.setPreferredSize(new Dimension(200, 44));
+        cancelButton.setPreferredSize(new Dimension(180, 44));
+        saveButton.setPreferredSize(new Dimension(180, 44));
 
         // Panel derecho
         JPanel rightPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
@@ -489,11 +498,9 @@ public class PreferencesView extends JFrame{
 
     // CONFIGURACION BASICA DE LA VENTANA //
     public void initFrame() {
-        this.setSize(850,600);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        this.setLocationRelativeTo(null);
-        this.setTitle("Preferencias - Sistema de Inventario y Ventas");
-        this.setResizable(false);
+        this.setTitle("Preferencias");
+        setResizable(false);
     }
     
 	public void showMessage(String message) {

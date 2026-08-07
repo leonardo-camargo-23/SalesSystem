@@ -37,10 +37,12 @@ public class ManagerFonts {
 
     // JERARQUÍA DE TAMAÑOS //
     
-    public static final int TITLE = 27;
+    public static final int TITLE = 28;
+    public static final int SUBTITLE_LARGE = 24;
     public static final int SUBTITLE = 20;
     public static final int BODY = 16;
-    public static final int CAPTION = 12;
+    public static final int CAPTION_LARGE = 14;
+    public static final int CAPTION = 13;
 
     /**
      * Carga todas las fuentes del sistema.

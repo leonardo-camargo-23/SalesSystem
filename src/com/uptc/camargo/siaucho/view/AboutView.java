@@ -89,7 +89,7 @@ public class AboutView extends JFrame {
 
         // Panel principal con GridBagLayout
         principalPanel = new JPanel(new GridBagLayout());
-        principalPanel.setBorder(new EmptyBorder(10, 20, 20, 20));
+        principalPanel.setBorder(new EmptyBorder(8, 24, 16, 24));
         this.add(principalPanel);
         GridBagConstraints rules;
 
@@ -148,7 +148,7 @@ public class AboutView extends JFrame {
         panelLogo.add(infoLogo);
 
         // Pequeña separación fija entre el título y la información legal
-        panelLogo.add(Box.createVerticalStrut(20));
+        panelLogo.add(Box.createVerticalStrut(30));
 
         // =========================================================
         // INFORMACIÓN LEGAL / DERECHOS DE AUTOR
@@ -181,7 +181,8 @@ public class AboutView extends JFrame {
         rules.weighty = 1.0;
         rules.anchor = GridBagConstraints.CENTER;
         rules.fill = GridBagConstraints.BOTH;
-        rules.insets = new Insets(5, 5, 5, 5);
+        // panelLogo
+        rules.insets = new Insets(8, 8, 8, 8);
 
         principalPanel.add(panelLogo, rules);
         // ----- PANEL INFO ----- //
@@ -199,13 +200,14 @@ public class AboutView extends JFrame {
         rules.weightx = 1.0;
         rules.anchor = GridBagConstraints.CENTER;
         rules.fill = GridBagConstraints.BOTH;
-        rules.insets = new Insets(0, 20, 0, 0);
+        // panelInfo
+        rules.insets = new Insets(8, 16, 8, 8);
         principalPanel.add(panelInfo, rules);
 
     }
 
     public void initFrame() {
-        this.setSize(900, 600);
+        this.setSize(920, 580);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.setLocationRelativeTo(null);
         this.setTitle("Acerca de - Sistema de Inventario y Ventas");

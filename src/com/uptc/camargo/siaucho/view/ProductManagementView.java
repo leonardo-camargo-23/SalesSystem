@@ -31,251 +31,282 @@ import com.uptc.camargo.siaucho.view.theme.ThemeManager;
  */
 public class ProductManagementView extends JFrame {
 
-	// Panel principal de la ventana.
-	private JPanel mainPanel;
+    // Presenter encargado de la lógica del módulo.
+    private ProductManagementPresenter presenter;
 
-	// Panel donde se ubican la tabla y los controles del módulo.
-	private JPanel productsPanel;
+    // PANELES PRINCIPALES //
 
-	// Panel superior que contiene la búsqueda y el botón Agregar.
-	private JPanel topPanel;
+    // Panel principal que contiene todos los componentes de la ventana.
+    private JPanel mainPanel;
+    // Panel superior donde se ubican la búsqueda y el botón Agregar.
+    private JPanel topPanel;
+    // Panel auxiliar utilizado para organizar componentes
+    // dentro de la sección superior.
+    private JPanel leftPanel;
 
-	// Panel auxiliar para organizar el área de búsqueda.
-	private JPanel leftPanel;
+    // COMPONENTES DE BÚSQUEDA //
 
-	// COMPONENTES DE BÚSQUEDA //
+    // Campo donde el usuario escribe el texto a buscar.
+    private CustomTextField searchField;
+    // Botón para ejecutar la búsqueda.
+    private CustomButton searchButton;
+    // Botón para abrir el formulario de creación.
+    private CustomButton addButton;
 
-	// Campo donde el usuario escribe el texto a buscar.
-	private CustomTextField searchField;
+    // TABLA //
 
-	// Botón para ejecutar la búsqueda.
-	private CustomButton searchButton;
+    // Tabla que muestra los productos registrados.
+    private JTable productTable;
+    // Contenedor con desplazamiento para la tabla.
+    private JScrollPane scrollPane;
 
-	// Botón para abrir el formulario de creación.
-	private CustomButton addButton;
+    /**
+     * Construye la ventana de gestión de productos.
+     *
+     * Inicializa todos los componentes gráficos y registra los eventos necesarios
+     * para la interacción con el usuario.
+     */
+    public ProductManagementView() {
 
-	// TABLA //
+        // Configuración básica de la ventana
+        initWindow();
 
-	// Tabla que muestra los productos registrados.
-	private JTable productTable;
+        // Inicializa el panel principal de la ventana
+        initMainPanel();
 
-	// Contenedor con desplazamiento para la tabla.
-	private JScrollPane scrollPane;
+        // Inicializa la barra superior con búsqueda y botón agregar
+        initTopPanel();
 
-	// Presenter encargado de la lógica del módulo.
-	private ProductManagementPresenter presenter;
+        // Inicializa la tabla de productos
+        initTable();
 
-	/**
-	 * Construye la ventana de gestión de productos.
-	 *
-	 * Inicializa todos los componentes gráficos y registra los eventos necesarios
-	 * para la interacción con el usuario.
-	 */
-	public ProductManagementView() {
+        // Registra los eventos de la interfaz
+        initListeners();
 
-		initWindow();
-		initMainPanel();
-		initTable();
-		initProductsPanel();
-		initListeners();
+    }
 
-		add(mainPanel);
-	}
+    /**
+     * Configura las propiedades generales de la ventana.
+     */
+    private void initWindow() {
+        setTitle("Gestión de Productos");
+        setSize(1200, 700);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setLocationRelativeTo(null);
+    }
 
-	/**
-	 * Configura las propiedades generales de la ventana.
-	 */
-	private void initWindow() {
-		setTitle("Gestión de Productos");
-		setSize(1200, 700);
-		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		setResizable(false);
-		setLocationRelativeTo(null);
-	}
+    /**
+     * Inicializa el panel principal de la ventana.
+     *
+     * Este panel funciona como contenedor general de todos los componentes de la
+     * vista.
+     */
+    private void initMainPanel() {
+        // Panel principal con distribución BorderLayout
+        mainPanel = new JPanel(new BorderLayout(15, 15));
+        // Margen interno del contenido
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 20, 20, 20));
+        // Agregar panel principal a la ventana
+        add(mainPanel);
+    }
 
-	/**
-	 * Inicializa el panel principal de la ventana.
-	 */
-	private void initMainPanel() {
-		mainPanel = new JPanel(new BorderLayout());
-	}
+    /**
+     * Inicializa el panel superior de la ventana.
+     *
+     * Contiene: - Campo de búsqueda. - Botón de búsqueda. - Botón para agregar
+     * productos.
+     */
+    private void initTopPanel() {
 
-	/**
-	 * Inicializa la tabla utilizada para visualizar los productos.
-	 *
-	 * También configura el ancho de las columnas y el estilo visual.
-	 */
-	private void initTable() {
+        // Panel superior con separación horizontal y vertical
+        topPanel = new JPanel(new BorderLayout(10, 10));
 
-		// Columnas visibles de la tabla.
-		String[] columns = {
-				"Código",
-				"Nombre",
-				"Categoría",
-				"Marca",
-				"Stock",
-				"Estado"
-		};
+        // ---------- CAMPO DE BÚSQUEDA ----------
 
-		// Modelo de la tabla.
-		//
-		// Se deshabilita la edición directa para que todas las
-		// modificaciones se realicen desde el formulario.
-		DefaultTableModel tableModel = new DefaultTableModel(columns, 0) {
-			@Override
-			public boolean isCellEditable(int row, int column) {
-				return false;
-			}
-		};
+        searchField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
+        searchField.setPreferredSize(new Dimension(260, 44));
 
-		productTable = new JTable(tableModel);
+        // ---------- BOTÓN AGREGAR ----------
 
-		// Configuración visual.
-		productTable.setRowHeight(40);
-		productTable.getTableHeader().setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.BODY));
-		productTable.setFont(ManagerFonts.build(Font.PLAIN, ManagerFonts.BODY));
+        addButton = new CustomButton("Agregar producto", ManagerFonts.BODY, Font.BOLD);
+        addButton.setIcon(Icons.add(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
+        addButton.setIconTextGap(10);
+        addButton.setPreferredSize(new Dimension(270, 44));
 
-		// Configuración del ancho de las columnas.
-		productTable.getColumnModel().getColumn(0).setPreferredWidth(80);
-		productTable.getColumnModel().getColumn(1).setPreferredWidth(250);
-		productTable.getColumnModel().getColumn(2).setPreferredWidth(150);
-		productTable.getColumnModel().getColumn(3).setPreferredWidth(150);
-		productTable.getColumnModel().getColumn(4).setPreferredWidth(80);
-		productTable.getColumnModel().getColumn(5).setPreferredWidth(80);
+        // ---------- BOTÓN BUSCAR ----------
 
-		scrollPane = new JScrollPane(productTable);
-	}
+        searchButton = new CustomButton("", ManagerFonts.BODY, Font.BOLD);
+        searchButton.setIcon(Icons.search(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
+        searchButton.setPreferredSize(new Dimension(60, 44));
 
-	/**
-	 * Carga una lista de productos dentro de la tabla.
-	 *
-	 * Antes de agregar los nuevos registros se elimina cualquier información
-	 * existente para evitar duplicados.
-	 *
-	 * @param products productos que se mostrarán.
-	 */
-	public void loadTable(ArrayList<ProductModel> products) {
+        // ---------- PANEL IZQUIERDO ----------
 
-		DefaultTableModel model = (DefaultTableModel) productTable.getModel();
+        leftPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
 
-		// Limpia todas las filas existentes.
-		model.setRowCount(0);
+        leftPanel.add(searchField);
+        leftPanel.add(searchButton);
 
-		// Agrega cada producto como una nueva fila.
-		for (ProductModel product : products) {
-			model.addRow(new Object[] {
-					product.getCode(),
-					product.getName(),
-					presenter.getCategoryName(product.getCategory()),
-					product.getBrand(),
-					product.getCurrentStock(),
-					product.getStatus()
-			});
-		}
-	}
+        // ---------- ORGANIZACIÓN ----------
 
-	/**
-	 * Inicializa todos los componentes gráficos del módulo.
-	 */
-	private void initProductsPanel() {
-		productsPanel = new JPanel(new BorderLayout(15, 10));
-		productsPanel.setBorder(BorderFactory.createEmptyBorder(10, 20, 20, 20));
+        topPanel.add(leftPanel, BorderLayout.WEST);
+        topPanel.add(addButton, BorderLayout.EAST);
 
-		// PANEL SUPERIOR
+        // Añadir barra superior al panel principal
+        mainPanel.add(topPanel, BorderLayout.NORTH);
+    }
 
-		topPanel = new JPanel(new BorderLayout(10, 10));
+    /**
+     * Inicializa la tabla utilizada para visualizar los productos.
+     *
+     * Configura:
+     * - Columnas visibles.
+     * - Modelo no editable.
+     * - Fuentes.
+     * - Altura de filas.
+     * - Ancho de columnas.
+     * - Scroll de la tabla.
+     */
+    private void initTable() {
 
-		// CAMPO DE BÚSQUEDA
+        // Columnas que se mostrarán en la tabla
+        String[] columns = { "Código", "Nombre", "Categoría", "Marca", "Stock", "Estado" };
 
-		searchField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
+        // Modelo de tabla no editable
+        DefaultTableModel tableModel = new DefaultTableModel(columns, 0) {
 
-		searchField.setPreferredSize(new Dimension(250, 46));
+            /**
+             * Evita que el usuario pueda modificar directamente el contenido de las celdas.
+             */
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
 
-		// BOTÓN AGREGAR
+        // Crear tabla usando el modelo definido
+        productTable = new JTable(tableModel);
+        // Altura de cada fila
+        productTable.setRowHeight(40);
 
-		addButton = new CustomButton("Agregar producto", ManagerFonts.BODY, Font.BOLD);
+        // ---------- FUENTES ----------
 
-		addButton.setIcon(Icons.add(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
+        // Fuente del encabezado
+        productTable.getTableHeader().setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.BODY));
+        // Fuente del contenido
+        productTable.setFont(ManagerFonts.build(Font.PLAIN, ManagerFonts.BODY));
 
-		addButton.setIconTextGap(10);
-		addButton.setPreferredSize(new Dimension(250, 46));
+        // ---------- ANCHO DE COLUMNAS ----------
 
-		// BOTÓN BUSCAR
+        productTable.getColumnModel().getColumn(0).setPreferredWidth(80); // Código
+        productTable.getColumnModel().getColumn(1).setPreferredWidth(250); // Nombre
+        productTable.getColumnModel().getColumn(2).setPreferredWidth(150); // Categoría
+        productTable.getColumnModel().getColumn(3).setPreferredWidth(150); // Marca
+        productTable.getColumnModel().getColumn(4).setPreferredWidth(80); // Stock
+        productTable.getColumnModel().getColumn(5).setPreferredWidth(80); // Estado
 
-		searchButton = new CustomButton("", ManagerFonts.BODY, Font.BOLD);
+        // Crear scroll para permitir desplazamiento
+        // cuando existan muchos registros
+        scrollPane = new JScrollPane(productTable);
 
-		searchButton.setIcon(Icons.search(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
+        // Agregar tabla al panel principal
+        mainPanel.add(scrollPane, BorderLayout.CENTER);
+    }
 
-		searchButton.setIconTextGap(10);
-		searchButton.setPreferredSize(new Dimension(60, 46));
+    /**
+     * Carga una lista de productos dentro de la tabla.
+     *
+     * Antes de agregar los nuevos registros se elimina cualquier información
+     * existente para evitar duplicados.
+     *
+     * @param products productos que se mostrarán.
+     */
+    public void loadTable(ArrayList<ProductModel> products) {
 
-		// PANEL IZQUIERDO
+        // Obtener el modelo interno de la tabla
+        DefaultTableModel model = (DefaultTableModel) productTable.getModel();
+        // Limpiar filas existentes
+        model.setRowCount(0);
 
-		leftPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        // Agregar cada producto como una nueva fila
+        for (ProductModel product : products) {
+            model.addRow(new Object[] {
+                    product.getCode(),
+                    product.getName(),
+                    presenter.getCategoryName(product.getCategory()),
+                    product.getBrand(),
+                    product.getCurrentStock(),
+                    product.getStatus()
+            });
+        }
+    }
 
-		leftPanel.add(searchField);
-		leftPanel.add(searchButton);
+    /**
+     * Registra todos los eventos de la interfaz.
+     *
+     * Asocia las acciones de botones y eventos realizados sobre la tabla.
+     */
+    private void initListeners() {
 
-		topPanel.add(leftPanel, BorderLayout.WEST);
-		topPanel.add(addButton, BorderLayout.EAST);
+        // ---------- BOTÓN AGREGAR ----------
 
-		productsPanel.add(topPanel, BorderLayout.NORTH);
-		productsPanel.add(scrollPane, BorderLayout.CENTER);
+        // Abre el formulario para crear un producto
+        addButton.addActionListener(e -> {
+            if (presenter != null) {
+                presenter.addProductView();
+            }
+        });
 
-		mainPanel.add(productsPanel, BorderLayout.CENTER);
-	}
+        // ---------- BOTÓN BUSCAR ----------
 
-	/**
-	 * Registra todos los eventos de la interfaz.
-	 */
-	private void initListeners() {
+        // Ejecuta la búsqueda usando el texto ingresado
+        searchButton.addActionListener(e -> {
+            if (presenter != null) {
+                presenter.searchProduct();
+            }
+        });
 
-		// Abrir formulario para agregar un producto.
-		addButton.addActionListener(e -> {
-			if (presenter != null) {
-				presenter.addProductView();
-			}
-		});
+        // ---------- DOBLE CLIC EN TABLA ----------
 
-		// Buscar productos.
-		searchButton.addActionListener(e -> {
-			if (presenter != null) {
-				presenter.searchProduct();
-			}
-		});
+        productTable.addMouseListener(new MouseAdapter() {
+            /**
+             * Abre la edición cuando el usuario realiza doble clic sobre un producto.
+             */
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                // Verifica doble clic
+                if (e.getClickCount() == 2) {
+                    // Obtiene fila seleccionada
+                    int row = productTable.getSelectedRow();
+                    // Comprueba que exista una selección
+                    if (row != -1) {
+                        // Obtiene código del producto
+                        int code = (int) productTable.getValueAt(row, 0);
+                        // Solicita edición al presenter
+                        if (presenter != null) {
+                            presenter.editProduct(code);
+                        }
+                    }
+                }
+            }
+        });
+    }
 
-		// Editar un producto mediante doble clic.
-		productTable.addMouseListener(new MouseAdapter() {
-			@Override
-			public void mouseClicked(MouseEvent e) {
-				int row = productTable.getSelectedRow();
-				if (row == -1) {
-					return;
-				}
-				int code = (int) productTable.getValueAt(row, 0);
-				if (e.getClickCount() == 2) {
-					presenter.editProduct(code);
-				}
-			}
-		});
-	}
+    /**
+     * Obtiene el texto ingresado por el usuario para realizar una búsqueda.
+     *
+     * @return texto de búsqueda sin espacios al inicio ni al final.
+     */
+    public String getSearchText() {
+        return searchField.getText().trim();
+    }
 
-	/**
-	 * Obtiene el texto ingresado por el usuario para realizar una búsqueda.
-	 *
-	 * @return texto de búsqueda sin espacios al inicio ni al final.
-	 */
-	public String getSearchText() {
-		return searchField.getText().trim();
-	}
-
-	/**
-	 * Asocia el presenter encargado de controlar la lógica del módulo.
-	 *
-	 * @param presenter presenter del módulo de productos.
-	 */
-	public void setPresenter(ProductManagementPresenter presenter) {
-		this.presenter = presenter;
-	}
+    /**
+     * Asocia el presenter encargado de controlar la lógica del módulo.
+     *
+     * @param presenter presenter del módulo de productos.
+     */
+    public void setPresenter(ProductManagementPresenter presenter) {
+        this.presenter = presenter;
+    }
 
 }

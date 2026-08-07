@@ -61,20 +61,20 @@ public class UserManagementView extends JFrame {
         // SEARCH FIELD //
 
         searchField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
-        searchField.setPreferredSize(new Dimension(260, 46));
+        searchField.setPreferredSize(new Dimension(260, 44));
 
         // BOTÓN AGREGAR //
 
         addButton = new CustomButton("Agregar usuario", ManagerFonts.BODY, Font.BOLD);
         addButton.setIcon(Icons.addUser(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
         addButton.setIconTextGap(10);
-        addButton.setPreferredSize(new Dimension(260, 46));
+        addButton.setPreferredSize(new Dimension(270, 44));
 
         // BOTÓN BUSCAR //
 
         searchButton = new CustomButton("", ManagerFonts.BODY, Font.BOLD);
         searchButton.setIcon(Icons.search(ThemeManager.getColors().getButtonForegroundColor(), ManagerFonts.SUBTITLE));
-        searchButton.setPreferredSize(new Dimension(60, 46));
+        searchButton.setPreferredSize(new Dimension(60, 44));
 
         // PANEL IZQUIERDO //
 
@@ -109,13 +109,14 @@ public class UserManagementView extends JFrame {
 	 * Define el título, tamaño, posición, comportamiento al cerrarse y evita que el
 	 * usuario pueda redimensionarla.
 	 */
-	public void initVentana() {
-		setTitle("Gestión de usuarios");
-		setSize(1000, 700);
-		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-		this.setResizable(false);
-		setLocationRelativeTo(null);
-	}
+    public void initVentana() {
+        setTitle("Gestión de usuarios");
+        setSize(1000, 700);
+        setMinimumSize(new Dimension(800, 500));
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        this.setResizable(true);
+        setLocationRelativeTo(null);
+    }
 
 	/**
 	 * Crea la tabla de usuarios.
