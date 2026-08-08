@@ -331,7 +331,7 @@ public class CategoryView extends JFrame {
 
         colorButton = new CustomButton("#FFFFFF", 15, Font.BOLD);
         // Mismo alto que el resto de botones del formulario
-        colorButton.setPreferredSize(new Dimension(180, 44));
+        colorButton.setPreferredSize(new Dimension(200, 44));
 
         rules.gridx = 1;
         rules.gridy = 6;
@@ -384,7 +384,7 @@ public class CategoryView extends JFrame {
         // Configura la fuente utilizada por la lista desplegable.
         categoryStatusCombo.setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.BODY));
         // Mismo alto que los botones del formulario, en vez de dejar que crezca
-        categoryStatusCombo.setPreferredSize(new Dimension(180, 44));
+        categoryStatusCombo.setPreferredSize(new Dimension(200, 44));
 
         rules.gridx = 1;
         rules.gridy = 7;

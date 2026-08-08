@@ -100,7 +100,7 @@ public class PreferencesView extends JFrame{
         // El alto que calculó pack() es correcto (ya cabe todo el contenido).
         // Solo forzamos un ancho mínimo cómodo para que no se vea "cuadrada".
         Dimension calculated = getSize();
-        int finalWidth = Math.max(calculated.width, 780);
+        int finalWidth = Math.max(calculated.width, 760);
         setSize(finalWidth, calculated.height);
 
         setLocationRelativeTo(null);

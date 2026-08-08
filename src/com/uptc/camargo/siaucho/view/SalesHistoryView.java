@@ -345,7 +345,6 @@ public class SalesHistoryView extends JFrame {
 	 * @param background color de fondo.
 	 */
 	private void configureSummaryValue(CustomLabel label, Color background) {
-
 		label.setOpaque(true);
 		label.setBackground(background);
 		label.setPreferredSize(new Dimension(220, 50));

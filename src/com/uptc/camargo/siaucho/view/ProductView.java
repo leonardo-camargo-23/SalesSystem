@@ -224,6 +224,9 @@ public class ProductView extends JFrame {
 
         // Tamaño fijo de la ventana
         setSize(1200, 700);
+        
+		// Impide que el usuario cambie el tamaño de la ventana
+		setResizable(false);
 
         // Centra la ventana en la pantalla
         setLocationRelativeTo(null);
@@ -254,14 +257,14 @@ public class ProductView extends JFrame {
         selectImageButton.setIconTextGap(10);
 
         // Definir tamaño preferido del botón
-        selectImageButton.setPreferredSize(new Dimension(300, 40));
+        selectImageButton.setPreferredSize(new Dimension(240, 40));
 
         // Configurar posición dentro del GridBagLayout
         GridBagConstraints rules = new GridBagConstraints();
         rules.gridx = 2;
         rules.gridy = 1;
-        rules.gridwidth = 1;
-        rules.weightx = 0.40;
+        rules.gridwidth = 2;
+        rules.weightx = 0.30;
         rules.fill = GridBagConstraints.HORIZONTAL;
         rules.anchor = GridBagConstraints.NORTH;
         rules.insets = new Insets(5, 20, 15, 5);
@@ -286,7 +289,7 @@ public class ProductView extends JFrame {
         imageContainer = new JPanel(new BorderLayout());
 
         // Definir un tamaño fijo para el contenedor
-        Dimension imgSize = new Dimension(220, 320);
+        Dimension imgSize = new Dimension(240, 320);
         imageContainer.setPreferredSize(imgSize);
         imageContainer.setMinimumSize(imgSize);
 
@@ -318,8 +321,8 @@ public class ProductView extends JFrame {
         GridBagConstraints rules = new GridBagConstraints();
         rules.gridx = 2;
         rules.gridy = 2;
-        rules.gridwidth = 1;
-        rules.gridheight = 7;
+        rules.gridwidth = 2;
+        rules.gridheight = 6;
         rules.weightx = 0.30;
         rules.fill = GridBagConstraints.BOTH;
         rules.anchor = GridBagConstraints.NORTH;
@@ -433,10 +436,10 @@ public class ProductView extends JFrame {
         mainPanel.add(nameField, rules);
 
         // =========================================================
-        // CÓDIGO
+        // MARCA
         // =========================================================
 
-        codeLabel = new CustomLabel("Código:", ManagerFonts.BODY, Font.BOLD);
+        brandLabel = new CustomLabel("Marca:", ManagerFonts.BODY, Font.BOLD);
 
         rules = new GridBagConstraints();
         rules.gridx = 1;
@@ -446,9 +449,9 @@ public class ProductView extends JFrame {
         rules.anchor = GridBagConstraints.WEST;
         rules.fill = GridBagConstraints.HORIZONTAL;
         rules.insets = new Insets(5, 20, 0, 5);
-        mainPanel.add(codeLabel, rules);
+        mainPanel.add(brandLabel, rules);
 
-        codeField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
+        brandField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
 
         rules = new GridBagConstraints();
         rules.gridx = 1;
@@ -457,7 +460,35 @@ public class ProductView extends JFrame {
         rules.weighty = 0.0;
         rules.fill = GridBagConstraints.HORIZONTAL;
         rules.insets = new Insets(5, 20, 10, 5);
-        mainPanel.add(codeField, rules);
+        mainPanel.add(brandField, rules);
+
+        // =========================================================
+        // ESTADO
+        // =========================================================
+
+        statusLabel = new CustomLabel("Estado:", ManagerFonts.BODY, Font.BOLD);
+
+        rules = new GridBagConstraints();
+        rules.gridx = 1;
+        rules.gridy = 2;
+        rules.weightx = 0.35;
+        rules.weighty = 0.0;
+        rules.anchor = GridBagConstraints.WEST;
+        rules.fill = GridBagConstraints.HORIZONTAL;
+        rules.insets = new Insets(5, 20, 0, 5);
+        mainPanel.add(statusLabel, rules);
+
+        statusComboBox = new JComboBox<>(ProductStatus.values());
+        statusComboBox.setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.BODY));
+
+        rules = new GridBagConstraints();
+        rules.gridx = 1;
+        rules.gridy = 3;
+        rules.weightx = 0.35;
+        rules.weighty = 0.0;
+        rules.fill = GridBagConstraints.HORIZONTAL;
+        rules.insets = new Insets(5, 20, 10, 5);
+        mainPanel.add(statusComboBox, rules);
 
         // =========================================================
         // CATEGORÍA
@@ -495,33 +526,6 @@ public class ProductView extends JFrame {
         mainPanel.add(categoryComboBox, rules);
 
         // =========================================================
-        // MARCA
-        // =========================================================
-
-        brandLabel = new CustomLabel("Marca:", ManagerFonts.BODY, Font.BOLD);
-
-        rules = new GridBagConstraints();
-        rules.gridx = 1;
-        rules.gridy = 2;
-        rules.weightx = 0.35;
-        rules.weighty = 0.0;
-        rules.anchor = GridBagConstraints.WEST;
-        rules.fill = GridBagConstraints.HORIZONTAL;
-        rules.insets = new Insets(5, 20, 0, 5);
-        mainPanel.add(brandLabel, rules);
-
-        brandField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
-
-        rules = new GridBagConstraints();
-        rules.gridx = 1;
-        rules.gridy = 3;
-        rules.weightx = 0.35;
-        rules.weighty = 0.0;
-        rules.fill = GridBagConstraints.HORIZONTAL;
-        rules.insets = new Insets(5, 20, 10, 5);
-        mainPanel.add(brandField, rules);
-
-        // =========================================================
         // DESCRIPCIÓN DETALLADA
         // =========================================================
 
@@ -534,11 +538,13 @@ public class ProductView extends JFrame {
         rules.weighty = 0.0;
         rules.anchor = GridBagConstraints.WEST;
         rules.fill = GridBagConstraints.HORIZONTAL;
-        rules.insets = new Insets(10, 5, 0, 5);
+        rules.insets = new Insets(10, 5, 5, 5);
         mainPanel.add(detailedDescriptionLabel, rules);
 
         detailedDescriptionArea = new JTextArea();
-        detailedDescriptionArea.setFont(ManagerFonts.build(Font.PLAIN, ManagerFonts.BODY));
+        // Padding interno: separa el texto del borde del campo
+        detailedDescriptionArea.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        detailedDescriptionArea.setFont(ManagerFonts.build(Font.PLAIN, ManagerFonts.CAPTION_LARGE));
         detailedDescriptionArea.setRows(4);
         detailedDescriptionArea.setLineWrap(true);
         detailedDescriptionArea.setWrapStyleWord(true);
@@ -663,35 +669,7 @@ public class ProductView extends JFrame {
         rules.fill = GridBagConstraints.HORIZONTAL;
         rules.insets = new Insets(5, 20, 10, 5);
         mainPanel.add(minimumStockField, rules);
-
-        // =========================================================
-        // ESTADO
-        // =========================================================
-
-        statusLabel = new CustomLabel("Estado:", ManagerFonts.BODY, Font.BOLD);
-
-        rules = new GridBagConstraints();
-        rules.gridx = 0;
-        rules.gridy = 10;
-        rules.weightx = 0.0;
-        rules.weighty = 0.0;
-        rules.anchor = GridBagConstraints.WEST;
-        rules.fill = GridBagConstraints.HORIZONTAL;
-        rules.insets = new Insets(5, 5, 0, 5);
-        mainPanel.add(statusLabel, rules);
-
-        statusComboBox = new JComboBox<>(ProductStatus.values());
-        statusComboBox.setFont(ManagerFonts.build(Font.BOLD, ManagerFonts.BODY));
-
-        rules = new GridBagConstraints();
-        rules.gridx = 0;
-        rules.gridy = 11;
-        rules.weightx = 0.0;
-        rules.weighty = 0.0;
-        rules.fill = GridBagConstraints.HORIZONTAL;
-        rules.insets = new Insets(0, 5, 10, 5);
-        mainPanel.add(statusComboBox, rules);
-
+        
         // =========================================================
         // FECHA DE INGRESO
         // =========================================================
@@ -700,7 +678,7 @@ public class ProductView extends JFrame {
 
         rules = new GridBagConstraints();
         rules.gridx = 2;
-        rules.gridy = 9;
+        rules.gridy = 8;
         rules.weightx = 0.35;
         rules.weighty = 0.0;
         rules.anchor = GridBagConstraints.WEST;
@@ -712,12 +690,39 @@ public class ProductView extends JFrame {
 
         rules = new GridBagConstraints();
         rules.gridx = 2;
-        rules.gridy = 10;
+        rules.gridy = 9;
         rules.weightx = 0.35;
         rules.weighty = 0.0;
         rules.fill = GridBagConstraints.HORIZONTAL;
         rules.insets = new Insets(0, 20, 0, 5);
         mainPanel.add(entryDateField, rules);
+        
+        // =========================================================
+        // CÓDIGO
+        // =========================================================
+
+        codeLabel = new CustomLabel("Código:", ManagerFonts.BODY, Font.BOLD);
+
+        rules = new GridBagConstraints();
+        rules.gridx = 3;
+        rules.gridy = 8;
+        rules.weightx = 0.0;
+        rules.weighty = 0.0;
+        rules.anchor = GridBagConstraints.WEST;
+        rules.fill = GridBagConstraints.HORIZONTAL;
+        rules.insets = new Insets(5, 20, 0, 5);
+        mainPanel.add(codeLabel, rules);
+
+        codeField = new CustomTextField(ManagerFonts.BODY, Font.PLAIN);
+
+        rules = new GridBagConstraints();
+        rules.gridx = 3;
+        rules.gridy = 9;
+        rules.weightx = 0.0;
+        rules.weighty = 0.0;
+        rules.fill = GridBagConstraints.HORIZONTAL;
+        rules.insets = new Insets(0, 20, 0, 5);
+        mainPanel.add(codeField, rules);
 
         // =========================================================
         // TAMAÑOS PREFERIDOS
@@ -731,6 +736,9 @@ public class ProductView extends JFrame {
 
         categoryComboBox.setPreferredSize(fieldSize);
         statusComboBox.setPreferredSize(fieldSize);
+        
+        categoryComboBox.setMinimumSize(fieldSize);
+        statusComboBox.setMinimumSize(fieldSize);
 
         purchasePriceField.setPreferredSize(fieldSize);
         salePriceField.setPreferredSize(fieldSize);
@@ -753,7 +761,7 @@ public class ProductView extends JFrame {
         // =========================================================
 
         // Crear el panel que contendrá los botones de acción
-        buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 15));
+        buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
 
         // =========================================================
         // BOTÓN CANCELAR
@@ -792,7 +800,7 @@ public class ProductView extends JFrame {
         rules.weightx = 1.0;
         rules.fill = GridBagConstraints.HORIZONTAL;
         rules.anchor = GridBagConstraints.EAST;
-        rules.insets = new Insets(0, 5, 0, 5);
+        rules.insets = new Insets(32, 5, 0, 5);
 
         // Agregar el panel de botones al panel principal
         mainPanel.add(buttonPanel, rules);
@@ -801,7 +809,7 @@ public class ProductView extends JFrame {
         // CONFIGURAR TAMAÑO DE LOS BOTONES
         // =========================================================
 
-        Dimension buttonSize = new Dimension(200, 46);
+        Dimension buttonSize = new Dimension(222, 44);
 
         cancelButton.setPreferredSize(buttonSize);
         saveButton.setPreferredSize(buttonSize);
