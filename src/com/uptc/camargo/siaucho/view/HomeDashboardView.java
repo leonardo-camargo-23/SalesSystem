@@ -90,7 +90,7 @@ public class HomeDashboardView extends JFrame {
 	// OPCIONES DEL MENÚ DE REPORTES //
 
 	// Permite acceder a los reportes gráficos.
-	private CustomJMenuItem graphicalReportsItem;
+	private CustomJMenuItem financialReports;
 
 	// OPCIONES DEL MENÚ DE PRODUCTOS //
 
@@ -209,14 +209,15 @@ public class HomeDashboardView extends JFrame {
 	 * funcionalidades del sistema.
 	 */
 	private void initMenuItems() {
+	    
 		// VENTAS //
 
 		newSaleItem = new CustomJMenuItem("Nueva venta", Font.BOLD, ManagerFonts.BODY);
-		salesHistoryItem = new CustomJMenuItem("Historial de ventas", Font.BOLD, ManagerFonts.BODY);
 
 		// REPORTES //
 
-		graphicalReportsItem = new CustomJMenuItem("Reportes gráficos", Font.BOLD, ManagerFonts.BODY);
+		financialReports = new CustomJMenuItem("Reportes financieros", Font.BOLD, ManagerFonts.BODY);
+	    salesHistoryItem = new CustomJMenuItem("Historial de ventas", Font.BOLD, ManagerFonts.BODY);
 
 		// PRODUCTOS //
 
@@ -250,8 +251,6 @@ public class HomeDashboardView extends JFrame {
 		// VENTAS //
 
 		salesMenu.add(newSaleItem);
-		salesMenu.addSeparator();
-		salesMenu.add(salesHistoryItem);
 
 		// PRODUCTOS //
 
@@ -261,7 +260,9 @@ public class HomeDashboardView extends JFrame {
 
 		// REPORTES //
 
-		reportsMenu.add(graphicalReportsItem);
+		reportsMenu.add(financialReports);
+	    productsMenu.addSeparator();
+	    reportsMenu.add(salesHistoryItem);
 
 		// USUARIOS //
 

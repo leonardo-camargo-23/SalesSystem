@@ -84,12 +84,12 @@ public class ProductModel {
 	 * Indica si el producto se encuentra con bajo stock.
 	 *
 	 * Un producto se considera con bajo stock cuando la cantidad disponible es
-	 * menor o igual al stock mínimo configurado.
+	 * menor al stock mínimo configurado.
 	 *
 	 * @return true si el producto tiene bajo stock.
 	 */
 	public boolean isLowStock() {
-		return currentStock <= minimumStock;
+		return currentStock < minimumStock;
 	}
 
 	// GETTERS Y SETTERS //
