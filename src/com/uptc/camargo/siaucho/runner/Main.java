@@ -24,34 +24,34 @@ import com.uptc.camargo.siaucho.view.theme.ManagerFonts;
 import com.uptc.camargo.siaucho.view.theme.ThemeManager;
 
 public class Main {
-    
+
     private static UserManagementPresenter userManagementPresenter;
 
     public static void main(String[] args) {
-   
+
         ThemeManager.useLightTheme();
         //ThemeManager.useDarkTheme();
         //ThemeManager.useNordTheme();
-    	UIManager.put(
-    		    "ScrollPane.border",
-    		    BorderFactory.createLineBorder(
-    		        UIManager.getColor("Component.borderColor")
-    		    )
-    		);
+        UIManager.put(
+                "ScrollPane.border",
+                BorderFactory.createLineBorder(
+                        UIManager.getColor("Component.borderColor")
+                )
+        );
         // Ejecuta este bloque en el hilo de eventos de Swing
         // Este hilo es el encargado de dibujar y actualizar la interfaz gráfica
         SwingUtilities.invokeLater(() -> {
 
             // Inicializa las carpetas donde se almacenarán las imágenes del sistema
             ImageDirectories.initImageFolders();
-            
+
             // Inicializa la base de datos.
             // Si no existe, crea las tablas y registra la información inicial.
             DatabaseInitializer.initialize();
 
             // Carga la configuración de la aplicación (archivos, properties, etc.)
             loadConfi();
-            
+
             // Se inicia el ManagementePresenter para poder validar al usuario.
             userManagementPresenter = initUserManagement();
 
@@ -60,7 +60,7 @@ public class Main {
 
         });
     }
-    
+
     // Método encargado de mostrar la Splash Screen y manejar la carga inicial
     public static void splashScreen() {
         // Creación del patrón MVP (Model - View - Presenter)

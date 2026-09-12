@@ -24,7 +24,7 @@ public class AboutModel {
     private String database;
 
     public AboutModel(String developer, String email, String phone, String location, String year, String systemName,
-            String version, String platform, String applicationType, String database) {
+                      String version, String platform, String applicationType, String database) {
         this.developer = developer;
         this.email = email;
         this.phone = phone;
@@ -40,7 +40,7 @@ public class AboutModel {
     public AboutModel() {
 
     }
-    
+
     // GETTERS Y SETTERS //
 
     public String getDeveloper() {
